@@ -1400,6 +1400,17 @@ export function getStylePresets(): typeof STYLE_PRESETS {
   return STYLE_PRESETS;
 }
 
+/**
+ * Legacy homepage preset list kept for dashboard compatibility.
+ * The canonical onboarding data lives in STYLE_PRESETS.
+ */
+export const CHARACTER_PRESETS = STYLE_PRESETS.map((preset, index) => ({
+  id: preset.catchphrase || preset.name || `preset-${index + 1}`,
+  name: preset.name || `Preset ${index + 1}`,
+  description: preset.hint || preset.bio?.[0] || preset.system || "",
+  catchphrase: preset.catchphrase || preset.name || `Preset ${index + 1}`,
+}));
+
 /** Return a name → catchphrase mapping derived from STYLE_PRESETS. */
 export function getPresetNameMap(): Record<string, string> {
   const result: Record<string, string> = {};

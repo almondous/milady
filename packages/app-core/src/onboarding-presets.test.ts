@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  CHARACTER_PRESETS,
   getPresetNameMap,
   getStylePresets,
   STYLE_PRESETS,
@@ -28,5 +29,22 @@ describe("getPresetNameMap", () => {
     const map = getPresetNameMap();
     const expectedNames = STYLE_PRESETS.map((e) => e.name);
     expect(Object.keys(map).sort()).toEqual(expectedNames.sort());
+  });
+});
+
+describe("CHARACTER_PRESETS", () => {
+  it("exposes one legacy dashboard preset per style preset", () => {
+    expect(CHARACTER_PRESETS).toHaveLength(STYLE_PRESETS.length);
+  });
+
+  it("derives legacy ids from preset catchphrases for dashboard callers", () => {
+    for (const [index, preset] of STYLE_PRESETS.entries()) {
+      expect(CHARACTER_PRESETS[index]).toMatchObject({
+        id: preset.catchphrase,
+        name: preset.name,
+        description: preset.hint,
+        catchphrase: preset.catchphrase,
+      });
+    }
   });
 });

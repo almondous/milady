@@ -138,7 +138,9 @@ type RendererLike = Pick<
   toneMapping?: THREE.ToneMapping;
   toneMappingExposure?: number;
   xr?: THREE.WebGLRenderer["xr"];
-  setAnimationLoop?: (callback: ((time: number, frame?: any) => void) | null) => void;
+  setAnimationLoop?: (
+    callback: ((time: number, frame?: any) => void) | null,
+  ) => void;
 };
 
 type TeleportFallbackShader = {
@@ -1844,9 +1846,20 @@ export class VrmEngine {
    * camera are never affected by the XR polyfill.
    */
   private setupLookingGlass(): void {
-    // Remove any stale button / renderer from a previous mount
-    document.getElementById("VRButton")?.remove();
     this.lkgRenderer?.dispose();
+    const doc = globalThis.document;
+    if (
+      !doc ||
+      typeof doc.getElementById !== "function" ||
+      typeof doc.createElement !== "function" ||
+      !doc.body ||
+      typeof doc.body.appendChild !== "function"
+    ) {
+      return;
+    }
+
+    // Remove any stale button / renderer from a previous mount
+    doc.getElementById("VRButton")?.remove();
 
     // Polyfill singleton (overrides navigator.xr globally once)
     if (!sharedLkgPolyfill) {
@@ -1862,11 +1875,12 @@ export class VrmEngine {
 
     // Separate hidden canvas + renderer — the polyfill will resize/take over
     // this canvas, NOT the main app canvas.
-    const lkgCanvas = document.createElement("canvas");
+    const lkgCanvas = doc.createElement("canvas");
     lkgCanvas.width = 1;
     lkgCanvas.height = 1;
-    lkgCanvas.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1;";
-    document.body.appendChild(lkgCanvas);
+    lkgCanvas.style.cssText =
+      "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1;";
+    doc.body.appendChild(lkgCanvas);
 
     const lkgR = new THREE.WebGLRenderer({
       canvas: lkgCanvas,
@@ -1889,11 +1903,11 @@ export class VrmEngine {
     vrBtn.id = "VRButton";
     // Override VRButton's default styles, then force hidden
     vrBtn.style.cssText =
-      "position:fixed;top:50%;left:20px;transform:translateY(-50%);"
-      + "padding:12px 24px;border:1px solid rgba(255,255,255,0.4);"
-      + "border-radius:8px;background:rgba(0,0,0,0.6);"
-      + "color:#fff;font:13px sans-serif;cursor:pointer;z-index:2147483647;"
-      + "pointer-events:auto;";
+      "position:fixed;top:50%;left:20px;transform:translateY(-50%);" +
+      "padding:12px 24px;border:1px solid rgba(255,255,255,0.4);" +
+      "border-radius:8px;background:rgba(0,0,0,0.6);" +
+      "color:#fff;font:13px sans-serif;cursor:pointer;z-index:2147483647;" +
+      "pointer-events:auto;";
     // Force hidden — must be set after cssText and re-applied if VRButton
     // resets its style (it uses a timeout to update button text/style).
     vrBtn.style.display = "none";

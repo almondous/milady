@@ -14,12 +14,12 @@ export function CloudLoginStep() {
   } = useApp();
 
   // Auto-advance when cloud login succeeds — guarded to only fire once
-  // and only while we're still on the cloudLogin step.
+  // and only while we're still on the current hosting step.
   const advancedRef = useRef(false);
   useEffect(() => {
     if (
       elizaCloudConnected &&
-      onboardingStep === "cloudLogin" &&
+      onboardingStep === "hosting" &&
       !advancedRef.current
     ) {
       advancedRef.current = true;
