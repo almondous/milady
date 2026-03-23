@@ -88,8 +88,7 @@
               "apps/mobile",
               "apps/mobile/capacitor-plugins",
               "apps/mobile/build-guide",
-              "apps/chrome-extension",
-              "apps/tui"
+              "apps/chrome-extension"
             ]
           },
           {
@@ -346,7 +345,6 @@
             "group": "Commands",
             "pages": [
               "cli/start",
-              "cli/tui",
               "cli/setup",
               "cli/configure",
               "cli/config",
