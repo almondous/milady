@@ -1,11 +1,18 @@
 /**
- * Validates paths to the `milady-keychain-store` helper before exec.
+ * Validates paths to the `milady-keychain-store` helper before `spawn`.
  *
- * **Why:** `MILADY_MACOS_KEYCHAIN_HELPER` must not accept an arbitrary executable path:
- * whoever controls that env var could otherwise substitute a binary that receives wallet
- * material on stdin. We require an absolute path, realpath resolution, a regular executable
- * file named exactly `milady-keychain-store`, and a path under known layouts (SwiftPM release
- * output or packaged `milady-dist/bin/`).
+ * ## Threat model
+ * Anyone who can set **`MILADY_MACOS_KEYCHAIN_HELPER`** for the Milady API process could otherwise
+ * point it at **any** program. Our **`macKeychainStoreWithStdin`** protocol is intentionally simple
+ * (one UTF-8 line = secret), so a malicious helper could **log or forward** that line.
+ *
+ * ## Mitigations (WHYs)
+ * - **Absolute path + no NUL:** blocks trivial injection and ambiguous relative resolution.
+ * - **`realpathSync`:** symlink chains must resolve to a path we still classify as ours.
+ * - **Basename `milady-keychain-store`:** cannot repoint to `/usr/bin/curl` etc. under an allowlisted *directory* alone.
+ * - **Directory allowlist:** only **SwiftPM** `…/milady-keychain-store/.build/release/…` or **`milady-dist/bin/`**
+ *   — i.e. “official” dev build or packaged layout, not `~/bin` or `/tmp`.
+ * - **`X_OK` + regular file:** must be an executable file, not a directory or non-executable payload.
  */
 import {
   accessSync,
@@ -21,7 +28,11 @@ function pathSegments(p: string): string[] {
   return p.split(path.sep).filter(Boolean);
 }
 
-/** …/milady-keychain-store/.build/release/milady-keychain-store */
+/**
+ * **Why** this pattern: local **`swift build -c release`** output is always under the package’s
+ * **`.build/release/`** tree; attackers cannot satisfy it without placing a binary inside that
+ * project layout (or symlinking into it — still constrained by `realpath` + basename).
+ */
 export function isSpmReleaseKeychainHelperLayout(realPath: string): boolean {
   const parts = pathSegments(realPath);
   const n = parts.length;
@@ -34,7 +45,11 @@ export function isSpmReleaseKeychainHelperLayout(realPath: string): boolean {
   );
 }
 
-/** …/milady-dist/bin/milady-keychain-store (e.g. Electrobun bundle) */
+/**
+ * **Why** `milady-dist` segment: Electrobun release pipeline copies the helper next to app resources
+ * under that directory; the embedded agent sets **`MILADY_MACOS_KEYCHAIN_HELPER`** there. The segment
+ * is a stable, reviewable convention — not “any path inside `.app`”.
+ */
 export function isMiladyDistBundledKeychainHelperLayout(
   realPath: string,
 ): boolean {

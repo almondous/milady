@@ -27,11 +27,7 @@ export function ConversationRenameDialog({
   initialTitle,
   onClose,
 }: ConversationRenameDialogProps) {
-  const {
-    handleRenameConversation,
-    suggestConversationTitle,
-    t,
-  } = useApp();
+  const { handleRenameConversation, suggestConversationTitle, t } = useApp();
   const inputRef = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useState(initialTitle);
   const [suggesting, setSuggesting] = useState(false);

@@ -144,6 +144,16 @@ The runtime looks for `.build/release/milady-keychain-store` next to the compile
 
 If the helper is missing, **set** returns an error (migrate / wallet write fails with a clear message).
 
+### WHY this shape (stdin helper, committed Swift, path allowlist) {#why-keychain-helper-shape}
+
+1. **Argv vs stdin for the secret — why stdin:** On Unix, **`security add-generic-password -w <password>`** passes the password as a **command-line argument**. Those arguments are visible to **`ps`**, process accounting, and some diagnostic tools for a short window. Wallet private keys are high-value; that exposure is unacceptable for writes. **`milady-keychain-store`** takes **only** `service` and `account` on argv (identifiers, not secrets) and reads the secret on **stdin**, matching the mental model of **Linux `secret-tool store`** (password on stdin).
+
+2. **Why a small Swift binary (not only Node FFI):** Node/Bun do not ship a first-class, stable **Security.framework** binding in-tree. A **tiny executable** keeps the Keychain write path **reviewable** (`Sources/main.swift`), **buildable in CI** (`swift build`), and **shippable** next to the desktop bundle (`milady-dist/bin/`). **Why sources must live in-repo:** a black-box binary would be unreviewable; CI and auditors need to see **exactly** what touches **SecItemAdd** before merge.
+
+3. **Why `MILADY_MACOS_KEYCHAIN_HELPER` is not a free-form path:** Any process that can set environment variables for the API child could otherwise point **`MILADY_MACOS_KEYCHAIN_HELPER`** at **another executable** that still receives the same **stdin** protocol — exfiltrating keys without replacing Milady’s code. **Why allowlist + `realpath` + executable + fixed basename:** we only run a helper under **known layouts** (SwiftPM release output or **`milady-dist/bin/`**), so “env override” means **relocating the official binary**, not **substituting an arbitrary program**.
+
+4. **Why reads still use `security find-generic-password`:** The password is emitted on **stdout** of that process, not on argv; the remaining concern is **subprocess boundaries** and **logging**, not `ps` argv leakage. A future improvement is **in-process Security.framework** (or FFI) for reads as well — see **`docs/ROADMAP.md`** (*macOS Keychain reads / subprocess reduction*).
+
 ### Reads and deletes
 
 - **Read:** `security find-generic-password … -w` — `-w` means “emit password on stdout”; argv carries only service/account identifiers.

@@ -1,3 +1,15 @@
+// milady-keychain-store — minimal macOS Keychain writer for Milady (Node/Bun API).
+//
+// WHY this tool exists:
+//   `security add-generic-password -w <secret>` places <secret> on the process argv, visible via `ps`.
+//   Wallet keys must not use that path. This executable takes service + account on argv (identifiers
+//   only) and reads the secret as one UTF-8 line on stdin, then SecItemDelete + SecItemAdd.
+// WHY SecItemDelete before Add:
+//   Generic password items are upserted by replacing the existing item for the same service/account.
+// WHY kSecAttrAccessibleAfterFirstUnlock:
+//   Typical for non-background user apps: item is unavailable before first unlock, then available
+//   without prompting on every access (TCC still applies for other operations as configured by OS).
+
 import Foundation
 import Security
 

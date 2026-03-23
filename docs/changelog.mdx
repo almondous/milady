@@ -6,9 +6,15 @@ description: What's new in Milady — features, improvements, and fixes.
 <Update label="2026-03-24" description="Security: Keychain stdin helper, cloud opt-in, wallet store gates" tags={["Security", "Docs"]}>
 ## macOS Keychain writes — `milady-keychain-store` (stdin, Security.framework)
 
-**Why:** `security add-generic-password -w` put private keys on **argv** (`ps`-visible). **Fix:** Swift helper `packages/app-core/native/macos/milady-keychain-store` (sources committed; SwiftPM `.build/` gitignored) reads the secret on **stdin** and calls **SecItemAdd**. Optional **`MILADY_MACOS_KEYCHAIN_HELPER`** must be an absolute path that `realpath`s to an executable named exactly `milady-keychain-store` under the SwiftPM release output or **`milady-dist/bin/`** — arbitrary paths are rejected. Reads still use `security find-generic-password` (secret on stdout, not argv).
+**Why (argv):** `security add-generic-password -w` put private keys on the child **argv**, which is visible to **`ps`** and similar tools — unacceptable for wallet material.
 
-**Docs:** [Platform secure store — macOS](/guides/platform-secure-store#macos-keychain-cli-argv), [environment](/cli/environment#server-configuration).
+**Why (Swift helper in-repo):** The helper must be **auditable** and **CI-buildable**. Shipping only a binary path without sources would block review and break trust for a security-sensitive path. **`Package.swift` + `Sources/main.swift`** are committed; SwiftPM **`.build/`** is gitignored.
+
+**Why (stdin):** Matches Linux **`secret-tool store`**: identifiers on argv, **secret on stdin**, then **SecItemAdd** after **SecItemDelete** for the same service/account. **Accessibility:** **`kSecAttrAccessibleAfterFirstUnlock`** — item available after first device unlock (typical for non-background daemons).
+
+**Why (allowlisted `MILADY_MACOS_KEYCHAIN_HELPER`):** A writable env var that accepted **any** executable would let an attacker who controls the child’s environment point Milady at a **fake helper** that receives the same stdin protocol and **exfiltrates** keys. We require **absolute** path, no **NUL**s, **`realpath`**, regular **file**, **`X_OK`**, basename **`milady-keychain-store`**, and path under **SwiftPM release** or **`milady-dist/bin/`**.
+
+**Reads:** Still **`security find-generic-password`** (secret on **stdout**, not argv). **Docs:** [Platform secure store — macOS](/guides/platform-secure-store#macos-keychain-cli-argv), [environment](/cli/environment#server-configuration); roadmap follow-up: `docs/ROADMAP.md` (*macOS Keychain reads / subprocess reduction*).
 
 ## Cloud `enabled` — explicit opt-in only
 

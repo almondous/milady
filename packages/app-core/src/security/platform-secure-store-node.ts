@@ -1,14 +1,24 @@
 /**
  * ## SECURITY — macOS Keychain writes
  *
- * **`security add-generic-password -w`** puts the secret on the child **argv** (visible in `ps`).
- * **Writes** therefore use a small **Security.framework** helper (`milady-keychain-store`) that reads
- * the secret on **stdin** — same model as **Linux** `secret-tool store` (`secretToolStoreWithStdin`).
- * **Reads** still use `security find-generic-password -w`, which prints the secret to the pipe (not
- * argv). **Build:** `packages/app-core/native/macos/milady-keychain-store` (`swift build -c release`)
- * or set **`MILADY_MACOS_KEYCHAIN_HELPER`** to an allowlisted binary path (see
- * `milady-keychain-helper-path.ts`). See
- * `docs/guides/platform-secure-store.md`.
+ * ### WHY not `security add-generic-password` for writes
+ * That CLI puts **`-w <password>`** on the child **argv**. On Unix, argv is visible to **`ps`** and
+ * similar tools for a short window — unacceptable for **wallet private keys**.
+ *
+ * ### WHY `milady-keychain-store` (Swift, stdin)
+ * Small executable: **service** + **account** on argv (identifiers only); **secret one line on stdin**;
+ * then **SecItemDelete** + **SecItemAdd** via **Security.framework**. Same stdin model as Linux
+ * **`secretToolStoreWithStdin`**. Sources live under **`packages/app-core/native/macos/milady-keychain-store/`**
+ * so CI and reviewers can audit **exactly** what touches the Keychain.
+ *
+ * ### WHY allowlist `MILADY_MACOS_KEYCHAIN_HELPER`
+ * If we trusted any existing path, an attacker with **env write** to the API child could set this to
+ * **their** binary; it would still receive our stdin protocol and could **exfiltrate** keys.
+ * **`milady-keychain-helper-path.ts`** restricts to SwiftPM release output or **`milady-dist/bin/`**.
+ *
+ * ### Reads
+ * **`security find-generic-password -w`** emits the password on **stdout** (not argv). Follow-up:
+ * in-process Keychain access — **`docs/ROADMAP.md`**.
  */
 import { execFile, spawn } from "node:child_process";
 import { access, constants as fsConstants } from "node:fs/promises";
@@ -77,6 +87,11 @@ function secretToolStoreWithStdin(
   });
 }
 
+/**
+ * Resolves the helper binary: env override (validated) or default SwiftPM build path (validated).
+ * **Why** both branches use **`resolveTrustedMiladyKeychainHelperExecutable`**: `existsSync` alone is
+ * insufficient — we also require executable bit, regular file, basename, and allowlisted location.
+ */
 function resolveMacosKeychainStoreHelper(): string | { error: string } {
   const here = path.dirname(fileURLToPath(import.meta.url));
   const defaultCandidate = path.resolve(

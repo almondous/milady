@@ -456,7 +456,10 @@ function DocumentDetailModal({
         <div className="flex-1 overflow-y-auto p-6 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
           {loading && (
             <div className="text-center py-12 text-muted font-bold tracking-wide animate-pulse">
-              <Spinner size={16} className="inline-block mr-3 align-middle text-accent" />
+              <Spinner
+                size={16}
+                className="inline-block mr-3 align-middle text-accent"
+              />
               {t("databaseview.Loading")}
             </div>
           )}

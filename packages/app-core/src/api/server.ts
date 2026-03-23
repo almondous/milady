@@ -1761,8 +1761,11 @@ async function handleMiladyCompatRoute(
       return true;
     }
     const _dbgConfig = loadElizaConfig();
-    const _dbgKey = (_dbgConfig.cloud as Record<string, unknown> | undefined)?.apiKey;
-    console.log(`[DEBUG cloud/compat] apiKey present: ${!!_dbgKey}, type: ${typeof _dbgKey}, cloud keys: ${JSON.stringify(Object.keys((_dbgConfig.cloud as Record<string, unknown>) ?? {}))}`);
+    const _dbgKey = (_dbgConfig.cloud as Record<string, unknown> | undefined)
+      ?.apiKey;
+    console.log(
+      `[DEBUG cloud/compat] apiKey present: ${!!_dbgKey}, type: ${typeof _dbgKey}, cloud keys: ${JSON.stringify(Object.keys((_dbgConfig.cloud as Record<string, unknown>) ?? {}))}`,
+    );
     return handleCloudCompatRoute(req, res, url.pathname, method, {
       config: _dbgConfig,
     });
@@ -2000,7 +2003,9 @@ async function handleMiladyCompatRoute(
     const config = loadElizaConfig();
     if (url.pathname === "/api/cloud/status") {
       const _ck = (config.cloud as Record<string, unknown> | undefined)?.apiKey;
-      console.log(`[DEBUG cloud/status] apiKey present: ${!!_ck}, cloud keys: ${JSON.stringify(Object.keys((config.cloud as Record<string, unknown>) ?? {}))}`);
+      console.log(
+        `[DEBUG cloud/status] apiKey present: ${!!_ck}, cloud keys: ${JSON.stringify(Object.keys((config.cloud as Record<string, unknown>) ?? {}))}`,
+      );
     }
 
     if (
@@ -2769,9 +2774,7 @@ async function handleMiladyCompatRoute(
           !replayBodyRecord.providerApiKey ||
           typeof replayBodyRecord.providerApiKey !== "string"
         ) {
-          const { getCloudSecret: getSecret } = await import(
-            "./cloud-secrets"
-          );
+          const { getCloudSecret: getSecret } = await import("./cloud-secrets");
           const sealedKey = getSecret("ELIZAOS_CLOUD_API_KEY");
           const diskConfig = loadElizaConfig();
           const apiKey =
@@ -2819,8 +2822,12 @@ async function handleMiladyCompatRoute(
               (body.largeModel as string) || "";
           }
         }
-        const _finalCloudKey = (config.cloud as Record<string, unknown> | undefined)?.apiKey;
-        console.log(`[DEBUG onboarding-save] cloud.apiKey present: ${!!_finalCloudKey}, isCloudMode: ${isCloudMode}, cloud keys: ${JSON.stringify(Object.keys((config.cloud as Record<string, unknown>) ?? {}))}`);
+        const _finalCloudKey = (
+          config.cloud as Record<string, unknown> | undefined
+        )?.apiKey;
+        console.log(
+          `[DEBUG onboarding-save] cloud.apiKey present: ${!!_finalCloudKey}, isCloudMode: ${isCloudMode}, cloud keys: ${JSON.stringify(Object.keys((config.cloud as Record<string, unknown>) ?? {}))}`,
+        );
         saveElizaConfig(config);
       } catch (err) {
         logger.warn(

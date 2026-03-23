@@ -463,7 +463,17 @@ Private keys are stored in two places:
 1. **Runtime memory** — `process.env.EVM_PRIVATE_KEY` and `process.env.SOLANA_PRIVATE_KEY` are set when keys are generated or imported.
 2. **Config file** — the `env` section of `milady.json` persists keys to disk. The config file is written with `0o600` permissions (owner read/write only) and the config directory is created with `0o700` permissions.
 
-**Planned:** optional storage in the OS secret store (macOS Keychain, Windows Credential Manager, Linux Secret Service) with a **per–state-directory vault id**, so keys are not persisted in plaintext config when enabled. See [Platform secure store (design)](./platform-secure-store.md). **macOS Node today:** Keychain **writes** use a small **Swift** helper (`milady-keychain-store`) that reads the secret on **stdin** (Security.framework); **reads** still use `security find-generic-password`. Linux uses **`secret-tool` stdin**. Details: [macOS Node implementation](./platform-secure-store.md#macos-keychain-cli-argv).
+**Planned / in progress:** optional storage in the OS secret store (macOS Keychain, Windows Credential Manager, Linux Secret Service) with a **per–state-directory vault id**, so keys are not persisted in plaintext config when enabled. See [Platform secure store (design)](./platform-secure-store.md).
+
+**macOS (Node API today) — WHYs:**
+
+- **Writes:** A **Swift** helper **`milady-keychain-store`** (sources under `packages/app-core/native/macos/milady-keychain-store/`) reads the secret on **stdin** and calls **Security.framework** (`SecItemAdd`). **Why not `security add-generic-password -w`:** that flag put the password on **argv**, visible to **`ps`**. **Why stdin:** same threat model as Linux **`secret-tool store`** — identifiers as args, material on stdin.
+
+- **Optional path `MILADY_MACOS_KEYCHAIN_HELPER`:** Used when the helper lives under **`milady-dist/bin/`** in a packaged app. **Why allowlisted paths only:** see [WHY this shape — path allowlist](./platform-secure-store.md#why-keychain-helper-shape).
+
+- **Reads:** Still **`security find-generic-password -w`** (password on **stdout**, not argv). **Why still acceptable for now:** no argv leakage; follow-up is in-process Keychain access ([Roadmap](../ROADMAP.md)).
+
+**Linux:** **`secret-tool`** with stdin for store operations. **Details:** [macOS Node implementation](./platform-secure-store.md#macos-keychain-cli-argv).
 
 ### Key Isolation for Sandboxed Agents
 

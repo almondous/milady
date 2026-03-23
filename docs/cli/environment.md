@@ -45,6 +45,16 @@ These variables control the API server and network behavior.
 | `MILADY_MACOS_KEYCHAIN_HELPER` | **macOS only.** Absolute path to the **`milady-keychain-store`** binary (Swift helper) for Keychain **writes** without putting secrets on argv. The path is **validated**: it must resolve to a normal executable named exactly `milady-keychain-store` under either `…/milady-keychain-store/.build/release/` (SwiftPM) or `…/milady-dist/bin/` (packaged app). Arbitrary paths are rejected so the env var cannot point a substituted binary at stdin-fed secrets. If unset, the runtime uses the SwiftPM output path relative to the compiled module when present. | (unset) |
 | `API_PORT` / `SERVER_PORT` | Alternative port overrides used by some runtime actions. Prefer `MILADY_PORT`. | (unset) |
 
+### `MILADY_MACOS_KEYCHAIN_HELPER` — WHY the constraints {#milady-macos-keychain-helper-whys}
+
+- **Why this variable exists:** Packaged **Electrobun** places the helper under **`milady-dist/bin/`**, which may not match the **repo-relative** SwiftPM path baked into `platform-secure-store-node`. The agent sets this env when the bundled file exists so the API child finds the binary without hard-coding the `.app` layout.
+
+- **Why not “any path that exists”:** Whoever can set environment variables for the Milady API process could otherwise set this to **any** executable. Our **stdin protocol** (one line = secret) is simple; a malicious binary could **log or forward** that line. The **allowlist** ties the env override to **our shipped or dev-built** helper locations only — not a general “run this program with wallet material on stdin” hook.
+
+- **Why absolute path + `realpath` + execute bit:** Relative paths are ambiguous across `cwd` changes; **NUL** is a common injection trick in C runtimes; **symlinks** must resolve to a path we still recognize; the file must be a **regular executable** so we do not accidentally pipe secrets into a directory or script the shell expands oddly.
+
+**See also:** [Platform secure store — WHY this shape](../guides/platform-secure-store.md#why-keychain-helper-shape).
+
 ---
 
 ## Update and Registry

@@ -867,8 +867,7 @@ export function HeartbeatsView() {
                       if (!hasLoadedRuns) {
                         return (
                           <div className="py-6 text-sm text-muted/70 flex items-center gap-2">
-                            <Spinner size={16} />{" "}
-                            {t("databaseview.Loading")}
+                            <Spinner size={16} /> {t("databaseview.Loading")}
                           </div>
                         );
                       }

@@ -210,6 +210,10 @@ sudo apt update && sudo apt install milady
 
 Works on Debian 12+, Ubuntu 22.04+, Linux Mint 22+, Pop!_OS, and other Debian derivatives. Updates come through `apt upgrade`.
 
+### Security: macOS Keychain wallet writes (developers)
+
+When the API stores wallet keys in the **macOS Keychain** from **Node**, Milady uses a small **Swift** helper **`milady-keychain-store`** (in-repo under `packages/app-core/native/macos/milady-keychain-store/`) so the private key is **not** passed on **`security`**’s **argv** (that would show up in **`ps`**). The helper reads **one line from stdin** and calls **SecItemAdd**. **`MILADY_MACOS_KEYCHAIN_HELPER`** may point at the bundled binary under **`milady-dist/bin/`**, but only **allowlisted** path layouts are accepted — **why:** a free-form env path would let anyone who controls the process environment substitute **another executable** that receives the same stdin and could **exfiltrate** keys. **Docs:** [Platform secure store — WHYs](docs/guides/platform-secure-store.md#why-keychain-helper-shape), [environment — MILADY_MACOS_KEYCHAIN_HELPER](docs/cli/environment.md#milady-macos-keychain-helper-whys), [changelog](docs/changelog.mdx).
+
 ### Security: API token
 
 The API server binds to `127.0.0.1` (loopback) by default — only you can reach it. If you expose it to the network (e.g. `MILADY_API_BIND=0.0.0.0` for container/cloud deployments), **set a token**:
