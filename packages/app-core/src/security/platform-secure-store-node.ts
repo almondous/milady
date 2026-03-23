@@ -6,11 +6,11 @@
  * the secret on **stdin** — same model as **Linux** `secret-tool store` (`secretToolStoreWithStdin`).
  * **Reads** still use `security find-generic-password -w`, which prints the secret to the pipe (not
  * argv). **Build:** `packages/app-core/native/macos/milady-keychain-store` (`swift build -c release`)
- * or set **`MILADY_MACOS_KEYCHAIN_HELPER`** to the binary path. See
+ * or set **`MILADY_MACOS_KEYCHAIN_HELPER`** to an allowlisted binary path (see
+ * `milady-keychain-helper-path.ts`). See
  * `docs/guides/platform-secure-store.md`.
  */
 import { execFile, spawn } from "node:child_process";
-import fs from "node:fs";
 import { access, constants as fsConstants } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,6 +20,10 @@ import {
   keychainAccountForSecretKind,
   MILADY_AGENT_VAULT_SERVICE,
 } from "./agent-vault-id";
+import {
+  resolveTrustedMiladyKeychainHelperExecutable,
+  validatedEnvMiladyKeychainHelperPath,
+} from "./milady-keychain-helper-path";
 import type {
   PlatformSecureStore,
   PlatformSecureStoreBackend,
@@ -73,20 +77,40 @@ function secretToolStoreWithStdin(
   });
 }
 
-function resolveMacosKeychainStoreHelper(): string | null {
-  const envPath = process.env.MILADY_MACOS_KEYCHAIN_HELPER?.trim();
-  if (envPath && fs.existsSync(envPath)) {
-    return envPath;
-  }
+function resolveMacosKeychainStoreHelper(): string | { error: string } {
   const here = path.dirname(fileURLToPath(import.meta.url));
-  const candidate = path.resolve(
+  const defaultCandidate = path.resolve(
     here,
     "../../native/macos/milady-keychain-store/.build/release/milady-keychain-store",
   );
-  if (fs.existsSync(candidate)) {
-    return candidate;
+
+  const envPath = process.env.MILADY_MACOS_KEYCHAIN_HELPER?.trim();
+  if (envPath) {
+    if (!path.isAbsolute(envPath) || envPath.includes("\0")) {
+      return {
+        error:
+          "MILADY_MACOS_KEYCHAIN_HELPER must be an absolute path with no NUL bytes.",
+      };
+    }
+    const trusted = validatedEnvMiladyKeychainHelperPath(envPath);
+    if (trusted) {
+      return trusted;
+    }
+    return {
+      error:
+        "MILADY_MACOS_KEYCHAIN_HELPER is not an allowed milady-keychain-store path (must be under …/milady-keychain-store/.build/release/ or …/milady-dist/bin/; see docs/guides/platform-secure-store.md).",
+    };
   }
-  return null;
+
+  const builtIn =
+    resolveTrustedMiladyKeychainHelperExecutable(defaultCandidate);
+  if (builtIn) {
+    return builtIn;
+  }
+  return {
+    error:
+      "macOS keychain helper missing: build packages/app-core/native/macos/milady-keychain-store (swift build -c release) or set MILADY_MACOS_KEYCHAIN_HELPER to the bundled path under milady-dist/bin/.",
+  };
 }
 
 /** Store generic Keychain password via Security.framework helper (secret on stdin, not argv). */
@@ -96,15 +120,12 @@ function macKeychainStoreWithStdin(
   secretLine: string,
 ): Promise<void> {
   return new Promise((resolve, reject) => {
-    const helper = resolveMacosKeychainStoreHelper();
-    if (!helper) {
-      reject(
-        new Error(
-          "macOS keychain helper missing: build packages/app-core/native/macos/milady-keychain-store (swift build -c release) or set MILADY_MACOS_KEYCHAIN_HELPER",
-        ),
-      );
+    const helperOrErr = resolveMacosKeychainStoreHelper();
+    if (typeof helperOrErr !== "string") {
+      reject(new Error(helperOrErr.error));
       return;
     }
+    const helper = helperOrErr;
     const child = spawn(helper, [service, account], {
       stdio: ["pipe", "pipe", "pipe"],
     });

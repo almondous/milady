@@ -6,7 +6,7 @@ description: What's new in Milady — features, improvements, and fixes.
 <Update label="2026-03-24" description="Security: Keychain stdin helper, cloud opt-in, wallet store gates" tags={["Security", "Docs"]}>
 ## macOS Keychain writes — `milady-keychain-store` (stdin, Security.framework)
 
-**Why:** `security add-generic-password -w` put private keys on **argv** (`ps`-visible). **Fix:** Swift helper `packages/app-core/native/macos/milady-keychain-store` reads the secret on **stdin** and calls **SecItemAdd**; override path with **`MILADY_MACOS_KEYCHAIN_HELPER`**. Reads still use `security find-generic-password` (secret on stdout, not argv).
+**Why:** `security add-generic-password -w` put private keys on **argv** (`ps`-visible). **Fix:** Swift helper `packages/app-core/native/macos/milady-keychain-store` (sources committed; SwiftPM `.build/` gitignored) reads the secret on **stdin** and calls **SecItemAdd**. Optional **`MILADY_MACOS_KEYCHAIN_HELPER`** must be an absolute path that `realpath`s to an executable named exactly `milady-keychain-store` under the SwiftPM release output or **`milady-dist/bin/`** — arbitrary paths are rejected. Reads still use `security find-generic-password` (secret on stdout, not argv).
 
 **Docs:** [Platform secure store — macOS](/guides/platform-secure-store#macos-keychain-cli-argv), [environment](/cli/environment#server-configuration).
 

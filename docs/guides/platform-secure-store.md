@@ -138,9 +138,9 @@ A small **Swift** helper under `packages/app-core/native/macos/milady-keychain-s
 cd packages/app-core/native/macos/milady-keychain-store && swift build -c release
 ```
 
-The runtime looks for `.build/release/milady-keychain-store` next to the compiled `platform-secure-store-node` module, or use **`MILADY_MACOS_KEYCHAIN_HELPER`** with an absolute path to the binary.
+The runtime looks for `.build/release/milady-keychain-store` next to the compiled `platform-secure-store-node` module (same validation as below), or set **`MILADY_MACOS_KEYCHAIN_HELPER`** to an **absolute** path. That path is **not** trusted blindly: it must `realpath` to an executable file named exactly `milady-keychain-store` whose path ends with either the SwiftPM layout (`…/milady-keychain-store/.build/release/milady-keychain-store`) or the packaged layout (`…/milady-dist/bin/milady-keychain-store`). Relative paths, NUL bytes, wrong basenames, and non-executables are rejected.
 
-**Packaged desktop:** place the release-built helper at **`milady-dist/bin/milady-keychain-store`**. Electrobun’s embedded agent sets **`MILADY_MACOS_KEYCHAIN_HELPER`** automatically when that file exists.
+**Packaged desktop:** place the release-built helper at **`milady-dist/bin/milady-keychain-store`**. Electrobun’s embedded agent sets **`MILADY_MACOS_KEYCHAIN_HELPER`** automatically when that file exists (the resolved path satisfies the allowlist).
 
 If the helper is missing, **set** returns an error (migrate / wallet write fails with a clear message).
 
