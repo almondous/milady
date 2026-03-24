@@ -272,19 +272,13 @@
               "plugin-registry/platform/msteams",
               "plugin-registry/platform/googlechat",
               "plugin-registry/platform/mattermost",
-=======
               "plugin-registry/platform/twitch",
               "plugin-registry/platform/wechat",
->>>>>>> 8c21d81 (docs: add 12 missing nav entries and flesh out stub plugin/connector docs (#1301))
               "plugin-registry/platform/matrix",
               "plugin-registry/platform/nostr",
-              "plugin-registry/platform/twitch",
               "plugin-registry/platform/feishu",
-<<<<<<< HEAD
-              "plugin-registry/platform/blooio",
               "plugin-registry/platform/lens",
               "plugin-registry/platform/retake",
-              "plugin-registry/platform/wechat",
               "plugin-registry/platform/bluesky",
               "plugin-registry/platform/instagram",
               "plugin-registry/platform/line",
