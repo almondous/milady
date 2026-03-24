@@ -19,16 +19,16 @@ A plugin is a self-contained module that registers one or more of:
 
 <CardGroup cols={2}>
 
-<Card title="Core Plugins" icon="cube" href="/plugin-registry/bootstrap">
-  Essential plugins that ship with every Milady installation — message processing, knowledge, database, and secrets.
+<Card title="Core Plugins" icon="cube" href="/plugin-registry/knowledge">
+  Essential plugins that ship with every Milady installation — sql (database adapter), local-embedding (memory embeddings), knowledge, form, cron, shell, agent-skills, trajectory-logger, and agent-orchestrator.
 </Card>
 
 <Card title="Model Providers" icon="brain" href="/plugin-registry/llm/openai">
-  LLM integrations for OpenAI, Anthropic, Google, Groq, Ollama, OpenRouter, and DeepSeek.
+  LLM integrations for OpenAI, Anthropic, Google Gemini, Groq, Ollama, OpenRouter, DeepSeek, xAI, Mistral, Cohere, Together, Qwen, Minimax, and Pi AI.
 </Card>
 
 <Card title="Platform Connectors" icon="plug" href="/plugin-registry/platform/discord">
-  Bridges to messaging platforms — Discord, Telegram, Twitter, Slack, WhatsApp, Farcaster, Signal, iMessage, BlueBubbles, MS Teams, Google Chat, Mattermost, Matrix, Nostr, Twitch, Feishu, Blooio, and more.
+  Bridges to 30+ messaging platforms — Discord, Telegram, Twitter, Slack, WhatsApp, Signal, iMessage, BlueBubbles, Blooio, MS Teams, Google Chat, Mattermost, Farcaster, Bluesky, Instagram, Twitch, WeChat, Feishu, Matrix, Nostr, Lens, LINE, Zalo, Twilio, GitHub, Gmail Watch, Nextcloud Talk, Tlon, Retake, and more.
 </Card>
 
 <Card title="DeFi & Blockchain" icon="wallet" href="/plugin-registry/defi/evm">
