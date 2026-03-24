@@ -44,16 +44,24 @@ Connectors are platform bridges that allow your agent to communicate across mess
 | Google Chat | Service account | Yes | Yes (spaces) | Yes |
 | Twitter | API keys + tokens | DMs | N/A | No |
 | Farcaster | Neynar API key + signer | Casts | Yes (channels) | No |
+| Bluesky | Account credentials | Posts | N/A | No |
+| Instagram | Username + password | DMs | N/A | No |
+| Twitch | Client ID + access token | Yes (chat) | Yes (channels) | No |
 | Mattermost | Bot token | Yes | Yes (channels) | No |
 | WeChat | Proxy API key + QR code | Yes | Yes | Yes |
-| Farcaster | Neynar API key + signer | No | No (casts/channels) | Yes |
-| Mattermost | Bot token | Yes | Yes (channels) | Yes |
-| Matrix | Access token | Yes | Yes (rooms/spaces) | Yes |
-| Nostr | Private key (nsec/hex) | Yes | No | Yes |
-| Twitch | Access token + client ID | No | Yes (channels) | Yes |
-| Feishu/Lark | App ID + secret | Yes | Yes (group chats) | Yes |
-| Blooio | API key | Yes (SMS) | No | Yes |
-| Lens | API key + wallet key | No | No (social feed) | Yes |
+| Matrix | Access token | Yes | Yes (rooms) | No |
+| Feishu / Lark | App ID + secret | Yes | Yes (group chats) | No |
+| Nostr | Private key (nsec/hex) | Yes (NIP-04) | N/A | No |
+| LINE | Channel access token + secret | Yes | Yes | No |
+| Zalo | Access token | Yes | Yes | No |
+| Twilio | Account SID + auth token | SMS/Voice | N/A | No |
+| GitHub | API token | Issues/PRs | Yes (repos) | No |
+| Gmail Watch | Service account / OAuth | N/A | N/A | No |
+| Nextcloud Talk | Server credentials | Yes | Yes (rooms) | No |
+| Tlon | Ship credentials | Yes | Yes (Urbit chats) | No |
+| Lens | API key | Yes | N/A | No |
+| Retake | Access token | Yes | Yes | No |
+| Blooio | API key + webhook | Yes | Yes | No |
 
 ---
 
