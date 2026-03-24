@@ -248,7 +248,13 @@
               "plugin-registry/platform/bluebubbles",
               "plugin-registry/platform/msteams",
               "plugin-registry/platform/googlechat",
-              "plugin-registry/platform/mattermost"
+              "plugin-registry/platform/mattermost",
+              "plugin-registry/platform/matrix",
+              "plugin-registry/platform/nostr",
+              "plugin-registry/platform/twitch",
+              "plugin-registry/platform/feishu",
+              "plugin-registry/platform/blooio",
+              "plugin-registry/platform/lens"
             ]
           },
           {

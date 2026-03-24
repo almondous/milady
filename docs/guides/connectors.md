@@ -1,7 +1,7 @@
 ---
 title: "Platform Connectors"
 sidebarTitle: "Connectors"
-description: "Platform bridges for Discord, Telegram, Slack, WhatsApp, Signal, iMessage, BlueBubbles, MS Teams, Google Chat, and Twitter."
+description: "Platform bridges for Discord, Telegram, Slack, WhatsApp, Signal, iMessage, BlueBubbles, MS Teams, Google Chat, Twitter, Farcaster, Mattermost, Matrix, Nostr, Twitch, Feishu, Blooio, and more."
 ---
 
 Connectors are platform bridges that allow your agent to communicate across messaging platforms and social networks. Each connector handles authentication, message routing, session management, and platform-specific features.
@@ -41,6 +41,14 @@ Connectors are platform bridges that allow your agent to communicate across mess
 | Google Chat | Service account | Yes | Yes (spaces) | Yes |
 | Twitter | API keys + tokens | DMs | N/A | No |
 | WeChat | Proxy API key + QR code | Yes | Yes | Yes |
+| Farcaster | Neynar API key + signer | No | No (casts/channels) | Yes |
+| Mattermost | Bot token | Yes | Yes (channels) | Yes |
+| Matrix | Access token | Yes | Yes (rooms/spaces) | Yes |
+| Nostr | Private key (nsec/hex) | Yes | No | Yes |
+| Twitch | Access token + client ID | No | Yes (channels) | Yes |
+| Feishu/Lark | App ID + secret | Yes | Yes (group chats) | Yes |
+| Blooio | API key | Yes (SMS) | No | Yes |
+| Lens | API key + wallet key | No | No (social feed) | Yes |
 
 ---
 
@@ -51,7 +59,7 @@ Connectors are configured in the `connectors` section of `milady.json`. Common f
 | Field | Type | Description |
 |-------|------|-------------|
 | `enabled` | boolean | Enable or disable the connector |
-| `dmPolicy` | string | DM acceptance: `"pairing"` (default), `"open"`, or `"closed"` |
+| `dmPolicy` | string | DM acceptance: `"pairing"` (default), `"allowlist"`, `"open"`, or `"disabled"` |
 | `allowFrom` | string[] | Allowlist of user IDs (required when `dmPolicy: "open"`) |
 | `groupPolicy` | string | Group message policy: `"allowlist"` (default) or `"open"` |
 | `groupAllowFrom` | string[] | Allowlist of group IDs |
@@ -559,8 +567,9 @@ The `dmPolicy` options are:
 | Policy | Behavior |
 |--------|----------|
 | `pairing` | Default. Agent responds after a pairing/onboarding flow. |
+| `allowlist` | Agent responds only to users in the `allowFrom` list. |
 | `open` | Agent responds to all DMs. Requires `allowFrom: ["*"]`. |
-| `closed` | Agent does not respond to DMs. |
+| `disabled` | Agent does not respond to DMs. |
 
 ---
 

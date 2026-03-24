@@ -57,22 +57,42 @@ export DISCORD_BOT_TOKEN=YOUR_BOT_TOKEN
 | Field | Required | Description |
 |-------|----------|-------------|
 | `botToken` | Yes | Discord bot token |
-| `enabled` | No | Set `false` to disable (default: `true`) |
-| `allowedChannels` | No | Array of channel IDs to respond in |
-| `ignoredChannels` | No | Array of channel IDs to ignore |
-| `prefix` | No | Command prefix (default: none, uses bot mentions) |
+| `enabled` | No | Set `false` to disable (default: auto-enabled when token is present) |
+| `groupPolicy` | No | `"open"`, `"disabled"`, or `"allowlist"` (default: `"allowlist"`) |
+| `guilds` | No | Per-guild settings with channel allowlists and per-channel config |
+| `dm.enabled` | No | Enable/disable DMs |
+| `dm.policy` | No | `"pairing"`, `"allowlist"`, `"open"`, or `"disabled"` (default: `"pairing"`) |
+| `historyLimit` | No | Max messages in conversation context |
+| `blockStreaming` | No | Disable streaming responses |
+| `replyToMode` | No | `"off"`, `"first"`, or `"all"` — when to use Discord reply threading |
 
 ```json
 {
   "connectors": {
     "discord": {
       "botToken": "YOUR_BOT_TOKEN",
-      "allowedChannels": ["1234567890123456789"],
-      "prefix": "!"
+      "groupPolicy": "allowlist",
+      "guilds": {
+        "SERVER_ID": {
+          "requireMention": true,
+          "channels": {
+            "CHANNEL_ID": {
+              "allow": true,
+              "requireMention": false
+            }
+          }
+        }
+      },
+      "dm": {
+        "enabled": true,
+        "policy": "pairing"
+      }
     }
   }
 }
 ```
+
+For the full configuration reference (actions, retry, heartbeat, multi-account, PluralKit, exec approvals), see the [Discord Connector Guide](/connectors/discord).
 
 ## Features
 
