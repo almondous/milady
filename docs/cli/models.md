@@ -40,10 +40,18 @@ milady models
   OpenAI (GPT): not set
   Vercel AI Gateway: not set
   Google (Gemini): not set
+  Google Antigravity: not set
   Groq: not set
   xAI (Grok): not set
   OpenRouter: not set
+  DeepSeek: not set
+  Together AI: not set
+  Mistral: not set
+  Cohere: not set
+  Perplexity: not set
+  Zai: not set
   Ollama (local): not set
+  elizaOS Cloud: not set
 ```
 
 Each line shows `configured` if the corresponding environment variable is set and non-empty, or `not set` if it is absent or empty.
@@ -56,10 +64,18 @@ Each line shows `configured` if the corresponding environment variable is set an
 | `OPENAI_API_KEY` | OpenAI (GPT) | GPT-4o, GPT-4, and other OpenAI models |
 | `AI_GATEWAY_API_KEY` | Vercel AI Gateway | Routes requests through the Vercel AI Gateway |
 | `GOOGLE_API_KEY` | Google (Gemini) | Gemini model family |
+| `GOOGLE_CLOUD_API_KEY` | Google Antigravity | Google Cloud-specific models |
 | `GROQ_API_KEY` | Groq | Fast inference via Groq hardware |
 | `XAI_API_KEY` | xAI (Grok) | Grok model family |
 | `OPENROUTER_API_KEY` | OpenRouter | Unified API for many providers |
+| `DEEPSEEK_API_KEY` | DeepSeek | DeepSeek model family |
+| `TOGETHER_API_KEY` | Together AI | Together AI inference |
+| `MISTRAL_API_KEY` | Mistral | Mistral model family |
+| `COHERE_API_KEY` | Cohere | Cohere model family |
+| `PERPLEXITY_API_KEY` | Perplexity | Perplexity model family |
+| `ZAI_API_KEY` | Zai | Zai model provider |
 | `OLLAMA_BASE_URL` | Ollama (local) | Local models via Ollama (URL, not a key) |
+| `ELIZAOS_CLOUD_API_KEY` | elizaOS Cloud | Cloud-hosted model inference via elizaOS |
 
 ## Setting Provider Keys
 

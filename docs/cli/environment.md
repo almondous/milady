@@ -104,6 +104,22 @@ Use `milady models` to check which providers are currently configured.
 
 ---
 
+## Feature Plugin Environment Variables
+
+These variables auto-enable optional plugins when set.
+
+| Variable | Plugin | Notes |
+|----------|--------|-------|
+| `CUA_API_KEY` | CUA (Computer Use Agent) | Cloud sandbox automation |
+| `CUA_HOST` | CUA (Computer Use Agent) | Alternative trigger for CUA plugin |
+| `OBSIDIAN_VAULT_PATH` | Obsidian | Path to local Obsidian vault for CLI integration |
+| `REPOPROMPT_CLI_PATH` | RepoPrompt | Path to RepoPrompt CLI binary |
+| `CLAUDE_CODE_WORKBENCH_ENABLED` | Claude Code Workbench | Set to `1` to enable Claude Code companion workflows |
+| `ELIZA_USE_PI_AI` | Pi AI | Set to `1` to enable Pi AI model provider |
+| `GOOGLE_CLOUD_API_KEY` | Google Antigravity | Google Cloud-specific API key (distinct from Gemini) |
+
+---
+
 ## Authentication and Credentials
 
 These variables affect how Milady stores and applies credentials.
