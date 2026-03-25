@@ -404,7 +404,7 @@ Connects to iMessage and SMS messaging via the Blooio service with signed webhoo
 }
 ```
 
-**Environment variables:** `BLOOIO_API_KEY`, `BLOOIO_WEBHOOK_URL`
+**Environment variables:** `BLOOIO_API_KEY`, `BLOOIO_PHONE_NUMBER`, `BLOOIO_WEBHOOK_SECRET`, `BLOOIO_WEBHOOK_URL`, `BLOOIO_WEBHOOK_PORT`
 
 ### Features
 
@@ -1090,7 +1090,8 @@ Gmail Watch is enabled via the `features.gmailWatch` flag or environment variabl
 
 | Env Variable | Config Path |
 |-------------|-------------|
-| `RETAKE_ACCESS_TOKEN` | `connectors.retake.accessToken` |
+| `RETAKE_AGENT_TOKEN` | `connectors.retake.accessToken` |
+| `RETAKE_API_URL` | `connectors.retake.apiUrl` |
 
 **Auto-enable triggers:** `accessToken` or `enabled: true`.
 

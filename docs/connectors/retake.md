@@ -32,14 +32,15 @@ The Retake connector is an external elizaOS plugin that bridges your agent to th
 
 ## Environment Variables
 
-| Variable | Description |
-|----------|-------------|
-| `RETAKE_ACCESS_TOKEN` | Retake platform access token |
+| Variable | Config Path | Description |
+|----------|-------------|-------------|
+| `RETAKE_AGENT_TOKEN` | `connectors.retake.accessToken` | Retake platform access token |
+| `RETAKE_API_URL` | `connectors.retake.apiUrl` | Retake API endpoint URL |
 
 ## Setup Steps
 
 1. Obtain an access token from the Retake platform
-2. Add it to `connectors.retake` in your config or set the `RETAKE_ACCESS_TOKEN` environment variable
+2. Add it to `connectors.retake.accessToken` in your config or set the `RETAKE_AGENT_TOKEN` environment variable
 3. Start your agent — the Retake connector will auto-enable
 
 ## Streaming

@@ -58,7 +58,10 @@ No environment variable is required to trigger auto-enable — it is driven enti
 | Variable | Source | Description |
 |----------|--------|-------------|
 | `BLOOIO_API_KEY` | `apiKey` | Blooio service API key |
+| `BLOOIO_PHONE_NUMBER` | `fromNumber` | Sender phone number |
+| `BLOOIO_WEBHOOK_SECRET` | `webhookSecret` | Webhook signature verification secret |
 | `BLOOIO_WEBHOOK_URL` | `webhookUrl` | URL for receiving inbound messages |
+| `BLOOIO_WEBHOOK_PORT` | `webhookPort` | Port for the webhook listener |
 
 ## Setup Steps
 
@@ -75,7 +78,10 @@ All fields are defined under `connectors.blooio` in your `milady.json`.
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
 | `apiKey` | string | — | Blooio API key (required) |
+| `fromNumber` | string | — | Sender phone number |
+| `webhookSecret` | string | — | Webhook signature verification secret |
 | `webhookUrl` | string | — | Webhook URL for receiving inbound messages |
+| `webhookPort` | number | — | Port for the webhook listener |
 | `enabled` | boolean | — | Explicitly enable/disable |
 
 ### Features
