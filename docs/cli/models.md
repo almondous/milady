@@ -50,16 +50,30 @@ Each line shows `configured` if the corresponding environment variable is set an
 
 ## Supported Providers
 
+The `models` command checks these environment variables:
+
 | Environment Variable | Provider | Notes |
 |---------------------|----------|-------|
 | `ANTHROPIC_API_KEY` | Anthropic (Claude) | Claude 3 and 4 model families |
 | `OPENAI_API_KEY` | OpenAI (GPT) | GPT-4o, GPT-4, and other OpenAI models |
 | `AI_GATEWAY_API_KEY` | Vercel AI Gateway | Routes requests through the Vercel AI Gateway |
-| `GOOGLE_API_KEY` | Google (Gemini) | Gemini model family |
+| `GEMINI_API_KEY` | Google (Gemini) | Gemini model family (alias: `GOOGLE_API_KEY`) |
 | `GROQ_API_KEY` | Groq | Fast inference via Groq hardware |
 | `XAI_API_KEY` | xAI (Grok) | Grok model family |
 | `OPENROUTER_API_KEY` | OpenRouter | Unified API for many providers |
 | `OLLAMA_BASE_URL` | Ollama (local) | Local models via Ollama (URL, not a key) |
+
+Additional providers are recognized by the runtime and by `milady doctor` but are not shown in the `models` command output:
+
+| Environment Variable | Provider |
+|---------------------|----------|
+| `DEEPSEEK_API_KEY` | DeepSeek |
+| `TOGETHER_API_KEY` | Together AI |
+| `MISTRAL_API_KEY` | Mistral |
+| `COHERE_API_KEY` | Cohere |
+| `PERPLEXITY_API_KEY` | Perplexity |
+| `ZAI_API_KEY` | Zai |
+| `ELIZAOS_CLOUD_API_KEY` | elizaOS Cloud |
 
 ## Setting Provider Keys
 

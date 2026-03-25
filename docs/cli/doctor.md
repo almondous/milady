@@ -1,29 +1,46 @@
 ---
 title: "milady doctor"
 sidebarTitle: "doctor"
-description: "Run diagnostics to verify your Milady installation (planned)."
+description: "Run diagnostics to verify your Milady installation."
 ---
 
-<Warning>
-The `doctor` command is **not yet implemented**. This page describes the planned behavior for an upcoming release. Running `milady doctor` will currently produce an "unknown command" error.
-</Warning>
+The `doctor` command runs a suite of diagnostic checks to verify that your Milady installation is healthy and properly configured. It inspects the runtime environment, configuration, storage, and network connectivity, then prints a structured report with pass/fail indicators and suggested fixes.
 
-The `doctor` command will run a suite of diagnostic checks to verify that your Milady installation is healthy and properly configured. It will inspect the runtime environment, configuration, API key availability, plugin state, and network connectivity, then print a structured report with pass/fail indicators and suggested fixes.
-
-## Planned Usage
+## Usage
 
 ```bash
-milady doctor
+milady doctor [options]
 ```
 
-## Planned Diagnostic Checks
+## Options
 
-### Runtime
+| Flag | Type | Default | Description |
+|------|------|---------|-------------|
+| `--fix` | boolean | `false` | Automatically fix issues where possible (only auto-runs safe `eliza` sub-commands) |
+| `--json` | boolean | `false` | Output results as JSON (CI-friendly). Exits with code 1 if any check fails |
+| `--no-ports` | boolean | `false` | Skip port availability checks |
+
+Global flags:
+
+| Flag | Description |
+|------|-------------|
+| `-v, --version` | Print the current Milady version and exit |
+| `--help`, `-h` | Show help for this command |
+| `--profile <name>` | Use a named configuration profile (state dir becomes `~/.milady-<name>/`) |
+| `--dev` | Shorthand for `--profile dev` (also sets the gateway port to `19001`) |
+| `--verbose` | Enable informational runtime logs |
+| `--debug` | Enable debug-level runtime logs |
+| `--no-color` | Disable ANSI colors |
+
+## Diagnostic Checks
+
+Checks are grouped into four categories:
+
+### System
 
 | Check | Pass Condition |
 |-------|---------------|
-| Node.js / Bun version | Runtime meets minimum version requirement |
-| CLI version | Installed version matches the latest on the active channel |
+| Runtime version | Bun >= 1.0 or Node.js meets minimum version |
 | Config file readable | `~/.milady/milady.json` exists and is valid JSON |
 | State directory writable | `~/.milady/` can be written to |
 
@@ -31,52 +48,94 @@ milady doctor
 
 | Check | Pass Condition |
 |-------|---------------|
-| Config file valid | File parses without errors and matches the expected schema |
+| Config file valid | File parses without errors and matches expected schema |
 | Workspace directory | Workspace directory exists and contains bootstrap files |
-| Config path resolution | `MILADY_STATE_DIR` and `MILADY_CONFIG_PATH` resolve to accessible paths |
+| At least one model provider | One or more model provider API keys are set |
 
-### API Keys
+### Storage
 
 | Check | Pass Condition |
 |-------|---------------|
-| At least one model provider configured | One or more model provider environment variables is set |
-| Anthropic API key | `ANTHROPIC_API_KEY` is set (checked if present) |
-| OpenAI API key | `OPENAI_API_KEY` is set (checked if present) |
-| Other provider keys | Any other provider keys detected |
+| Disk space | Sufficient free disk space available |
+| Database accessible | SQLite database is readable and writable |
 
-### Connectivity
+### Network
 
 | Check | Pass Condition |
 |-------|---------------|
 | API server reachable | Port `2138` (or `MILADY_PORT`) responds to a TCP probe |
-| npm registry reachable | The plugin registry endpoint is accessible |
 
-### Plugins
-
-| Check | Pass Condition |
-|-------|---------------|
-| Custom plugins valid | All plugins in `~/.milady/plugins/custom/` pass the plugin validation test |
-| Plugin registry cache | Registry cache file is present and not stale |
-| Installed plugins | All registry-installed plugins are present on disk |
-
-## Workarounds Until `doctor` Exists
-
-You can manually verify your installation using existing commands:
+## Examples
 
 ```bash
-# Check model providers
-milady models
+# Run all checks
+milady doctor
 
-# Validate custom plugins
-milady plugins test
+# Output JSON for CI pipelines
+milady doctor --json
 
-# Inspect config file location and values
-milady config path
-milady config show
+# Auto-fix issues where possible
+milady doctor --fix
 
-# Verify workspace setup
-milady setup
+# Skip network port checks
+milady doctor --no-ports
 ```
+
+## Output
+
+Human-readable output groups results by category:
+
+```
+Eliza Health Check
+
+  System
+  ✓ Runtime              Bun 1.2.x
+  ✓ Config file          valid JSON
+
+  Configuration
+  ✓ Workspace            /home/you/.milady/workspace
+  ✓ Model provider       Anthropic (Claude)
+
+  Storage
+  ✓ Disk space           42 GB free
+  ✓ Database             accessible
+
+  Network
+  ✓ API port             2138 available
+
+  Everything looks good. Ready to run milady start.
+```
+
+If issues are found:
+
+```
+  ✗ Model provider       no API keys configured
+      fix: milady setup
+
+  1 issue found. Run milady doctor --fix to auto-remediate.
+```
+
+### JSON Output
+
+With `--json`, the output is a JSON object:
+
+```json
+{
+  "summary": { "pass": 6, "warn": 0, "fail": 1, "skip": 0 },
+  "checks": [
+    {
+      "label": "Runtime",
+      "status": "pass",
+      "category": "system",
+      "detail": "Bun 1.2.x"
+    }
+  ]
+}
+```
+
+## Auto-Fix Behavior
+
+When `--fix` is passed, the doctor attempts to auto-remediate failing checks that are marked as safe to fix automatically. Only `eliza` sub-commands are auto-run (e.g., `eliza setup`). Other fixes (like `chmod` or manual steps) are displayed but not executed automatically.
 
 ## Related
 
