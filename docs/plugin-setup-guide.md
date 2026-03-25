@@ -86,9 +86,9 @@ where to get the credentials, minimum required fields, and tips for optional fie
 ### Ollama (Local Models)
 **Get credentials:** No API key needed — install Ollama locally
 **Setup:** https://ollama.ai — run `ollama pull llama3.2` to download a model
-**Minimum required:** `OLLAMA_API_ENDPOINT` = `http://localhost:11434/api`
+**Minimum required:** `OLLAMA_BASE_URL` = `http://localhost:11434`
 **Variables:**
-- `OLLAMA_API_ENDPOINT` — Default: `http://localhost:11434/api`
+- `OLLAMA_BASE_URL` — Default: `http://localhost:11434` (auto-enables the Ollama plugin)
 - `OLLAMA_SMALL_MODEL` — e.g. `llama3.2:3b`
 - `OLLAMA_MEDIUM_MODEL` — e.g. `llama3.2`
 - `OLLAMA_LARGE_MODEL` — e.g. `llama3.3:70b`
@@ -116,6 +116,108 @@ where to get the credentials, minimum required fields, and tips for optional fie
 - `AI_GATEWAY_IMAGE_MODEL` — For image generation
 - `AI_GATEWAY_TIMEOUT_MS` — Request timeout, default 30000ms
 **Tips:** Routes model calls through Vercel's AI gateway for caching, rate limiting, and observability. Useful if you're already on Vercel.
+
+### Google Antigravity (Vertex AI)
+**Get credentials:** https://console.cloud.google.com → APIs & Services → Credentials
+**Minimum required:** `GOOGLE_CLOUD_API_KEY`
+**Variables:**
+- `GOOGLE_CLOUD_API_KEY` — API key from Google Cloud Console
+**Tips:** Uses Google Cloud / Vertex AI models. Useful when you need Vertex-specific models or are already using Google Cloud infrastructure.
+
+### DeepSeek
+**Get credentials:** https://platform.deepseek.com/api_keys
+**Minimum required:** `DEEPSEEK_API_KEY`
+**Variables:**
+- `DEEPSEEK_API_KEY` — Your secret key from platform.deepseek.com
+- `DEEPSEEK_SMALL_MODEL` — e.g. `deepseek-chat`
+- `DEEPSEEK_LARGE_MODEL` — e.g. `deepseek-reasoner`
+**Tips:** Strong at reasoning and code tasks. DeepSeek Reasoner is competitive with top models at lower cost.
+
+### Together AI
+**Get credentials:** https://api.together.xyz/settings/api-keys
+**Minimum required:** `TOGETHER_API_KEY`
+**Variables:**
+- `TOGETHER_API_KEY` — From your Together AI dashboard
+- `TOGETHER_SMALL_MODEL` — e.g. `meta-llama/Llama-3.3-70B-Instruct-Turbo`
+- `TOGETHER_LARGE_MODEL` — e.g. `meta-llama/Meta-Llama-3.1-405B-Instruct-Turbo`
+**Tips:** Hosts open-source models with fast inference. Good for running Llama, Mistral, and other open models without self-hosting.
+
+### Mistral
+**Get credentials:** https://console.mistral.ai/api-keys
+**Minimum required:** `MISTRAL_API_KEY`
+**Variables:**
+- `MISTRAL_API_KEY` — From console.mistral.ai
+- `MISTRAL_SMALL_MODEL` — e.g. `mistral-small-latest`
+- `MISTRAL_LARGE_MODEL` — e.g. `mistral-large-latest`
+**Tips:** European AI lab with strong multilingual models. Mixtral is a great cost-effective option.
+
+### Cohere
+**Get credentials:** https://dashboard.cohere.com/api-keys
+**Minimum required:** `COHERE_API_KEY`
+**Variables:**
+- `COHERE_API_KEY` — From dashboard.cohere.com
+- `COHERE_SMALL_MODEL` — e.g. `command-r`
+- `COHERE_LARGE_MODEL` — e.g. `command-r-plus`
+- `COHERE_EMBEDDING_MODEL` — e.g. `embed-english-v3.0`
+**Tips:** Strong at retrieval-augmented generation. Command R+ is excellent for tool use and structured outputs.
+
+### Perplexity
+**Get credentials:** https://www.perplexity.ai/settings/api
+**Minimum required:** `PERPLEXITY_API_KEY`
+**Variables:**
+- `PERPLEXITY_API_KEY` — From perplexity.ai settings
+- `PERPLEXITY_SMALL_MODEL` — e.g. `sonar-small-online`
+- `PERPLEXITY_LARGE_MODEL` — e.g. `sonar-medium-online`
+**Tips:** Best for search-augmented generation. Models have built-in web search, so answers are grounded in current information.
+
+### Qwen
+**Minimum required:** Configure via plugin entry in `milady.json`
+**Setup:**
+```json5
+{
+  plugins: {
+    entries: {
+      qwen: { enabled: true }
+    }
+  }
+}
+```
+**Tips:** Alibaba's Qwen models. No env var auto-enable — must be explicitly enabled in plugin configuration or via auth profiles.
+
+### MiniMax
+**Minimum required:** Configure via plugin entry in `milady.json`
+**Setup:**
+```json5
+{
+  plugins: {
+    entries: {
+      minimax: { enabled: true }
+    }
+  }
+}
+```
+**Tips:** MiniMax language models. No env var auto-enable — must be explicitly enabled in plugin configuration or via auth profiles.
+
+### Pi AI
+**Minimum required:** `ELIZA_USE_PI_AI=true`
+**Variables:**
+- `ELIZA_USE_PI_AI` — Set to `true` to enable the Pi AI provider
+**Tips:** Inflection Pi conversational models. Optimized for natural, empathetic conversation.
+
+### Zai
+**Get credentials:** From Homunculus Labs
+**Minimum required:** `ZAI_API_KEY`
+**Variables:**
+- `ZAI_API_KEY` — Your Zai API key from Homunculus Labs
+**Tips:** Plugin package is `@homunculuslabs/plugin-zai` (not `@elizaos/*`).
+
+### elizaOS Cloud
+**Get credentials:** From elizaOS Cloud
+**Minimum required:** `ELIZAOS_CLOUD_API_KEY` or `ELIZAOS_CLOUD_ENABLED=true`
+**Variables:**
+- `ELIZAOS_CLOUD_API_KEY` — Your cloud API key
+- `ELIZAOS_CLOUD_ENABLED` — Set to `true` to enable the managed cloud provider
+**Tips:** Managed cloud inference option that ships bundled with Milady. No model hosting or API key management required.
 
 ---
 

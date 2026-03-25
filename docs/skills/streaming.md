@@ -90,6 +90,7 @@ Parameters: { "destinationName": "Twitch" }
 - `youtube-streaming` → YouTube Live
 - `retake` → Retake.tv
 - `x-streaming` → X (Twitter)
+- `pumpfun-streaming` → Pump.fun
 - `custom-rtmp` → Any RTMP endpoint
 
 **Workflow to switch channels:**

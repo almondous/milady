@@ -6,7 +6,7 @@ description: "Your personal AI assistant that runs on YOUR machine. Local-first,
 
 **Milady** is a local-first AI assistant built on [elizaOS](https://github.com/elizaOS). It runs entirely on your machine -- not in a datacenter, not in the cloud. It manages your sessions, tools, and agent personality through a Gateway control plane, connects to Telegram, Discord, and other platforms, and ships with a web dashboard for real-time interaction.
 
-It supports 17 model providers out of the box (including fully local inference via Ollama), has a growing plugin ecosystem powered by elizaOS, a skills marketplace via [ClawHub](https://clawhub.ai), and runs on every major platform: desktop, mobile, web, CLI, and Chrome extension.
+It supports 19 model providers out of the box (including fully local inference via Ollama), has a growing plugin ecosystem powered by elizaOS, a skills marketplace via [ClawHub](https://clawhub.ai), and runs on every major platform: desktop, mobile, web, CLI, and Chrome extension.
 
 <CardGroup cols={2}>
   <Card title="Installation" icon="download" href="/installation">
@@ -37,26 +37,28 @@ Milady runs on your hardware. Your conversations, memory, and wallet keys stay i
 
 ### Multi-Model, Multi-Provider
 
-Connect to any of 17 supported AI providers -- or run fully offline with Ollama:
+Connect to any of 19 supported AI providers -- or run fully offline with Ollama:
 
 | Provider | What You Get |
 |----------|-------------|
 | **Anthropic** | Claude (recommended) |
 | **OpenAI** | GPT-4o, o1, and friends |
 | **OpenRouter** | 100+ models through one API |
-| **Google Gemini** | Gemini Pro and Ultra |
+| **Google Gemini** | Gemini Pro, Flash, and Ultra |
+| **Google Antigravity** | Vertex AI / Google Cloud models |
 | **xAI** | Grok |
-| **Groq** | Ultra-fast inference |
-| **DeepSeek** | Reasoning models |
-| **Mistral** | Open-weight European models |
+| **Groq** | Ultra-fast inference (LPU) |
+| **DeepSeek** | Reasoning and code models |
+| **Mistral** | Mistral and Mixtral models |
 | **Together AI** | Open-source model hosting |
-| **Cohere** | Command R and embeddings |
+| **Cohere** | Command R+ and embeddings |
 | **Perplexity** | Search-augmented generation |
-| **zAI** | Custom inference endpoints |
-| **Hyperbolic** | Decentralized GPU inference |
-| **Fireworks AI** | Fast open-model hosting |
-| **Cerebras** | Ultra-low-latency inference |
+| **Qwen** | Alibaba's Qwen models |
+| **MiniMax** | MiniMax language models |
+| **Pi AI** | Inflection Pi conversational models |
+| **Zai** | Homunculus Labs Zai models |
 | **Vercel AI Gateway** | Unified gateway access |
+| **elizaOS Cloud** | Managed cloud inference |
 | **Ollama** | Fully local, free, no API key |
 
 Switch providers mid-conversation with `/model <id>`. No lock-in.
