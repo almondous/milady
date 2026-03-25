@@ -40,7 +40,7 @@ export ANTHROPIC_API_KEY=sk-ant-...
     "profiles": {
       "default": {
         "provider": "anthropic",
-        "model": "claude-sonnet-4-6"
+        "model": "claude-sonnet-4-20250514"
       }
     }
   }
