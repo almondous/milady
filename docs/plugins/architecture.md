@@ -184,6 +184,8 @@ const CONNECTOR_PLUGINS = {
 
 > **Note:** The upstream `packages/agent` defines all `@elizaos/*` connectors. Milady's `packages/app-core` extends this map with the `wechat` entry pointing to `@miladyai/plugin-wechat`.
 
+**Milady-specific auto-enables** — Beyond connectors, `packages/app-core/src/config/plugin-auto-enable.ts` also auto-enables the **Steward wallet plugin** (`@stwd/eliza-plugin`) when the `STEWARD_API_URL` environment variable is set.
+
 **Feature flags** — The `features` section of `milady.json` auto-enables feature plugins. A feature can be enabled with `features.<name>: true` or `features.<name>.enabled: true`:
 
 ```json

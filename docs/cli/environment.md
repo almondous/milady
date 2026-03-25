@@ -33,8 +33,11 @@ These variables control the API server and network behavior.
 | Variable | Description | Default |
 |----------|-------------|---------|
 | `MILADY_PORT` | API server port when running `milady start`. | `2138` |
+| `MILADY_API_PORT` | API + WebSocket server port in dev mode (used by `bun run dev`). | `31337` |
 | `MILADY_API_BIND` | Bind address for the API server. Set to `0.0.0.0` to accept external connections (requires `MILADY_API_TOKEN` for security). | `127.0.0.1` |
-| `MILADY_GATEWAY_PORT` | Gateway port. Automatically set to `19001` when the `--dev` flag is used. | (unset) |
+| `MILADY_GATEWAY_PORT` | Gateway port. Automatically set to `19001` when the `--dev` flag is used. | `18789` |
+| `MILADY_HOME_PORT` | Home dashboard port. | `2142` |
+| `MILADY_WECHAT_WEBHOOK_PORT` | WeChat webhook listener port. | `18790` |
 | `MILADY_API_TOKEN` | Static API token for authenticating requests to the agent API server. When set, all API requests must include this token. Auto-generated if unset and bind is non-loopback. | (unset) |
 | `MILADY_ALLOW_WS_QUERY_TOKEN` | When set to `1`, allows the API token to be passed as a WebSocket query parameter (less secure; useful for some clients). | (unset) |
 | `MILADY_PAIRING_DISABLED` | When set to `1`, disables the pairing endpoint on the API server (requires `MILADY_API_TOKEN` to be set). | (unset) |
@@ -84,6 +87,7 @@ These variables configure access to AI model providers. Set at least one to enab
 | `AIGATEWAY_API_KEY` | Vercel AI Gateway | Alias for `AI_GATEWAY_API_KEY` |
 | `GOOGLE_API_KEY` | Google (Gemini) | Gemini model family |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | Google (Gemini) | Alias for `GOOGLE_API_KEY` |
+| `GOOGLE_CLOUD_API_KEY` | Google (Antigravity) | Google Antigravity model provider |
 | `GROQ_API_KEY` | Groq | Fast inference via Groq hardware |
 | `XAI_API_KEY` | xAI (Grok) | Grok model family |
 | `GROK_API_KEY` | xAI (Grok) | Alias for `XAI_API_KEY` |
@@ -99,6 +103,12 @@ These variables configure access to AI model providers. Set at least one to enab
 | `ELIZAOS_CLOUD_API_KEY` | elizaOS Cloud | Cloud-hosted model inference via elizaOS |
 | `ELIZAOS_CLOUD_ENABLED` | elizaOS Cloud | Set to `1` to enable elizaOS Cloud (requires API key) |
 | `ELIZAOS_CLOUD_BASE_URL` | elizaOS Cloud | Override the elizaOS Cloud endpoint URL. Set automatically from config when cloud is enabled. |
+| `ELIZA_USE_PI_AI` | Pi AI | Set to any truthy value to enable the Pi AI provider plugin |
+| `CUA_API_KEY` | CUA (Computer Use Agent) | API key for CUA cloud sandbox automation |
+| `CUA_HOST` | CUA (Computer Use Agent) | CUA host URL (alternative to API key) |
+| `OBSIDIAN_VAULT_PATH` | Obsidian | Path to Obsidian vault directory; auto-enables the Obsidian plugin |
+| `REPOPROMPT_CLI_PATH` | RepoPrompt | Path to the RepoPrompt CLI binary; auto-enables the RepoPrompt plugin |
+| `CLAUDE_CODE_WORKBENCH_ENABLED` | Claude Code Workbench | Set to any truthy value to enable the Claude Code Workbench plugin |
 
 Use `milady models` to check which providers are currently configured.
 
@@ -232,6 +242,7 @@ These variables configure blockchain wallet keys used by wallet plugins.
 |----------|-------------|---------|
 | `EVM_PRIVATE_KEY` | Private key for EVM-compatible chains (Ethereum, Polygon, etc.). | (unset) |
 | `SOLANA_PRIVATE_KEY` | Private key for the Solana blockchain. | (unset) |
+| `STEWARD_API_URL` | Steward wallet service URL. When set, auto-enables the `@stwd/eliza-plugin` wallet plugin. | (unset) |
 
 ---
 
