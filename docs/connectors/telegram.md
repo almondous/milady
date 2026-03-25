@@ -20,7 +20,7 @@ The Telegram connector is an external elizaOS plugin that bridges your agent to 
 
 ## Minimal Configuration
 
-In your character file:
+In your `milady.json`:
 
 ```json
 {
@@ -63,7 +63,7 @@ When the connector is loaded, the runtime pushes the following secret from your 
 
 ## Full Configuration Reference
 
-All fields are defined under `connectors.telegram` in your character file.
+All fields are defined under `connectors.telegram` in your `milady.json`.
 
 ### Core Fields
 

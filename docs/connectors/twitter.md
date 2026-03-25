@@ -20,7 +20,7 @@ The Twitter connector is an external elizaOS plugin that bridges your agent to T
 
 ## Minimal Configuration
 
-In your character file:
+In your `milady.json`:
 
 ```json
 {
@@ -59,7 +59,7 @@ Unlike Discord, Telegram, and Slack, the Twitter connector does **not** inject s
 
 ## Full Configuration Reference
 
-All fields are nested under `connectors.twitter` in your character file.
+All fields are nested under `connectors.twitter` in your `milady.json`.
 
 Note: Twitter does **not** support multi-account configuration or the `accounts` array pattern used by some other connectors. Only a single Twitter account can be configured per agent.
 

@@ -20,7 +20,7 @@ The WhatsApp connector is an external elizaOS plugin that bridges your agent to 
 
 ## Minimal Configuration
 
-In your character file (Baileys / QR code):
+In your `milady.json` (Baileys / QR code):
 
 ```json
 {
@@ -106,7 +106,7 @@ These can also be placed in the `env` section of your config file. Baileys mode 
 
 ## Full Configuration Reference
 
-All fields are defined under `connectors.whatsapp` in your character file.
+All fields are defined under `connectors.whatsapp` in your `milady.json`.
 
 ### Core Fields
 

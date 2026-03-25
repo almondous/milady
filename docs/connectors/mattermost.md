@@ -20,7 +20,7 @@ The Mattermost connector is an external elizaOS plugin that bridges your agent t
 
 ## Minimal Configuration
 
-In your character file:
+In your `milady.json`:
 
 ```json
 {
@@ -66,7 +66,7 @@ When the connector is loaded, the runtime pushes the following secrets from your
 
 ## Full Configuration Reference
 
-All fields are defined under `connectors.mattermost` in your character file.
+All fields are defined under `connectors.mattermost` in your `milady.json`.
 
 ### Core Fields
 

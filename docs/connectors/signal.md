@@ -20,7 +20,7 @@ The Signal connector is an external elizaOS plugin that bridges your agent to Si
 
 ## Minimal Configuration
 
-In your character file:
+In your `milady.json`:
 
 ```json
 {
@@ -53,7 +53,7 @@ signal-cli -a +1234567890 daemon --http localhost:8080
 
 ### 3. Configure Milady
 
-Add the `connectors.signal` block to your character file as shown in the minimal configuration above.
+Add the `connectors.signal` block to your `milady.json` as shown in the minimal configuration above.
 
 ## Disabling
 
@@ -83,7 +83,7 @@ No environment variable is required to trigger auto-enable — it is driven enti
 
 ## Full Configuration Reference
 
-All fields are defined under `connectors.signal` in your character file.
+All fields are defined under `connectors.signal` in your `milady.json`.
 
 ### Core Fields
 

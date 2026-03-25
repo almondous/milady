@@ -20,7 +20,7 @@ The Twitch connector is an external elizaOS plugin that bridges your agent to Tw
 
 ## Minimal Configuration
 
-In your character file:
+In your `milady.json`:
 
 ```json
 {
@@ -71,7 +71,7 @@ No environment variable is required to trigger auto-enable — it is driven enti
 
 ## Full Configuration Reference
 
-All fields are defined under `connectors.twitch` in your character file.
+All fields are defined under `connectors.twitch` in your `milady.json`.
 
 ### Core Fields
 

@@ -18,7 +18,7 @@ The Slack connector is an external elizaOS plugin that bridges your agent to Sla
 
 ## Minimal Configuration
 
-In your character file:
+In your `milady.json`:
 
 ```json
 {

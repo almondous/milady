@@ -24,7 +24,7 @@ The WeChat connector sends your API key and message payloads through the configu
 
 ## Minimal Configuration
 
-In your character file:
+In your `milady.json`:
 
 ```json
 {
@@ -70,7 +70,7 @@ Setting `enabled: false` at the connector or account level disables auto-enable.
 
 ## Full Configuration Reference
 
-All fields are defined under `connectors.wechat` in your character file.
+All fields are defined under `connectors.wechat` in your `milady.json`.
 
 ### Core Fields
 

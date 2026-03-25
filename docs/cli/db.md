@@ -160,4 +160,4 @@ This gives you a restore point if you need to recover data later.
 - **Test in development first** – Always test database reset in a development environment before running on production agents
 - **Stop the agent** – Ensure no Milady processes are running before resetting to avoid conflicts
 - **Document your configuration** – Export important character configurations and settings before reset
-- **Use version control** – Keep character files and configurations in version control so they survive database resets
+- **Use version control** – Keep `milady.json` and configurations in version control so they survive database resets

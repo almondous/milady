@@ -20,7 +20,7 @@ The Farcaster connector is an external elizaOS plugin that bridges your agent to
 
 ## Minimal Configuration
 
-In your character file:
+In your `milady.json`:
 
 ```json
 {
@@ -59,7 +59,7 @@ No environment variable is required to trigger auto-enable — it is driven enti
 
 ## Full Configuration Reference
 
-All fields are defined under `connectors.farcaster` in your character file.
+All fields are defined under `connectors.farcaster` in your `milady.json`.
 
 ### Core Fields
 

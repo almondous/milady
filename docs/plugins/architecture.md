@@ -14,7 +14,7 @@ Plugins are isolated modules that register capabilities with the `AgentRuntime`.
 AgentRuntime
 ├── Core Plugins     (always loaded)
 ├── Auto-enabled     (triggered by env vars / config)
-├── Character        (specified in character file)
+├── Character        (specified in milady.json)
 └── Local            (from plugins/ directory)
 ```
 

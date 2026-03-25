@@ -20,7 +20,7 @@ The Discord connector is an external elizaOS plugin that bridges your agent to D
 
 ## Minimal Configuration
 
-In your character file:
+In your `milady.json`:
 
 ```json
 {
