@@ -38,7 +38,7 @@ my-plugin/
     "test": "vitest run"
   },
   "dependencies": {
-    "@elizaos/core": "next"
+    "@elizaos/core": "alpha"
   },
   "devDependencies": {
     "typescript": "^5.0.0",
@@ -254,17 +254,16 @@ describe("weather-plugin", () => {
 
 ### Option A: Local Plugin (Development)
 
-Place the plugin directory inside the project:
+Place the plugin directory inside Milady's custom plugins directory:
 
 ```
-milady-project/
-└── plugins/
-    └── weather-plugin/
-        ├── package.json
-        └── src/index.ts
+~/.milady/plugins/custom/
+└── weather-plugin/
+    ├── package.json
+    └── src/index.ts
 ```
 
-Milady automatically discovers plugins in the `plugins/` directory.
+Milady automatically discovers plugins in `~/.milady/plugins/custom/`.
 
 ### Option B: Config-Based Loading
 
@@ -445,22 +444,20 @@ Override in `milady.json`:
 
 ## Starter Template
 
-The fastest way to start a new plugin is the TypeScript starter template:
+The fastest way to start a new plugin is to scaffold from the structure shown in Step 1:
 
 ```bash
-# Copy the starter
-cp -r examples/_plugin/typescript/ my-plugin
-cd my-plugin
+mkdir my-plugin && cd my-plugin
+mkdir src
+# Create package.json, tsconfig.json, and src/index.ts as shown above
 bun install
 ```
 
-The template includes:
-- Pre-configured `package.json` with `@elizaos/core` peer dependency
+Your plugin should include:
+- `package.json` with `@elizaos/core` as a dependency (use the `alpha` dist-tag)
 - TypeScript config targeting ES2022
-- Example action, provider, and service
-- Vitest test setup with runtime mocks
-- `elizaos.plugin.json` manifest
-- Cypress E2E test scaffold
+- Action, provider, and/or service implementations in `src/index.ts`
+- Vitest tests for validation and handler logic
 
 ---
 
