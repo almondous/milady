@@ -17,6 +17,10 @@ milady setup [options]
 | Flag | Type | Default | Description |
 |------|------|---------|-------------|
 | `--workspace <dir>` | string | (from config or `~/.milady/workspace/`) | Custom agent workspace directory to create or verify |
+| `--provider <name>` | string | — | Model provider name for non-interactive setup |
+| `--key <value>` | string | — | API key or URL for the selected provider |
+| `--key-stdin` | boolean | `false` | Read the API key from stdin instead of argv |
+| `--no-wizard` | boolean | `false` | Skip the interactive model provider wizard |
 
 Global flags:
 
@@ -44,6 +48,12 @@ milady --profile staging setup
 
 # Setup with an absolute path
 milady setup --workspace /srv/milady/workspace
+
+# Non-interactive setup (CI/headless)
+milady setup --provider anthropic --key sk-ant-... --no-wizard
+
+# Read API key from stdin (pipe-friendly)
+echo "sk-ant-..." | milady setup --provider anthropic --key-stdin
 ```
 
 ## Behavior

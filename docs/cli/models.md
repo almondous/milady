@@ -55,7 +55,7 @@ Each line shows `configured` if the corresponding environment variable is set an
 | `ANTHROPIC_API_KEY` | Anthropic (Claude) | Claude 3 and 4 model families |
 | `OPENAI_API_KEY` | OpenAI (GPT) | GPT-4o, GPT-4, and other OpenAI models |
 | `AI_GATEWAY_API_KEY` | Vercel AI Gateway | Routes requests through the Vercel AI Gateway |
-| `GOOGLE_API_KEY` | Google (Gemini) | Gemini model family |
+| `GOOGLE_API_KEY` or `GEMINI_API_KEY` | Google (Gemini) | Gemini model family. The auto-enable system checks `GOOGLE_API_KEY`; the `milady models` CLI checks `GEMINI_API_KEY`. Set both for full compatibility. |
 | `GROQ_API_KEY` | Groq | Fast inference via Groq hardware |
 | `XAI_API_KEY` | xAI (Grok) | Grok model family |
 | `OPENROUTER_API_KEY` | OpenRouter | Unified API for many providers |
