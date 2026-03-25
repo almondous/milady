@@ -1,10 +1,10 @@
 ---
 title: "OpenAI Plugin"
 sidebarTitle: "OpenAI"
-description: "OpenAI model provider for Milady — GPT-4o, o1, o3, embeddings, image generation, and speech."
+description: "OpenAI model provider for Milady — GPT-4.1, GPT-4o, o1, o3, embeddings, image generation, and speech."
 ---
 
-The OpenAI plugin connects Milady agents to OpenAI's API, providing access to GPT-4o, the o1/o3 reasoning model families, DALL-E image generation, and Whisper speech-to-text.
+The OpenAI plugin connects Milady agents to OpenAI's API, providing access to GPT-4.1, GPT-4o, the o1/o3 reasoning model families, DALL-E image generation, and Whisper speech-to-text.
 
 **Package:** `@elizaos/plugin-openai`
 
@@ -62,7 +62,10 @@ export OPENAI_API_KEY=sk-...
 
 | Model | Context | Best For |
 |-------|---------|---------|
-| `gpt-4o` | 128k | Multimodal reasoning, default |
+| `gpt-4.1` | 1M | Coding, instruction following, long context |
+| `gpt-4.1-mini` | 1M | Efficient coding and instruction following |
+| `gpt-4.1-nano` | 1M | Fastest, lowest cost |
+| `gpt-4o` | 128k | Multimodal reasoning |
 | `gpt-4o-mini` | 128k | Fast, cost-efficient tasks |
 | `gpt-4-turbo` | 128k | High-quality generation |
 | `gpt-3.5-turbo` | 16k | Simple tasks at low cost |
