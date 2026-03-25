@@ -1,82 +1,70 @@
 ---
 title: "milady doctor"
 sidebarTitle: "doctor"
-description: "Run diagnostics to verify your Milady installation (planned)."
+description: "Run diagnostics to verify your Milady installation and configuration."
 ---
 
-<Warning>
-The `doctor` command is **not yet implemented**. This page describes the planned behavior for an upcoming release. Running `milady doctor` will currently produce an "unknown command" error.
-</Warning>
+The `doctor` command runs a suite of diagnostic checks to verify that your Milady installation is healthy and properly configured. It inspects the runtime environment, configuration, storage, and network connectivity, then prints a structured report with pass/fail indicators and suggested fixes.
 
-The `doctor` command will run a suite of diagnostic checks to verify that your Milady installation is healthy and properly configured. It will inspect the runtime environment, configuration, API key availability, plugin state, and network connectivity, then print a structured report with pass/fail indicators and suggested fixes.
-
-## Planned Usage
+## Usage
 
 ```bash
 milady doctor
 ```
 
-## Planned Diagnostic Checks
+## Diagnostic Checks
 
-### Runtime
+### System
 
 | Check | Pass Condition |
 |-------|---------------|
 | Node.js / Bun version | Runtime meets minimum version requirement |
 | CLI version | Installed version matches the latest on the active channel |
-| Config file readable | `~/.milady/milady.json` exists and is valid JSON |
-| State directory writable | `~/.milady/` can be written to |
 
 ### Configuration
 
 | Check | Pass Condition |
 |-------|---------------|
+| Config file readable | `~/.milady/milady.json` exists and is valid JSON |
 | Config file valid | File parses without errors and matches the expected schema |
-| Workspace directory | Workspace directory exists and contains bootstrap files |
 | Config path resolution | `MILADY_STATE_DIR` and `MILADY_CONFIG_PATH` resolve to accessible paths |
+| At least one model provider configured | One or more model provider API keys detected |
 
-### API Keys
+### Storage
 
 | Check | Pass Condition |
 |-------|---------------|
-| At least one model provider configured | One or more model provider environment variables is set |
-| Anthropic API key | `ANTHROPIC_API_KEY` is set (checked if present) |
-| OpenAI API key | `OPENAI_API_KEY` is set (checked if present) |
-| Other provider keys | Any other provider keys detected |
+| State directory writable | `~/.milady/` can be written to |
+| Workspace directory | Workspace directory exists and contains bootstrap files |
 
-### Connectivity
+### Network
 
 | Check | Pass Condition |
 |-------|---------------|
 | API server reachable | Port `2138` (or `MILADY_PORT`) responds to a TCP probe |
 | npm registry reachable | The plugin registry endpoint is accessible |
 
-### Plugins
+## Model Provider Detection
 
-| Check | Pass Condition |
-|-------|---------------|
-| Custom plugins valid | All plugins in `~/.milady/plugins/custom/` pass the plugin validation test |
-| Plugin registry cache | Registry cache file is present and not stale |
-| Installed plugins | All registry-installed plugins are present on disk |
+The doctor command checks for the following API keys:
 
-## Workarounds Until `doctor` Exists
-
-You can manually verify your installation using existing commands:
-
-```bash
-# Check model providers
-milady models
-
-# Validate custom plugins
-milady plugins test
-
-# Inspect config file location and values
-milady config path
-milady config show
-
-# Verify workspace setup
-milady setup
-```
+| Environment Variable | Provider |
+|---------------------|----------|
+| `ANTHROPIC_API_KEY` / `CLAUDE_API_KEY` | Anthropic (Claude) |
+| `OPENAI_API_KEY` | OpenAI |
+| `GOOGLE_API_KEY` / `GOOGLE_GENERATIVE_AI_API_KEY` | Google (Gemini) |
+| `GROQ_API_KEY` | Groq |
+| `XAI_API_KEY` / `GROK_API_KEY` | xAI (Grok) |
+| `OPENROUTER_API_KEY` | OpenRouter |
+| `DEEPSEEK_API_KEY` | DeepSeek |
+| `TOGETHER_API_KEY` | Together AI |
+| `MISTRAL_API_KEY` | Mistral |
+| `COHERE_API_KEY` | Cohere |
+| `PERPLEXITY_API_KEY` | Perplexity |
+| `ZAI_API_KEY` / `Z_AI_API_KEY` | Zai |
+| `AI_GATEWAY_API_KEY` / `AIGATEWAY_API_KEY` | Vercel AI Gateway |
+| `ELIZAOS_CLOUD_API_KEY` | elizaOS Cloud |
+| `OLLAMA_BASE_URL` | Ollama (local) |
 
 ## Related
 
