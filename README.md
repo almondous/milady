@@ -465,6 +465,9 @@ Or use `~/.milady/.env` for secrets.
 | [Cohere](https://cohere.com) | `COHERE_API_KEY` | command R+ and embed |
 | [Perplexity](https://perplexity.ai) | `PERPLEXITY_API_KEY` | search-augmented gen |
 | [Vercel AI Gateway](https://sdk.vercel.ai) | `AI_GATEWAY_API_KEY` | unified gateway |
+| [Google Antigravity](https://cloud.google.com/vertex-ai) | `GOOGLE_CLOUD_API_KEY` | Vertex AI models |
+| [Zai](https://homunculuslabs.com) | `ZAI_API_KEY` | Homunculus Labs |
+| [Pi AI](https://pi.ai) | `ELIZA_USE_PI_AI` | Inflection Pi conversational |
 
 See [Model Providers](/docs/model-providers.mdx) for provider details. The `milady models` command checks which providers are configured.
 
