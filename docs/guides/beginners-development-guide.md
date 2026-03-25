@@ -34,7 +34,7 @@ Required orientation reading:
 
 1. `README.md` — product and usage framing
 2. `CONTRIBUTING.md` — scope and quality bar
-3. `AGENTS.md` — repository-specific constraints
+3. `CLAUDE.md` — repository-specific constraints and conventions
 4. `docs/agents/runtime-and-lifecycle.md` — startup/initialization truth source
 
 This reading saves you from most early review failures.
@@ -67,15 +67,15 @@ bun run milady --version
 
 Core areas:
 
-- `src/runtime/` — runtime startup, plugin orchestration, lifecycle
-- `src/cli/` — CLI parsing, command registration, process behavior
-- `src/config/` — config types, loading, resolution
-- `src/actions/` — action handlers
-- `src/providers/` — context/data providers
-- `src/hooks/` — lifecycle extension hooks
-- `src/types/` — shared type contracts
+- `packages/app-core/src/runtime/` — runtime startup, plugin orchestration, lifecycle
+- `packages/app-core/src/cli/` — CLI parsing, command registration, process behavior
+- `packages/app-core/src/config/` — config types, loading, resolution
+- `packages/agent/src/runtime/` — upstream elizaOS agent runtime (eliza.ts, core-plugins.ts)
+- `packages/agent/src/config/` — plugin auto-enable maps, config schemas
+- `packages/app-core/src/api/` — dashboard API (REST endpoints, WebSocket)
+- `packages/app-core/src/hooks/` — lifecycle extension hooks
+- `packages/types/src/` — shared type contracts
 - `apps/app/` — desktop/mobile UI app
-- `apps/chrome-extension/` — browser extension integration
 - `scripts/` — build/dev/release tooling
 - `test/` + colocated tests — verification
 
@@ -85,18 +85,18 @@ Core areas:
 
 Important files to understand first:
 
-1. `src/entry.ts` (CLI process bootstrap)
-2. `src/cli/run-main.ts` (dotenv + Commander + error handling)
-3. `src/cli/program/*` (command registration)
-4. `src/runtime/eliza.ts` (runtime boot sequence + plugin resolution)
-5. `src/index.ts` (package exports)
+1. `packages/app-core/src/entry.ts` (CLI process bootstrap)
+2. `packages/app-core/src/cli/run-main.ts` (dotenv + Commander + error handling)
+3. `packages/app-core/src/cli/program/` (command registration)
+4. `packages/agent/src/runtime/eliza.ts` (runtime boot sequence + plugin resolution)
+5. `packages/app-core/src/index.ts` (package exports)
 
 ### Suggested reading order (first 60–90 min)
 
-1. Read `src/entry.ts` top-to-bottom
+1. Read `packages/app-core/src/entry.ts` top-to-bottom
 2. Trace into `run-main.ts`
 3. Open one command registration file (`register.start.ts`, etc.)
-4. Read runtime lifecycle doc and compare to `eliza.ts`
+4. Read runtime lifecycle doc and compare to `packages/agent/src/runtime/eliza.ts`
 
 ---
 

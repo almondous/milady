@@ -173,27 +173,26 @@ Milady extends elizaOS through several integration points:
 
 ### Plugin System Bridge
 
-The `createMiladyPlugin()` function (`src/runtime/milady-plugin.ts`) creates a standard elizaOS `Plugin` that bridges Milady-specific functionality into the runtime:
+The `createElizaPlugin()` function (`packages/agent/src/runtime/eliza-plugin.ts`) creates a standard elizaOS `Plugin` that bridges workspace-specific functionality into the runtime:
 
 **Providers** (injected into every LLM context):
 - `channelProfileProvider` -- channel-specific personality profiles
 - `workspaceProvider` -- workspace file context
 - `adminTrustProvider` -- admin trust level for privileged operations
-- `autonomousStateProvider` -- current autonomous agent state
 - `sessionKeyProvider` -- session bridge for cross-channel continuity
 - `uiCatalogProvider` -- available UI components the agent can render
-- `customActionsProvider` -- user-defined custom action descriptions
+- Session providers (from `getSessionProviders`)
 
 **Actions** (agent-invokable operations):
 - `restartAction` -- trigger a runtime restart
-- `sendMessageAction` -- send a proactive message to a channel
 - `triggerTaskAction` -- execute a trigger task
 - `emoteAction` -- play an emote animation on the 3D avatar
+- `terminalAction` -- terminal command execution
+- Streaming actions (`goLiveAction`, `goOfflineAction`, `switchStreamSourceAction`, etc.)
 - Custom actions loaded from `~/.milady/workspace/custom-actions/`
 
 **Init hooks**:
 - Register trigger task workers
-- Start autonomous state tracking
 - Bind custom action runtime references
 - Remove `PLAY_EMOTE` action when `character.settings.DISABLE_EMOTES` is set
 
