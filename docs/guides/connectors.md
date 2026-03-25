@@ -6,6 +6,8 @@ description: "Platform bridges for 30+ messaging platforms including Discord, Te
 
 Connectors are platform bridges that allow your agent to communicate across messaging platforms and social networks. Each connector handles authentication, message routing, session management, and platform-specific features.
 
+> **Built-in vs Registry connectors:** 20 connectors are **built-in** — they auto-enable when you add credentials to `milady.json`. The remaining connectors are **registry-installable** — install them first with `milady plugins install <name>`, then configure. The table below indicates each connector's type.
+
 ## Table of Contents
 
 1. [Supported Platforms](#supported-platforms)
@@ -47,37 +49,37 @@ Connectors are platform bridges that allow your agent to communicate across mess
 
 ## Supported Platforms
 
-| Platform | Auth Method | DM Support | Group Support | Multi-Account |
-|----------|------------|------------|---------------|---------------|
-| Discord | Bot token | Yes | Yes (guilds/channels) | Yes |
-| Telegram | Bot token | Yes | Yes (groups/topics) | Yes |
-| Slack | Bot + App tokens | Yes | Yes (channels/threads) | Yes |
-| WhatsApp | QR code (Baileys) or Cloud API | Yes | Yes | Yes |
-| Signal | signal-cli HTTP API | Yes | Yes | Yes |
-| iMessage | Native CLI (macOS) | Yes | Yes | Yes |
-| BlueBubbles | Server URL + password | Yes | Yes | Yes |
-| Blooio | API key + webhook | Yes | Yes | No |
-| Microsoft Teams | App ID + password | Yes | Yes (teams/channels) | No |
-| Google Chat | Service account | Yes | Yes (spaces) | Yes |
-| Twitter | API keys + tokens | DMs | N/A | No |
-| Farcaster | Neynar API key + signer | Casts | Yes (channels) | No |
-| Bluesky | Account credentials | Posts | N/A | No |
-| Instagram | Username + password | DMs | N/A | No |
-| Twitch | Client ID + access token | Yes (chat) | Yes (channels) | No |
-| Mattermost | Bot token | Yes | Yes (channels) | No |
-| WeChat | Proxy API key + QR code | Yes | Yes | Yes |
-| Matrix | Access token | Yes | Yes (rooms) | No |
-| Feishu / Lark | App ID + secret | Yes | Yes (group chats) | No |
-| Nostr | Private key (nsec/hex) | Yes (NIP-04) | N/A | No |
-| LINE | Channel access token + secret | Yes | Yes | No |
-| Zalo | Access token | Yes | Yes | No |
-| Twilio | Account SID + auth token | SMS/Voice | N/A | No |
-| GitHub | API token | Issues/PRs | Yes (repos) | No |
-| Gmail Watch | Service account / OAuth | N/A | N/A | No |
-| Nextcloud Talk | Server credentials | Yes | Yes (rooms) | No |
-| Tlon | Ship credentials | Yes | Yes (Urbit chats) | No |
-| Lens | API key | Yes | N/A | No |
-| Retake | Access token | Yes | Yes | No |
+| Platform | Type | Auth Method | DM Support | Group Support | Multi-Account |
+|----------|------|------------|------------|---------------|---------------|
+| Discord | Built-in | Bot token | Yes | Yes (guilds/channels) | Yes |
+| Telegram | Built-in | Bot token | Yes | Yes (groups/topics) | Yes |
+| Slack | Built-in | Bot + App tokens | Yes | Yes (channels/threads) | Yes |
+| WhatsApp | Built-in | QR code (Baileys) or Cloud API | Yes | Yes | Yes |
+| Signal | Built-in | signal-cli HTTP API | Yes | Yes | Yes |
+| iMessage | Built-in | Native CLI (macOS) | Yes | Yes | Yes |
+| BlueBubbles | Built-in | Server URL + password | Yes | Yes | Yes |
+| Blooio | Built-in | API key + webhook | Yes | Yes | No |
+| Microsoft Teams | Built-in | App ID + password | Yes | Yes (teams/channels) | No |
+| Google Chat | Built-in | Service account | Yes | Yes (spaces) | Yes |
+| Twitter | Built-in | API keys + tokens | DMs | N/A | No |
+| Farcaster | Built-in | Neynar API key + signer | Casts | Yes (channels) | No |
+| Bluesky | Registry | Account credentials | Posts | N/A | No |
+| Instagram | Registry | Username + password | DMs | N/A | No |
+| Twitch | Built-in | Client ID + access token | Yes (chat) | Yes (channels) | No |
+| Mattermost | Built-in | Bot token | Yes | Yes (channels) | No |
+| WeChat | Built-in | Proxy API key + QR code | Yes | Yes | Yes |
+| Matrix | Built-in | Access token | Yes | Yes (rooms) | No |
+| Feishu / Lark | Built-in | App ID + secret | Yes | Yes (group chats) | No |
+| Nostr | Built-in | Private key (nsec/hex) | Yes (NIP-04) | N/A | No |
+| LINE | Registry | Channel access token + secret | Yes | Yes | No |
+| Zalo | Registry | Access token | Yes | Yes | No |
+| Twilio | Registry | Account SID + auth token | SMS/Voice | N/A | No |
+| GitHub | Registry | API token | Issues/PRs | Yes (repos) | No |
+| Gmail Watch | Feature | Service account / OAuth | N/A | N/A | No |
+| Nextcloud Talk | Registry | Server credentials | Yes | Yes (rooms) | No |
+| Tlon | Registry | Ship credentials | Yes | Yes (Urbit chats) | No |
+| Lens | Built-in | API key | Yes | N/A | No |
+| Retake | Built-in | Access token | Yes | Yes | No |
 
 ---
 

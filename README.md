@@ -298,7 +298,8 @@ milady --debug            # enable debug-level runtime logs
 milady setup              # first-time setup / refresh workspace after update
 milady configure          # interactive config wizard
 milady config get <key>   # read a config value
-milady config set <k> <v> # set a config value
+milady config show        # display all config values grouped by section
+milady config path        # print resolved config file path
 ```
 
 ### Dashboard & UI
