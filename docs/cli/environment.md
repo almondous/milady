@@ -84,6 +84,7 @@ These variables configure access to AI model providers. Set at least one to enab
 | `AIGATEWAY_API_KEY` | Vercel AI Gateway | Alias for `AI_GATEWAY_API_KEY` |
 | `GOOGLE_API_KEY` | Google (Gemini) | Gemini model family |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | Google (Gemini) | Alias for `GOOGLE_API_KEY` |
+| `GOOGLE_CLOUD_API_KEY` | Google Antigravity (Vertex AI) | Google Cloud / Vertex AI models |
 | `GROQ_API_KEY` | Groq | Fast inference via Groq hardware |
 | `XAI_API_KEY` | xAI (Grok) | Grok model family |
 | `GROK_API_KEY` | xAI (Grok) | Alias for `XAI_API_KEY` |
@@ -96,6 +97,7 @@ These variables configure access to AI model providers. Set at least one to enab
 | `ZAI_API_KEY` | Zai | Zai model provider |
 | `Z_AI_API_KEY` | Zai | Alias -- automatically copied to `ZAI_API_KEY` at startup if `ZAI_API_KEY` is unset |
 | `OLLAMA_BASE_URL` | Ollama (local) | Base URL for a local Ollama server (not an API key) |
+| `ELIZA_USE_PI_AI` | Pi AI | Inflection Pi conversational models |
 | `ELIZAOS_CLOUD_API_KEY` | elizaOS Cloud | Cloud-hosted model inference via elizaOS |
 | `ELIZAOS_CLOUD_ENABLED` | elizaOS Cloud | Set to `1` to enable elizaOS Cloud (requires API key) |
 | `ELIZAOS_CLOUD_BASE_URL` | elizaOS Cloud | Override the elizaOS Cloud endpoint URL. Set automatically from config when cloud is enabled. |
@@ -175,6 +177,20 @@ These variables control elizaOS runtime initialization behavior.
 
 ---
 
+## Feature Plugin Auto-Enable
+
+These variables auto-enable their corresponding plugins when set.
+
+| Variable | Plugin | Description |
+|----------|--------|-------------|
+| `CUA_API_KEY` | `@elizaos/plugin-cua` | Computer Use Agent API key |
+| `CUA_HOST` | `@elizaos/plugin-cua` | Computer Use Agent host URL |
+| `OBSIDIAN_VAULT_PATH` | `@elizaos/plugin-obsidian` | Path to Obsidian vault directory |
+| `REPOPROMPT_CLI_PATH` | `@elizaos/plugin-repoprompt` | Path to the RepoPrompt CLI binary |
+| `CLAUDE_CODE_WORKBENCH_ENABLED` | `@elizaos/plugin-claude-code-workbench` | Enable the Claude Code Workbench plugin |
+
+---
+
 ## Triggers
 
 These variables configure the runtime trigger system.
@@ -226,12 +242,14 @@ These variables configure messaging platform integrations. Set them in your conf
 
 ## Wallet and Blockchain
 
-These variables configure blockchain wallet keys used by wallet plugins.
+These variables configure blockchain wallet keys and transaction policy plugins.
 
 | Variable | Description | Default |
 |----------|-------------|---------|
 | `EVM_PRIVATE_KEY` | Private key for EVM-compatible chains (Ethereum, Polygon, etc.). | (unset) |
 | `SOLANA_PRIVATE_KEY` | Private key for the Solana blockchain. | (unset) |
+| `STEWARD_API_URL` | Base URL for the Steward transaction policy engine. When set, auto-enables the `@stwd/eliza-plugin` wallet plugin for policy-gated transaction signing. | (unset) |
+| `STEWARD_AGENT_ID` | Agent identifier for Steward policy evaluation. Falls back to the agent's EVM address if unset. | (unset) |
 
 ---
 
