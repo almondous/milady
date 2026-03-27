@@ -232,7 +232,7 @@ These variables configure the skills registry and marketplace integration.
 
 ## Messaging Platform Connectors
 
-These variables configure messaging platform integrations. Set them in your config file or environment to enable the corresponding connector plugin.
+These variables configure messaging platform integrations. Set them in your config file or environment to enable the corresponding connector plugin. The most common ones are listed here — see the [Plugin Setup Guide](/plugin-setup-guide#connectors) for the full list of variables for all 29 connectors.
 
 | Variable | Description | Default |
 |----------|-------------|---------|

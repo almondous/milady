@@ -36,7 +36,11 @@ A plugin is a self-contained module that registers one or more of:
 </Card>
 
 <Card title="Feature Plugins" icon="wand-magic-sparkles" href="/plugin-registry/browser">
-  Extended capabilities — browser control, image generation, text-to-speech, speech-to-text, computer use, cron scheduling, vision, shell, webhooks, FAL media generation, Suno music, OpenTelemetry diagnostics, x402 payments, and more.
+  Extended capabilities — browser control, image generation, text-to-speech, speech-to-text, computer use, cron scheduling, vision, shell, webhooks, FAL media generation, Suno music, Obsidian vault access, OpenTelemetry diagnostics, x402 payments, and more.
+</Card>
+
+<Card title="Streaming Destinations" icon="video" href="/dashboard/stream">
+  Live broadcasting to 6 platforms — Twitch, YouTube, Retake, X (Twitter), pump.fun, and any Custom RTMP endpoint. Configured via `streaming` in `milady.json`.
 </Card>
 
 </CardGroup>

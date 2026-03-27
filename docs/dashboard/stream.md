@@ -16,12 +16,28 @@ To start streaming, select a destination from the status bar and click the strea
 |-------------|--------|-------|
 | **Twitch** | `@elizaos/plugin-twitch-streaming` | Standard Twitch RTMP ingest |
 | **YouTube** | `@elizaos/plugin-youtube-streaming` | Supports custom RTMP URL |
-| **Custom RTMP** | Any RTMP-compatible plugin | Any platform using standard RTMP protocol |
+| **Retake** | `@elizaos/plugin-retake` | Retake.tv live streaming platform |
+| **X (Twitter)** | `@elizaos/plugin-x-streaming` | X Live Producer RTMP ingest |
+| **pump.fun** | `@elizaos/plugin-pumpfun-streaming` | pump.fun live streaming |
+| **Custom RTMP** | `@elizaos/plugin-custom-rtmp` | Any platform using standard RTMP (Facebook, TikTok, Kick, etc.) |
 
 Each destination provides RTMP URL and stream key credentials, optional lifecycle hooks (`onStreamStart`, `onStreamStop`), and per-destination default overlay layouts.
 
+Destinations are configured in the `streaming` section of `milady.json`:
+
+```json
+{
+  "streaming": {
+    "activeDestination": "twitch",
+    "twitch": { "streamKey": "live_..." },
+    "youtube": { "streamKey": "...", "rtmpUrl": "rtmp://a.rtmp.youtube.com/live2" },
+    "customRtmp": { "rtmpUrl": "rtmp://live.kick.com/app", "rtmpKey": "..." }
+  }
+}
+```
+
 <Info>
-Streaming destinations are provided by plugins. Install the appropriate streaming plugin for your target platform, then configure your stream key in the plugin settings.
+Streaming destinations are provided by plugins. Install the appropriate streaming plugin for your target platform, then configure your stream key in the plugin settings. See the [Plugin Setup Guide](/plugin-setup-guide#streaming-live-broadcasting) for credentials and setup details for each destination.
 </Info>
 
 ### FFmpeg Requirement

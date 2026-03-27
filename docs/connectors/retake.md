@@ -44,4 +44,4 @@ The Retake connector is an external elizaOS plugin that bridges your agent to th
 
 ## Streaming
 
-Retake also supports streaming output as a destination. See [Streaming](/skills/streaming) for details.
+Retake also supports streaming output as a destination. See [Streaming](/skills/streaming) and [Stream Dashboard](/dashboard/stream) for details.

@@ -1,7 +1,7 @@
 ---
 title: "Platform Connectors"
 sidebarTitle: "Connectors"
-description: "Platform bridges for 29 messaging platforms — 20 auto-enabled from config (Discord, Telegram, Slack, WhatsApp, Signal, iMessage, BlueBubbles, Blooio, MS Teams, Google Chat, Twitter, Farcaster, Twitch, Mattermost, Matrix, Feishu, Nostr, Lens, Retake, WeChat) plus 9 installable from the registry (Bluesky, Instagram, LINE, Zalo, Twilio, GitHub, Gmail Watch, Nextcloud Talk, Tlon)."
+description: "Platform bridges for 29 messaging platforms — 20 auto-enabled from connector config (Discord, Telegram, Slack, WhatsApp, Signal, iMessage, BlueBubbles, Blooio, MS Teams, Google Chat, Twitter, Farcaster, Twitch, Mattermost, Matrix, Feishu, Nostr, Lens, Retake, WeChat), Gmail Watch auto-enabled via feature config, plus 8 installable from the registry (Bluesky, Instagram, LINE, Zalo, Twilio, GitHub, Nextcloud Talk, Tlon)."
 ---
 
 Connectors are platform bridges that allow your agent to communicate across messaging platforms and social networks. Each connector handles authentication, message routing, session management, and platform-specific features.
@@ -77,7 +77,7 @@ Connectors marked **Auto** load automatically when their config is present in `m
 | Zalo | Access token | Yes | Yes | No | Registry |
 | Twilio | Account SID + auth token | SMS/Voice | N/A | No | Registry |
 | GitHub | API token | Issues/PRs | Yes (repos) | No | Registry |
-| Gmail Watch | Service account / OAuth | N/A | N/A | No | Registry |
+| Gmail Watch | Service account / OAuth | N/A | N/A | No | Auto (feature) |
 | Nextcloud Talk | Server credentials | Yes | Yes (rooms) | No | Registry |
 | Tlon | Ship credentials | Yes | Yes (Urbit chats) | No | Registry |
 
@@ -1005,7 +1005,7 @@ Gmail Watch is enabled via the `features.gmailWatch` flag or environment variabl
 - Auto-renewal of watch subscriptions
 - Inbound email event handling
 
-**Note:** This connector is available from the plugin registry. Install it with `milady plugins install @elizaos/plugin-gmail-watch`.
+**Note:** Gmail Watch is a feature plugin (`@elizaos/plugin-gmail-watch`) that auto-enables when `features.gmailWatch` is set in `milady.json` or `hooks.gmail.account` is configured. It does not use the `connectors` section.
 
 ---
 
