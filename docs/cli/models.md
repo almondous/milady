@@ -55,7 +55,7 @@ Each line shows `configured` if the corresponding environment variable is set an
 | `ANTHROPIC_API_KEY` | Anthropic (Claude) | Claude 3 and 4 model families |
 | `OPENAI_API_KEY` | OpenAI (GPT) | GPT-4o, GPT-4, and other OpenAI models |
 | `AI_GATEWAY_API_KEY` | Vercel AI Gateway | Routes requests through the Vercel AI Gateway |
-| `GEMINI_API_KEY` | Google (Gemini) | Gemini model family. The plugin auto-enable system also accepts `GOOGLE_API_KEY` and `GOOGLE_GENERATIVE_AI_API_KEY`. |
+| `GEMINI_API_KEY` | Google (Gemini) | Gemini model family. **Note:** `milady models` only checks `GEMINI_API_KEY`. However, the plugin auto-enable system at runtime also accepts `GOOGLE_API_KEY` and `GOOGLE_GENERATIVE_AI_API_KEY` — if you use one of those, the Gemini plugin will still load but `milady models` will show "not set". |
 | `GROQ_API_KEY` | Groq | Fast inference via Groq hardware |
 | `XAI_API_KEY` | xAI (Grok) | Grok model family |
 | `OPENROUTER_API_KEY` | OpenRouter | Unified API for many providers |

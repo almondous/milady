@@ -64,9 +64,11 @@ Setting `enabled: false` at the connector or account level disables auto-enable.
 
 ## Environment Variables
 
-| Variable | Source | Description |
-|----------|--------|-------------|
-| `WECHAT_API_KEY` | `apiKey` | Proxy service API key |
+| Variable | Description |
+|----------|-------------|
+| `MILADY_WECHAT_WEBHOOK_PORT` | Override the webhook listener port (default: `18790`) |
+
+Unlike connectors such as Telegram or Discord, the WeChat connector does **not** inject secrets into `process.env`. The `apiKey` is read directly from the `connectors.wechat` config object. The `WECHAT_API_KEY` parameter listed in the plugin's `package.json` metadata is used by the plugin manager UI for setup prompts, not for runtime env var injection.
 
 ## Full Configuration Reference
 

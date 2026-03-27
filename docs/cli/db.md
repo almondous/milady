@@ -77,8 +77,8 @@ When you run `milady db reset`:
 Example output:
 
 ```
-✓ Database reset complete
-  New database will be created on next milady start
+✓ Database deleted: ~/.milady/workspace/.eliza/.elizadb
+→ Run milady start to initialize a fresh database.
 ```
 
 ### Deleted Data

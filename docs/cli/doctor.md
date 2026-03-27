@@ -77,10 +77,10 @@ milady doctor [options]
 
 ### Network
 
-| Check | Pass Condition |
-|-------|---------------|
-| Port 31337 | API port is available |
-| Port 2138 | UI port is available |
+| Check | Pass Condition | Purpose |
+|-------|---------------|---------|
+| Port 31337 | API + WebSocket port is available | REST API and real-time communication (dev default) |
+| Port 2138 | Dashboard UI port is available | Web dashboard and control interface |
 
 Port checks can be skipped with `--no-ports`.
 

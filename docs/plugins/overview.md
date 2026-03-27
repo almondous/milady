@@ -94,20 +94,21 @@ milady plugins install @elizaos/plugin-openai
 milady plugins list
 ```
 
-### Enable/Disable
+### Uninstall
 
 ```bash
-milady plugins enable plugin-name
-milady plugins disable plugin-name
+milady plugins uninstall plugin-name
 ```
 
-### Eject (Copy to Local)
+### Configure
 
 ```bash
-milady plugins eject plugin-name
+milady plugins config plugin-name
 ```
 
-See [Plugin Eject](/plugins/plugin-eject) for details on customizing ejected plugins.
+### Browse All Subcommands
+
+The `milady plugins` command supports these subcommands: `list`, `search`, `info`, `install`, `uninstall`, `installed`, `refresh`, `test`, `add-path`, `paths`, `config`, `open`. Run `milady plugins --help` for full details.
 
 ## Related
 

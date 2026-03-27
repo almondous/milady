@@ -525,6 +525,22 @@ Conversations are scoped to the web-chat interface. Each conversation maps to an
 
 ---
 
+## OpenAI-Compatible Endpoints
+
+The API server exposes OpenAI-compatible endpoints at the `/v1/` prefix. These allow you to use Milady as a drop-in replacement for OpenAI in tools and libraries that support custom base URLs.
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/v1/models` | List available models (OpenAI-compatible format) |
+| `GET` | `/v1/models/:id` | Get details for a specific model |
+| `POST` | `/v1/chat/completions` | Chat completion (supports `stream: true` for SSE) |
+
+<Note>
+These endpoints are also served by the Gateway when enabled. The Gateway additionally supports `POST /v1/responses` (OpenResponses API). See the [Architecture](/architecture) page for Gateway configuration.
+</Note>
+
+---
+
 ## Core Status
 
 | Method | Path | Description |
