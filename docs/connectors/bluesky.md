@@ -8,7 +8,7 @@ Connect your agent to Bluesky for social posting and engagement on the AT Protoc
 
 ## Overview
 
-The Bluesky connector is an elizaOS plugin that bridges your agent to Bluesky via the AT Protocol. It supports automated posting, mention monitoring, and reply handling. This connector is available from the plugin registry.
+The Bluesky connector is an elizaOS plugin that bridges your agent to Bluesky via the AT Protocol. It supports automated posting, mention monitoring, and reply handling. This connector is available from the plugin registry and must be installed manually — it is not auto-enabled by the runtime.
 
 ## Package Info
 
@@ -20,23 +20,43 @@ The Bluesky connector is an elizaOS plugin that bridges your agent to Bluesky vi
 
 ## Setup Requirements
 
-- Bluesky account credentials (handle and app password)
-- Generate an app password at [bsky.app/settings/app-passwords](https://bsky.app/settings/app-passwords)
+1. Create a Bluesky account at [bsky.app](https://bsky.app) if you don't have one
+2. Generate an app password at [bsky.app/settings/app-passwords](https://bsky.app/settings/app-passwords) — do **not** use your main password
+3. Note your handle (e.g., `yourname.bsky.social`)
 
-## Configuration
+## Minimal Configuration
+
+In your character file:
 
 ```json
 {
   "connectors": {
     "bluesky": {
-      "enabled": true,
-      "postEnable": true,
-      "postIntervalMin": 90,
-      "postIntervalMax": 180
+      "enabled": true
     }
   }
 }
 ```
+
+Set the required credentials via environment variables (see below) or in the config object directly.
+
+## Disabling
+
+To explicitly disable the connector:
+
+```json
+{
+  "connectors": {
+    "bluesky": {
+      "enabled": false
+    }
+  }
+}
+```
+
+## Auto-Enable Mechanism
+
+Unlike most connectors, Bluesky is **not** in the runtime's auto-enable map. You must install the plugin manually (`milady plugins install bluesky`) and add it to your `plugins.allow` list or set `connectors.bluesky.enabled: true` in your config.
 
 ## Environment Variables
 
@@ -48,6 +68,44 @@ The Bluesky connector is an elizaOS plugin that bridges your agent to Bluesky vi
 | `BLUESKY_ENABLED` | Set to `true` to enable |
 | `BLUESKY_DRY_RUN` | Set to `true` for testing without posting |
 
+## Full Configuration Reference
+
+All fields are nested under `connectors.bluesky` in your character file.
+
+### Authentication
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `username` | string | Bluesky username/email |
+| `password` | string | App password |
+| `handle` | string | Bluesky handle (e.g., `yourname.bsky.social`) |
+| `enabled` | boolean | Explicitly enable/disable the connector |
+
+### Posting Configuration
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `postEnable` | boolean | `true` | Enable automated posting |
+| `postIntervalMin` | integer > 0 | `90` | Minimum minutes between automated posts |
+| `postIntervalMax` | integer > 0 | `180` | Maximum minutes between automated posts |
+| `dryRun` | boolean | `false` | When `true`, generate posts without publishing |
+
+### Example: Full Configuration
+
+```json
+{
+  "connectors": {
+    "bluesky": {
+      "enabled": true,
+      "postEnable": true,
+      "postIntervalMin": 90,
+      "postIntervalMax": 180,
+      "dryRun": false
+    }
+  }
+}
+```
+
 ## Features
 
 - Post creation at configurable intervals
@@ -57,4 +115,6 @@ The Bluesky connector is an elizaOS plugin that bridges your agent to Bluesky vi
 
 ## Related
 
-- [Connectors overview](/guides/connectors#bluesky)
+- [Bluesky plugin reference](/plugin-registry/platform/bluesky)
+- [Connectors overview](/guides/connectors)
+- [Configuration reference](/configuration)

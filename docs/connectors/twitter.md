@@ -18,6 +18,17 @@ The Twitter connector is an external elizaOS plugin that bridges your agent to T
 | Config key | `connectors.twitter` |
 | Auto-enable trigger | `botToken`, `token`, or `apiKey` is truthy in connector config |
 
+## Setup Requirements
+
+1. Apply for a [Twitter Developer account](https://developer.twitter.com) and create a project/app
+2. In your app settings, generate an **API Key** (consumer key) and **API Secret Key** (consumer secret)
+3. Generate an **Access Token** and **Access Token Secret** with read/write permissions
+4. Add all four credentials to `connectors.twitter` in your config (see below)
+
+<Info>
+Twitter requires OAuth 1.0a credentials (consumer key + secret, access token + secret). The free tier of the Twitter API is sufficient for basic posting and mention handling.
+</Info>
+
 ## Minimal Configuration
 
 In your character file:
