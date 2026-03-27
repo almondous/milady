@@ -2340,7 +2340,7 @@ export type ModelsConfig = {
   bedrockDiscovery?: BedrockDiscoveryConfig;
   /** Selected small model ID for fast tasks (e.g. "claude-haiku"). Set during onboarding. */
   small?: string;
-  /** Selected large model ID for complex reasoning (e.g. "claude-sonnet-4-5"). Set during onboarding. */
+  /** Selected large model ID for complex reasoning (e.g. "claude-sonnet-4-6"). Set during onboarding. */
   large?: string;
 };
 
@@ -3390,13 +3390,13 @@ export type MessagesConfig = {
    * - special value: `"auto"` derives `[{agents.list[].identity.name}]` for the routed agent (when set)
    *
    * Supported template variables (case-insensitive):
-   * - `{model}` - short model name (e.g., `claude-opus-4-5`, `gpt-5`)
-   * - `{modelFull}` - full model identifier (e.g., `anthropic/claude-opus-4-5`)
+   * - `{model}` - short model name (e.g., `claude-opus-4-6`, `gpt-5`)
+   * - `{modelFull}` - full model identifier (e.g., `anthropic/claude-opus-4-6`)
    * - `{provider}` - provider name (e.g., `anthropic`, `openai`)
    * - `{thinkingLevel}` or `{think}` - current thinking level (`high`, `low`, `off`)
    * - `{identity.name}` or `{identityName}` - agent identity name
    *
-   * Example: `"[{model} | think:{thinkingLevel}]"` → `"[claude-opus-4-5 | think:high]"`
+   * Example: `"[{model} | think:{thinkingLevel}]"` → `"[claude-opus-4-6 | think:high]"`
    *
    * Unresolved variables remain as literal text (e.g., `{model}` if context unavailable).
    *
