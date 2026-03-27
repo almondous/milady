@@ -16,10 +16,12 @@ milady plugins install google-genai
 
 ## Auto-Enable
 
-The plugin auto-enables when either env var is present:
+The plugin auto-enables when any of these env vars is present:
 
 ```bash
 export GOOGLE_API_KEY=AIza...
+# or
+export GEMINI_API_KEY=AIza...
 # or
 export GOOGLE_GENERATIVE_AI_API_KEY=AIza...
 ```
@@ -29,9 +31,10 @@ export GOOGLE_GENERATIVE_AI_API_KEY=AIza...
 | Environment Variable | Required | Description |
 |---------------------|----------|-------------|
 | `GOOGLE_API_KEY` | Yes* | Google AI Studio API key |
+| `GEMINI_API_KEY` | Yes* | Alias for `GOOGLE_API_KEY` |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | Yes* | Alias for `GOOGLE_API_KEY` |
 
-*Either form is accepted.
+*Any one of these is accepted.
 
 Get your API key from [aistudio.google.com](https://aistudio.google.com).
 

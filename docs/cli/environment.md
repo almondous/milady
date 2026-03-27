@@ -86,6 +86,7 @@ These variables configure access to AI model providers. Set at least one to enab
 | `AI_GATEWAY_API_KEY` | Vercel AI Gateway | Routes requests through the Vercel AI Gateway |
 | `AIGATEWAY_API_KEY` | Vercel AI Gateway | Alias for `AI_GATEWAY_API_KEY` |
 | `GOOGLE_API_KEY` | Google (Gemini) | Gemini model family |
+| `GEMINI_API_KEY` | Google (Gemini) | Alias for `GOOGLE_API_KEY` |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | Google (Gemini) | Alias for `GOOGLE_API_KEY` |
 | `GROQ_API_KEY` | Groq | Fast inference via Groq hardware |
 | `XAI_API_KEY` | xAI (Grok) | Grok model family |
