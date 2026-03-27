@@ -8,7 +8,11 @@ Connect your agent to Instagram for media posting, comment monitoring, and DM ha
 
 ## Overview
 
-The Instagram connector is an elizaOS plugin that bridges your agent to Instagram. It supports media posting with caption generation, comment response, and direct message handling. This connector is available from the plugin registry.
+The Instagram connector is an elizaOS plugin that bridges your agent to Instagram. It supports media posting with caption generation, comment response, and direct message handling.
+
+<Info>
+This is a **registry plugin** — it is not auto-enabled. Install it manually with `milady plugins install instagram` before configuring.
+</Info>
 
 ## Package Info
 

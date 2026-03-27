@@ -119,13 +119,14 @@ First run walks you through onboarding:
 │  ○ Custom...
 │
 ◇  Sakuya: Now... how do I like to talk again?
-│  ● uwu~       (soft & sweet)
-│  ○ hell yeah   (bold & fearless)
-│  ○ lol k       (terminally online)
-│  ○ Noted.      (composed & precise)
-│  ○ hehe~       (playful trickster)
-│  ○ ...         (quiet intensity)
-│  ○ lmao kms    (unhinged & dark)
+│  ● you good?                (soft + grounded)
+│  ○ what are we shipping?    (direct + hyped)
+│  ○ what did you break?      (dry + lowkey)
+│  ○ send it over             (clean + composed)
+│  ○ okay wait, that's cute   (playful + online)
+│  ○ talk to me               (quiet + blunt)
+│  ○ what's the play?         (sharp + degen)
+│  ○ wait, one question       (curious + exact)
 │
 ◇  Connect a brain
 │  ● Anthropic (Claude)
@@ -398,15 +399,12 @@ Logs go to `stdout/stderr`. Daemonize with your favorite process manager.
 
 | Command | What it do |
 |---------|------------|
-| `/status` | session status, tokens, cost |
-| `/new` `/reset` | memory wipe, fresh start |
-| `/compact` | compress context (she summarizes) |
-| `/think <level>` | reasoning: off\|minimal\|low\|medium\|high\|max |
-| `/verbose on\|off` | toggle verbose responses |
-| `/usage off\|tokens\|full` | per-message token display |
-| `/model <id>` | switch model mid-session |
-| `/restart` | restart the gateway |
+| `/model [provider/id]` | open model selector, or switch directly |
+| `/clear` | clear chat display |
 | `/help` | list commands |
+| `/exit` | quit milady |
+
+Additional runtime commands (`/bash`, `/config`, `/debug`, `/restart`) can be enabled in `milady.json` under `commands`. See [Chat Commands docs](https://milady-ai.github.io/milady/chat-commands).
 
 ---
 

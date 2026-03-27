@@ -8,7 +8,11 @@ Connect your agent to Bluesky for social posting and engagement on the AT Protoc
 
 ## Overview
 
-The Bluesky connector is an elizaOS plugin that bridges your agent to Bluesky via the AT Protocol. It supports automated posting, mention monitoring, and reply handling. This connector is available from the plugin registry.
+The Bluesky connector is an elizaOS plugin that bridges your agent to Bluesky via the AT Protocol. It supports automated posting, mention monitoring, and reply handling.
+
+<Info>
+This is a **registry plugin** — it is not auto-enabled. Install it manually with `milady plugins install bluesky` before configuring.
+</Info>
 
 ## Package Info
 

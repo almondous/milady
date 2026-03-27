@@ -8,7 +8,11 @@ Connect your agent to GitHub for repository management, issue tracking, and pull
 
 ## Overview
 
-The GitHub connector is an elizaOS plugin that bridges your agent to the GitHub API. It supports repository management, issue tracking, pull request creation and review, and code search. This connector is available from the plugin registry.
+The GitHub connector is an elizaOS plugin that bridges your agent to the GitHub API. It supports repository management, issue tracking, pull request creation and review, and code search.
+
+<Info>
+This is a **registry plugin** — it is not auto-enabled. Install it manually with `milady plugins install github` before configuring.
+</Info>
 
 ## Package Info
 

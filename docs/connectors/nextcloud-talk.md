@@ -8,7 +8,11 @@ Connect your agent to Nextcloud Talk for self-hosted collaboration messaging.
 
 ## Overview
 
-The Nextcloud Talk connector is an elizaOS plugin that bridges your agent to Nextcloud Talk rooms. It supports DM and group conversations on self-hosted Nextcloud instances. This connector is available from the plugin registry.
+The Nextcloud Talk connector is an elizaOS plugin that bridges your agent to Nextcloud Talk rooms. It supports DM and group conversations on self-hosted Nextcloud instances.
+
+<Info>
+This is a **registry plugin** — it is not auto-enabled. Install it manually with `milady plugins install nextcloud-talk` before configuring.
+</Info>
 
 ## Package Info
 

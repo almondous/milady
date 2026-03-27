@@ -8,7 +8,11 @@ Connect your agent to the Urbit network via Tlon for ship-to-ship messaging.
 
 ## Overview
 
-The Tlon connector is an elizaOS plugin that bridges your agent to the Urbit network. It supports ship-to-ship messaging and group chat participation. This connector is available from the plugin registry.
+The Tlon connector is an elizaOS plugin that bridges your agent to the Urbit network. It supports ship-to-ship messaging and group chat participation.
+
+<Info>
+This is a **registry plugin** — it is not auto-enabled. Install it manually with `milady plugins install tlon` before configuring.
+</Info>
 
 ## Package Info
 
