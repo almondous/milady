@@ -4,7 +4,7 @@ sidebarTitle: "start"
 description: "Start the Milady agent runtime in server-only mode."
 ---
 
-Start the elizaOS agent runtime in headless server mode. The runtime boots in `serverOnly` mode, which means the API server and agent loop start but no interactive chat interface is launched. The `run` command is a direct alias for `start`.
+Start the Milady agent runtime in headless server mode. The runtime boots in `serverOnly` mode, which means the API server and agent loop start but no interactive chat interface is launched. The `run` command is a direct alias for `start`.
 
 ## Usage
 

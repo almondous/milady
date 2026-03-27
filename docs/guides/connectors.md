@@ -739,7 +739,7 @@ operate yourself or explicitly trust for that message flow.
 | `webhookPort` | Webhook listener port (default: 18790) |
 | `deviceType` | Device emulation type: `ipad` or `mac` (default: `ipad`) |
 
-**Environment variables:** `WECHAT_API_KEY`
+**Auto-enable:** Config-driven — set `apiKey` in the `connectors.wechat` block (the `WECHAT_API_KEY` env var is a declared plugin parameter but does not trigger auto-enable on its own).
 
 **Multi-account:** Supported via `accounts` map (same pattern as WhatsApp).
 

@@ -77,6 +77,14 @@ The `plugin-auto-enable.ts` module checks `connectors.googlechat` in your charac
 
 No environment variable is required to trigger auto-enable — it is driven entirely by the connector config object.
 
+## Environment Variables
+
+Config fields in `connectors.googlechat` are automatically exported to the plugin's environment at startup:
+
+| Variable | Config Field | Description |
+|----------|-------------|-------------|
+| `GOOGLE_CHAT_SERVICE_ACCOUNT_KEY` | `serviceAccountKey` | Service account key JSON (inline or path) |
+
 ## Full Configuration Reference
 
 All fields are defined under `connectors.googlechat` in your character file.

@@ -351,10 +351,8 @@ where to get the credentials, minimum required fields, and tips for optional fie
 
 ### WeChat
 **Get credentials:** From your WeChat proxy service provider
-**Minimum required:** `WECHAT_API_KEY` + proxy URL in config
-**Variables:**
-- `WECHAT_API_KEY` — Proxy service API key
-**Config-only fields** (set in `connectors.wechat`, not env vars):
+**Minimum required:** `apiKey` + `proxyUrl` in the `connectors.wechat` config block
+**Config fields** (set in `connectors.wechat` in milady.json — auto-enable is config-driven, not env-var-driven):
 - `proxyUrl` — **Required** — Your WeChat proxy service URL
 - `webhookPort` — Webhook listener port (default: 18790)
 - `deviceType` — Device emulation: `ipad` (default) or `mac`

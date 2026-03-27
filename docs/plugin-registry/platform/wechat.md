@@ -37,11 +37,7 @@ Get an API key from your WeChat proxy service provider.
 }
 ```
 
-Or set the environment variable:
-
-```bash
-export WECHAT_API_KEY=YOUR_API_KEY
-```
+> **Note:** The `WECHAT_API_KEY` environment variable is declared as a plugin parameter but does **not** trigger auto-enable on its own. Auto-enable is driven by the `connectors.wechat` config block (see [Auto-Enable](#auto-enable) below). Set the API key in the config object, not as a standalone env var.
 
 ### 3. Scan the QR Code
 

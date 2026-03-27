@@ -64,9 +64,9 @@ Setting `enabled: false` at the connector or account level disables auto-enable.
 
 ## Environment Variables
 
-| Variable | Source | Description |
-|----------|--------|-------------|
-| `WECHAT_API_KEY` | `apiKey` | Proxy service API key |
+| Variable | Config Field | Description |
+|----------|-------------|-------------|
+| `WECHAT_API_KEY` | `apiKey` | Proxy service API key (declared as a plugin parameter; set via config block for auto-enable) |
 
 ## Full Configuration Reference
 

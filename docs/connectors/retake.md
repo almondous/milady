@@ -32,9 +32,12 @@ The Retake connector is an external elizaOS plugin that bridges your agent to th
 
 ## Environment Variables
 
-| Variable | Description |
-|----------|-------------|
-| `RETAKE_AGENT_TOKEN` | Retake platform access token |
+Config fields in `connectors.retake` are automatically exported to the plugin's environment at startup:
+
+| Variable | Config Field | Description |
+|----------|-------------|-------------|
+| `RETAKE_AGENT_TOKEN` | `accessToken` | Retake platform access token |
+| `RETAKE_API_URL` | `apiUrl` | Retake API URL override |
 
 ## Setup Steps
 

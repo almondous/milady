@@ -81,6 +81,17 @@ The `plugin-auto-enable.ts` module checks `connectors.signal` in your character 
 
 No environment variable is required to trigger auto-enable — it is driven entirely by the connector config object.
 
+## Environment Variables
+
+Config fields in `connectors.signal` are automatically exported to the plugin's environment at startup:
+
+| Variable | Config Field | Description |
+|----------|-------------|-------------|
+| `SIGNAL_AUTH_DIR` | `authDir` | Path to signal-cli auth directory |
+| `SIGNAL_ACCOUNT_NUMBER` | `account` | Signal account phone number |
+| `SIGNAL_HTTP_URL` | `httpUrl` | HTTP URL for signal-cli daemon |
+| `SIGNAL_CLI_PATH` | `cliPath` | Path to signal-cli binary |
+
 ## Full Configuration Reference
 
 All fields are defined under `connectors.signal` in your character file.

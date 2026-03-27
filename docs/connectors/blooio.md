@@ -55,10 +55,15 @@ No environment variable is required to trigger auto-enable — it is driven enti
 
 ## Environment Variables
 
-| Variable | Source | Description |
-|----------|--------|-------------|
+Config fields in `connectors.blooio` are automatically exported to the plugin's environment at startup:
+
+| Variable | Config Field | Description |
+|----------|-------------|-------------|
 | `BLOOIO_API_KEY` | `apiKey` | Blooio service API key |
+| `BLOOIO_PHONE_NUMBER` | `fromNumber` | Sender phone number |
+| `BLOOIO_WEBHOOK_SECRET` | `webhookSecret` | Webhook signature verification secret |
 | `BLOOIO_WEBHOOK_URL` | `webhookUrl` | URL for receiving inbound messages |
+| `BLOOIO_WEBHOOK_PORT` | `webhookPort` | Webhook listener port |
 
 ## Setup Steps
 
@@ -75,7 +80,10 @@ All fields are defined under `connectors.blooio` in your character file.
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
 | `apiKey` | string | — | Blooio API key (required) |
+| `fromNumber` | string | — | Sender phone number |
 | `webhookUrl` | string | — | Webhook URL for receiving inbound messages |
+| `webhookSecret` | string | — | Webhook signature verification secret |
+| `webhookPort` | number | — | Webhook listener port |
 | `enabled` | boolean | — | Explicitly enable/disable |
 
 ### Features
