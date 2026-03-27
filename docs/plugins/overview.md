@@ -28,7 +28,7 @@ A plugin is a self-contained module that registers one or more of:
 </Card>
 
 <Card title="Platform Connectors" icon="plug" href="/plugin-registry/platform/discord">
-  Bridges to 20 messaging platforms via auto-enable (Discord, Telegram, Twitter, Slack, WhatsApp, Signal, iMessage, BlueBubbles, Blooio, MS Teams, Google Chat, Mattermost, Farcaster, Lens, Twitch, Retake, WeChat, Feishu, Matrix, Nostr). Additional connectors (Bluesky, Instagram, LINE, Zalo, Twilio, GitHub, Gmail Watch, Nextcloud Talk, Tlon) are available in the elizaOS registry.
+  Bridges to 20 messaging platforms via auto-enable (Discord, Telegram, Twitter, Slack, WhatsApp, Signal, iMessage, BlueBubbles, Blooio, MS Teams, Google Chat, Mattermost, Farcaster, Twitch, WeChat, Feishu, Matrix, Nostr, Lens, Retake). Additional connectors (Bluesky, Instagram, LINE, Zalo, Twilio, GitHub, Gmail Watch, Nextcloud Talk, Tlon) are available in the elizaOS registry.
 </Card>
 
 <Card title="DeFi & Blockchain" icon="wallet" href="/plugin-registry/defi/evm">
@@ -96,18 +96,29 @@ milady plugins list
 
 ### Enable/Disable
 
-```bash
-milady plugins enable plugin-name
-milady plugins disable plugin-name
+To enable or disable a plugin, update the `plugins.entries` section in `milady.json`:
+
+```json
+{
+  "plugins": {
+    "entries": {
+      "plugin-name": { "enabled": true }
+    }
+  }
+}
 ```
+
+Set `"enabled": false` to disable a plugin even when its auto-enable conditions are met.
 
 ### Eject (Copy to Local)
 
+To customize a plugin locally, copy it to your ejected plugins directory:
+
 ```bash
-milady plugins eject plugin-name
+cp -r node_modules/@elizaos/plugin-name ~/.milady/plugins/ejected/plugin-name
 ```
 
-See [Plugin Eject](/plugins/plugin-eject) for details on customizing ejected plugins.
+Ejected plugins in `~/.milady/plugins/ejected/` take priority over npm-published versions. See [Plugin Eject](/plugins/plugin-eject) for details.
 
 ## Related
 
