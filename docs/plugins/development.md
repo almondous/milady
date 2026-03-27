@@ -700,27 +700,27 @@ describe("my-plugin", () => {
 
 ```typescript
 // integration.test.ts
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { createRuntime } from "@elizaos/core";
+import { describe, it, expect } from "vitest";
+import { vi } from "vitest";
+import type { IAgentRuntime } from "@elizaos/core";
 import myPlugin from "./index";
 
+function createMockRuntime(overrides?: Partial<IAgentRuntime>): IAgentRuntime {
+  return {
+    agentId: "test-agent-00000000-0000-0000-0000-000000000000",
+    getSetting: vi.fn((key: string) => process.env[key]),
+    getService: vi.fn(),
+    logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
+    ...overrides,
+  } as unknown as IAgentRuntime;
+}
+
 describe("my-plugin integration", () => {
-  let runtime: any;
-
-  beforeAll(async () => {
-    runtime = await createRuntime({
-      plugins: [myPlugin],
-      // Test configuration...
-    });
-  });
-
-  afterAll(async () => {
-    await runtime?.stop();
-  });
-
   it("plugin initializes correctly", async () => {
-    const service = runtime.getService("my_service");
-    expect(service).toBeDefined();
+    const runtime = createMockRuntime();
+    if (myPlugin.init) await myPlugin.init(runtime);
+    // Verify plugin registered expected capabilities
+    expect(myPlugin.actions?.length).toBeGreaterThan(0);
   });
 });
 ```
