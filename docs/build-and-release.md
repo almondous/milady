@@ -1,3 +1,9 @@
+---
+title: "Build & Release"
+sidebarTitle: "Build & Release"
+description: "How the CI pipeline, desktop binaries, and release workflow work — macOS arm64/x64, plugin bundling, and ASAR packaging."
+---
+
 # Build and release (CI, desktop binaries)
 
 `.github/workflows/release-electrobun.yml` is the canonical desktop release workflow and reusable desktop release-build graph. `.github/workflows/test-electrobun-release.yml` calls that same graph on pull requests in build-only mode, and `.github/workflows/release.yml` remains a manual legacy desktop fallback only.

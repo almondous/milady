@@ -1,7 +1,12 @@
 ---
-title: Contributing Guide
+title: Contributing Guide (Legacy)
 description: How to set up a development environment, follow code conventions, and submit pull requests to the Milady project.
+redirect: /guides/contribution-guide
 ---
+
+<Warning>
+This page has moved. See the [Contributing Guide](/guides/contribution-guide) for the latest version.
+</Warning>
 
 # Contributing Guide
 
@@ -430,7 +435,7 @@ Claude Code Review is enabled for automated initial feedback.
 
 Join the community Discord for help, discussions, and announcements:
 
-**[discord.gg/ai16z](https://discord.gg/ai16z)**
+**[discord.gg/milady](https://discord.gg/milady)**
 
 Channels:
 - `#milady` — Milady-specific discussion

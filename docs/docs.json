@@ -92,7 +92,12 @@
           },
           {
             "group": "Infrastructure",
-            "pages": ["deployment", "self-updates", "guides/cloud"]
+            "pages": [
+              "deployment",
+              "self-updates",
+              "guides/cloud",
+              "build-and-release"
+            ]
           },
           {
             "group": "Contributing",
@@ -232,7 +237,11 @@
           },
           {
             "group": "Security",
-            "pages": ["guides/sandbox"]
+            "pages": ["guides/sandbox", "SECURITY"]
+          },
+          {
+            "group": "Internals",
+            "pages": ["plugin-resolution-and-node-path"]
           },
           {
             "group": "Stability",
