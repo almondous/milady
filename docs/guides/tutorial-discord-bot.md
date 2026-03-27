@@ -17,7 +17,7 @@ Milady uses the Discord plugin to interact with Discord servers. This guide assu
 Before starting, ensure you have:
 - A Discord account with a server where you have admin permissions
 - Milady installed on your system (see [Getting Started](/getting-started))
-- Node.js 18+ installed
+- Node.js 22+ installed
 - A code editor for modifying configuration files
 
 ## Step-by-Step Setup
@@ -56,12 +56,9 @@ If your token is ever exposed, regenerate it immediately by clicking **Regenerat
 ```json5
 {
   // ... existing config ...
-  "plugins": {
+  "connectors": {
     "discord": {
-      "enabled": true,
-      "token": "YOUR_BOT_TOKEN_HERE",
-      "intents": ["GUILDS", "GUILD_MESSAGES", "DIRECT_MESSAGES", "MESSAGE_CONTENT"],
-      "prefix": "!"
+      "botToken": "YOUR_BOT_TOKEN_HERE"
     }
   }
 }
@@ -71,21 +68,21 @@ If your token is ever exposed, regenerate it immediately by clicking **Regenerat
 4. Save the file
 
 <Info>
-The `intents` field tells Discord which events your bot should receive. `MESSAGE_CONTENT` is required to read message text.
+The connector auto-enables when a `botToken` (or `token` or `apiKey`) is present. Make sure you also enable the **Message Content Intent** in the Discord Developer Portal under Bot → Privileged Gateway Intents.
 </Info>
 
 </Step>
 
-<Step title="Enable the Discord Plugin">
-1. Open your terminal and navigate to your Milady installation directory
-2. Run the following command to verify the plugin is recognized:
+<Step title="Verify the Discord Connector">
+The Discord connector auto-enables when a valid token is detected in `connectors.discord`. No manual plugin installation is needed.
+
+To confirm the connector is recognized:
 
 ```bash
-bun run milady --plugins
+milady plugins list
 ```
 
-3. Confirm that `discord` appears in the list of available plugins
-4. Check `milady.json` to ensure `"enabled": true` is set for the Discord plugin
+You should see `@elizaos/plugin-discord` in the output.
 
 </Step>
 
@@ -114,13 +111,13 @@ For a production bot, you may want to add additional permissions like `Manage Me
 1. In your terminal, start Milady:
 
 ```bash
-bun run milady
+milady
 ```
 
 2. You should see output confirming the Discord plugin has connected
 3. In your Discord server, send a message to your bot:
    - Direct message: `Hello bot`
-   - In a channel: `!hello bot` (using the prefix)
+   - In a channel: `@YourBot hello` (mention the bot)
 
 4. Your bot should respond with an AI-generated message
 5. Test a few more interactions to confirm everything is working
@@ -134,7 +131,7 @@ bun run milady
 Before considering your setup complete:
 
 - [ ] Bot token is securely stored in `milady.json`
-- [ ] Discord plugin shows as `"enabled": true`
+- [ ] Discord connector is auto-enabled via `connectors.discord.botToken`
 - [ ] Bot appears online in your Discord server
 - [ ] Bot responds to direct messages
 - [ ] Bot responds to channel messages (if configured)
@@ -149,9 +146,9 @@ This usually means the Discord plugin didn't connect successfully.
 
 **Solutions:**
 1. Verify your bot token is correct and hasn't expired
-2. Check that `"enabled": true` is set in `milady.json`
-3. Ensure all required intents are included in the config
-4. Run `bun run milady` and look for error messages in the console
+2. Check that `connectors.discord.botToken` is set in `~/.milady/milady.json`
+3. Ensure **Message Content Intent** is enabled in the Discord Developer Portal
+4. Run `milady` and look for error messages in the console
 5. Regenerate your bot token if it's been more than 30 days since creation
 </Accordion>
 
@@ -159,9 +156,9 @@ This usually means the Discord plugin didn't connect successfully.
 If your bot is online but not responding:
 
 **Solutions:**
-1. Check that `MESSAGE_CONTENT` intent is enabled in both `milady.json` and the Discord Developer Portal
+1. Check that **Message Content Intent** is enabled in the Discord Developer Portal under Bot → Privileged Gateway Intents
 2. Verify the bot has permission to see and send messages in the channel
-3. Check the Milady console for error messages (run with `bun run milady --verbose`)
+3. Check the Milady console for error messages (run with `milady --verbose`)
 4. Ensure your Discord server is listed in your milady.json allowed servers (if applicable)
 5. Try restarting Milady with `Ctrl+C` followed by `bun run milady`
 </Accordion>
@@ -219,7 +216,7 @@ Visit the [Discord Developer Portal](https://discord.com/developers/applications
 See the [Configuration Guide](/configuration) for detailed options in `milady.json`.
 </Tab>
 <Tab title="elizaOS Documentation">
-Learn more about elizaOS at the [elizaOS GitHub](https://github.com/ai16z/eliza).
+Learn more about elizaOS at the [elizaOS GitHub](https://github.com/elizaOS/eliza).
 </Tab>
 </Tabs>
 
@@ -230,4 +227,4 @@ If you encounter issues:
 1. Check the troubleshooting section above
 2. Review Milady's console output for error messages
 3. Visit the [Milady Community Discord](https://discord.gg/milady)
-4. Open an issue on the [Milady GitHub repository](https://github.com/milady/milady)
+4. Open an issue on the [Milady GitHub repository](https://github.com/milady-ai/milady)
