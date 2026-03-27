@@ -1,3 +1,9 @@
+---
+title: "Security Architecture"
+sidebarTitle: "Security Architecture"
+description: "Security architecture and hardening measures — SSRF protection, SQL injection guards, command injection defenses, auth model, and more."
+---
+
 # Security Architecture
 
 This document describes the security architecture and hardening measures implemented in the Milady codebase. It is intended for developers, auditors, and contributors who want to understand the defensive layers in place.

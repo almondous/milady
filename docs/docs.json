@@ -232,11 +232,15 @@
           },
           {
             "group": "Security",
-            "pages": ["guides/sandbox"]
+            "pages": ["guides/sandbox", "SECURITY"]
           },
           {
             "group": "Stability",
             "pages": ["stability/known-failure-modes"]
+          },
+          {
+            "group": "Project",
+            "pages": ["ROADMAP"]
           }
         ]
       },
@@ -311,6 +315,16 @@
           {
             "group": "DeFi & Blockchain",
             "pages": ["plugin-registry/defi/evm", "plugin-registry/defi/solana"]
+          },
+          {
+            "group": "Streaming Destinations",
+            "pages": [
+              "plugin-registry/streaming/twitch-streaming",
+              "plugin-registry/streaming/youtube-streaming",
+              "plugin-registry/streaming/custom-rtmp",
+              "plugin-registry/streaming/pumpfun-streaming",
+              "plugin-registry/streaming/x-streaming"
+            ]
           },
           {
             "group": "Feature Plugins",

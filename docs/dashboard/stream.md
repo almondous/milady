@@ -14,9 +14,11 @@ To start streaming, select a destination from the status bar and click the strea
 
 | Destination | Plugin | Notes |
 |-------------|--------|-------|
-| **Twitch** | `@elizaos/plugin-twitch-streaming` | Standard Twitch RTMP ingest |
-| **YouTube** | `@elizaos/plugin-youtube-streaming` | Supports custom RTMP URL |
-| **Custom RTMP** | Any RTMP-compatible plugin | Any platform using standard RTMP protocol |
+| **[Twitch](/plugin-registry/streaming/twitch-streaming)** | `@elizaos/plugin-twitch-streaming` | Standard Twitch RTMP ingest |
+| **[YouTube](/plugin-registry/streaming/youtube-streaming)** | `@elizaos/plugin-youtube-streaming` | Supports custom RTMP URL |
+| **[Custom RTMP](/plugin-registry/streaming/custom-rtmp)** | `@elizaos/plugin-custom-rtmp` | Any platform using standard RTMP protocol |
+| **[Pump.fun](/plugin-registry/streaming/pumpfun-streaming)** | `@elizaos/plugin-pumpfun-streaming` | Pump.fun token launch streams |
+| **[X (Twitter)](/plugin-registry/streaming/x-streaming)** | `@elizaos/plugin-x-streaming` | X live broadcasts |
 
 Each destination provides RTMP URL and stream key credentials, optional lifecycle hooks (`onStreamStart`, `onStreamStop`), and per-destination default overlay layouts.
 

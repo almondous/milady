@@ -35,8 +35,12 @@ A plugin is a self-contained module that registers one or more of:
   On-chain interactions for EVM chains and Solana — token transfers, swaps, and DeFi protocols.
 </Card>
 
+<Card title="Streaming Destinations" icon="video" href="/plugin-registry/streaming/twitch-streaming">
+  Go live on Twitch, YouTube, X, Pump.fun, or any Custom RTMP destination. Auto-enabled from `streaming` config.
+</Card>
+
 <Card title="Feature Plugins" icon="wand-magic-sparkles" href="/plugin-registry/browser">
-  Extended capabilities — browser control, image generation, text-to-speech, speech-to-text, computer use, cron scheduling, vision, shell, webhooks, FAL media generation, Suno music, OpenTelemetry diagnostics, x402 payments, and more.
+  Extended capabilities — browser control, image generation, text-to-speech, speech-to-text, computer use, vision, webhooks, FAL media generation, Suno music, OpenTelemetry diagnostics, x402 payments, and more.
 </Card>
 
 </CardGroup>

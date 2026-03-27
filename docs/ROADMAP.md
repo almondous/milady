@@ -1,4 +1,10 @@
-# Milady roadmap
+---
+title: "Roadmap"
+sidebarTitle: "Roadmap"
+description: "High-level direction, recent milestones, and upcoming priorities for the Milady project."
+---
+
+# Milady Roadmap
 
 High-level direction and rationale. Not exhaustive; see the published **[Changelog](changelog.mdx)** (or `docs/changelog.mdx` in-repo) for shipped changes with WHYs.
 
