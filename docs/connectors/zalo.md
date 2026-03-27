@@ -36,12 +36,18 @@ The Zalo connector is an elizaOS plugin that bridges your agent to the Zalo plat
 
 ## Environment Variables
 
-| Variable | Description |
-|----------|-------------|
-| `ZALO_ACCESS_TOKEN` | OA access token |
-| `ZALO_REFRESH_TOKEN` | Token refresh credential |
-| `ZALO_APP_ID` | Application ID |
-| `ZALO_APP_SECRET` | Application secret |
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `ZALO_ACCESS_TOKEN` | OA access token | yes |
+| `ZALO_SECRET_KEY` | Application secret key | yes |
+| `ZALO_REFRESH_TOKEN` | Token refresh credential | no |
+| `ZALO_APP_ID` | Application ID | no |
+| `ZALO_WEBHOOK_URL` | Webhook callback URL | no |
+| `ZALO_WEBHOOK_PATH` | Custom webhook path | no |
+| `ZALO_WEBHOOK_PORT` | Webhook listener port | no |
+| `ZALO_USE_POLLING` | Use polling instead of webhooks | no |
+| `ZALO_PROXY_URL` | Proxy URL for API requests | no |
+| `ZALO_ENABLED` | Enable or disable the connector | no |
 
 ## Features
 

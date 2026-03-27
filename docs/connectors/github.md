@@ -36,11 +36,16 @@ The GitHub connector is an elizaOS plugin that bridges your agent to the GitHub 
 
 ## Environment Variables
 
-| Variable | Description |
-|----------|-------------|
-| `GITHUB_API_TOKEN` | Personal access token or fine-grained token |
-| `GITHUB_OWNER` | Default repository owner |
-| `GITHUB_REPO` | Default repository name |
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `GITHUB_API_TOKEN` | Personal access token or fine-grained token | yes |
+| `GITHUB_OWNER` | Default repository owner | no |
+| `GITHUB_REPO` | Default repository name | no |
+| `GITHUB_BRANCH` | Default branch name (defaults to `main`) | no |
+| `GITHUB_WEBHOOK_SECRET` | Secret for validating webhook payloads | no |
+| `GITHUB_APP_ID` | GitHub App ID for app-based authentication | no |
+| `GITHUB_APP_PRIVATE_KEY` | GitHub App private key | no |
+| `GITHUB_INSTALLATION_ID` | GitHub App installation ID | no |
 
 ## Features
 

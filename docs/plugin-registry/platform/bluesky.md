@@ -56,9 +56,18 @@ export BLUESKY_HANDLE=YOUR_HANDLE
 ## Environment Variables
 
 ```bash
-export BLUESKY_USERNAME=YOUR_USERNAME
-export BLUESKY_PASSWORD=YOUR_PASSWORD
 export BLUESKY_HANDLE=YOUR_HANDLE
+export BLUESKY_PASSWORD=YOUR_APP_PASSWORD
+export BLUESKY_ENABLED=true
+export BLUESKY_DRY_RUN=false
+export BLUESKY_SERVICE=https://bsky.social             # PDS instance URL
+export BLUESKY_MAX_POST_LENGTH=300
+export BLUESKY_POLL_INTERVAL=60                        # seconds
+export BLUESKY_ENABLE_POSTING=true
+export BLUESKY_POST_INTERVAL_MIN=90                    # seconds
+export BLUESKY_POST_INTERVAL_MAX=180                   # seconds
+export BLUESKY_ENABLE_ACTION_PROCESSING=true
+export BLUESKY_ENABLE_DMS=true
 ```
 
 ## Related

@@ -38,11 +38,15 @@ The LINE connector is an elizaOS plugin that bridges your agent to LINE Messagin
 
 ## Environment Variables
 
-| Variable | Description |
-|----------|-------------|
-| `LINE_CHANNEL_ACCESS_TOKEN` | Channel access token from LINE Developer Console |
-| `LINE_CHANNEL_SECRET` | Channel secret for webhook verification |
-| `LINE_CUSTOM_GREETING` | Custom greeting message for new users |
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `LINE_CHANNEL_ACCESS_TOKEN` | Channel access token from LINE Developer Console | yes |
+| `LINE_CHANNEL_SECRET` | Channel secret for webhook verification | no |
+| `LINE_WEBHOOK_PATH` | Custom webhook path | no |
+| `LINE_DM_POLICY` | DM policy (`allow`, `deny`, or `allowlist`) | no |
+| `LINE_GROUP_POLICY` | Group message policy (`allow` or `deny`) | no |
+| `LINE_ALLOW_FROM` | Comma-separated list of allowed user IDs | no |
+| `LINE_ENABLED` | Enable or disable the connector | no |
 
 ## Features
 

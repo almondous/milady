@@ -372,6 +372,7 @@
               "rest/memory",
               "rest/avatar",
               "rest/whatsapp-pairing",
+              "rest/signal-pairing",
               "rest/bug-report",
               "rest/ltcg",
               "rest/coding-agents",

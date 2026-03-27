@@ -766,3 +766,29 @@ NFA endpoints depend on the optional `@miladyai/plugin-bnb-identity` plugin. Whe
 | `POST` | `/api/sandbox/sign/reject` | Reject a pending signing request |
 | `GET` | `/api/sandbox/sign/pending` | List pending signing approvals |
 | `GET` | `/api/sandbox/sign/address` | Get the signer address |
+
+---
+
+## WhatsApp Pairing
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `POST` | `/api/whatsapp/pair` | Start a QR-code pairing session (max 10 concurrent) |
+| `GET` | `/api/whatsapp/status` | Connection status, auth existence, and service state |
+| `POST` | `/api/whatsapp/pair/stop` | Stop an in-progress pairing session |
+| `POST` | `/api/whatsapp/disconnect` | Logout, delete auth files, remove connector from config |
+
+See [WhatsApp Pairing API](/rest/whatsapp-pairing) for request/response details.
+
+---
+
+## Signal Pairing
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `POST` | `/api/signal/pair` | Start a device-linking session (max 10 concurrent) |
+| `GET` | `/api/signal/status` | Connection status, auth existence, and service state |
+| `POST` | `/api/signal/pair/stop` | Stop an in-progress pairing session |
+| `POST` | `/api/signal/disconnect` | Logout, delete auth files, remove connector from config |
+
+See [Signal Pairing API](/rest/signal-pairing) for request/response details.

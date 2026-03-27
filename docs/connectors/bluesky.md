@@ -40,13 +40,23 @@ The Bluesky connector is an elizaOS plugin that bridges your agent to Bluesky vi
 
 ## Environment Variables
 
-| Variable | Description |
-|----------|-------------|
-| `BLUESKY_USERNAME` | Bluesky username/email |
-| `BLUESKY_PASSWORD` | App password (not your main password) |
-| `BLUESKY_HANDLE` | Bluesky handle (e.g., `yourname.bsky.social`) |
-| `BLUESKY_ENABLED` | Set to `true` to enable |
-| `BLUESKY_DRY_RUN` | Set to `true` for testing without posting |
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `BLUESKY_HANDLE` | Bluesky handle (e.g., `yourname.bsky.social`) | yes |
+| `BLUESKY_PASSWORD` | App password (not your main password) | yes |
+| `BLUESKY_ENABLED` | Set to `true` to enable | no |
+| `BLUESKY_DRY_RUN` | Set to `true` for testing without posting | no |
+| `BLUESKY_SERVICE` | PDS instance URL (default: `https://bsky.social`) | no |
+| `BLUESKY_MAX_POST_LENGTH` | Max characters per post (default: 300) | no |
+| `BLUESKY_POLL_INTERVAL` | Polling interval in seconds (default: 60) | no |
+| `BLUESKY_ENABLE_POSTING` | Enable automated posting | no |
+| `BLUESKY_POST_INTERVAL_MIN` | Min seconds between posts | no |
+| `BLUESKY_POST_INTERVAL_MAX` | Max seconds between posts | no |
+| `BLUESKY_ENABLE_ACTION_PROCESSING` | Enable action processing (likes, reposts) | no |
+| `BLUESKY_ACTION_INTERVAL` | Interval for action processing | no |
+| `BLUESKY_POST_IMMEDIATELY` | Post immediately without waiting | no |
+| `BLUESKY_MAX_ACTIONS_PROCESSING` | Max actions to process per cycle | no |
+| `BLUESKY_ENABLE_DMS` | Enable direct message handling | no |
 
 ## Features
 

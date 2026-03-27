@@ -913,7 +913,7 @@ operate yourself or explicitly trust for that message flow.
 }
 ```
 
-**Environment variables:** `ZALO_ACCESS_TOKEN`, `ZALO_REFRESH_TOKEN`, `ZALO_APP_ID`, `ZALO_APP_SECRET`
+**Environment variables:** `ZALO_ACCESS_TOKEN`, `ZALO_SECRET_KEY`, `ZALO_REFRESH_TOKEN`, `ZALO_APP_ID`
 
 ### Features
 

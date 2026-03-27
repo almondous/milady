@@ -47,7 +47,7 @@ milady plugins install zalo
       "accessToken": "YOUR_ACCESS_TOKEN",
       "refreshToken": "YOUR_REFRESH_TOKEN",
       "appId": "YOUR_APP_ID",
-      "appSecret": "YOUR_APP_SECRET"
+      "secretKey": "YOUR_APP_SECRET"
     }
   }
 }
@@ -59,7 +59,7 @@ O mediante variables de entorno:
 export ZALO_ACCESS_TOKEN=YOUR_ACCESS_TOKEN
 export ZALO_REFRESH_TOKEN=YOUR_REFRESH_TOKEN
 export ZALO_APP_ID=YOUR_APP_ID
-export ZALO_APP_SECRET=YOUR_APP_SECRET
+export ZALO_SECRET_KEY=YOUR_APP_SECRET
 ```
 
 <div id="configuration">
@@ -73,7 +73,7 @@ export ZALO_APP_SECRET=YOUR_APP_SECRET
 | `accessToken` | Sí | Token de acceso de la API de Zalo |
 | `refreshToken` | Sí | Token de actualización de la API de Zalo |
 | `appId` | Sí | ID de la aplicación Zalo |
-| `appSecret` | Sí | Secreto de la aplicación Zalo |
+| `secretKey` | Sí | Secreto de la aplicación Zalo |
 | `enabled` | No | Establecer `false` para deshabilitar (predeterminado: `true`) |
 
 <div id="environment-variables">
@@ -86,7 +86,7 @@ export ZALO_APP_SECRET=YOUR_APP_SECRET
 export ZALO_ACCESS_TOKEN=YOUR_ACCESS_TOKEN
 export ZALO_REFRESH_TOKEN=YOUR_REFRESH_TOKEN
 export ZALO_APP_ID=YOUR_APP_ID
-export ZALO_APP_SECRET=YOUR_APP_SECRET
+export ZALO_SECRET_KEY=YOUR_APP_SECRET
 ```
 
 <div id="related">

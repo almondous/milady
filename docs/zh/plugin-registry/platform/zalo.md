@@ -47,7 +47,7 @@ milady plugins install zalo
       "accessToken": "YOUR_ACCESS_TOKEN",
       "refreshToken": "YOUR_REFRESH_TOKEN",
       "appId": "YOUR_APP_ID",
-      "appSecret": "YOUR_APP_SECRET"
+      "secretKey": "YOUR_APP_SECRET"
     }
   }
 }
@@ -59,7 +59,7 @@ milady plugins install zalo
 export ZALO_ACCESS_TOKEN=YOUR_ACCESS_TOKEN
 export ZALO_REFRESH_TOKEN=YOUR_REFRESH_TOKEN
 export ZALO_APP_ID=YOUR_APP_ID
-export ZALO_APP_SECRET=YOUR_APP_SECRET
+export ZALO_SECRET_KEY=YOUR_APP_SECRET
 ```
 
 <div id="configuration">
@@ -73,7 +73,7 @@ export ZALO_APP_SECRET=YOUR_APP_SECRET
 | `accessToken` | 是 | Zalo API 访问令牌 |
 | `refreshToken` | 是 | Zalo API 刷新令牌 |
 | `appId` | 是 | Zalo 应用 ID |
-| `appSecret` | 是 | Zalo 应用密钥 |
+| `secretKey` | 是 | Zalo 应用密钥 |
 | `enabled` | 否 | 设置为 `false` 以禁用（默认：`true`） |
 
 <div id="environment-variables">
@@ -86,7 +86,7 @@ export ZALO_APP_SECRET=YOUR_APP_SECRET
 export ZALO_ACCESS_TOKEN=YOUR_ACCESS_TOKEN
 export ZALO_REFRESH_TOKEN=YOUR_REFRESH_TOKEN
 export ZALO_APP_ID=YOUR_APP_ID
-export ZALO_APP_SECRET=YOUR_APP_SECRET
+export ZALO_SECRET_KEY=YOUR_APP_SECRET
 ```
 
 <div id="related">

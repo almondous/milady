@@ -60,6 +60,10 @@ export TLON_URL=YOUR_URL
 export TLON_SHIP=YOUR_SHIP
 export TLON_CODE=YOUR_CODE
 export TLON_URL=YOUR_URL
+export TLON_ENABLED=true
+export TLON_GROUP_CHANNELS=channel1,channel2           # comma-separated channels
+export TLON_DM_ALLOWLIST=user1,user2                   # comma-separated allowed DM users
+export TLON_AUTO_DISCOVER_CHANNELS=true                # auto-discover available channels
 ```
 
 ## Related

@@ -51,6 +51,19 @@ milady plugins install nextcloud-talk
 }
 ```
 
+## Environment Variables
+
+```bash
+export NEXTCLOUD_URL=https://your-nextcloud.example.com
+export NEXTCLOUD_BOT_SECRET=YOUR_BOT_SECRET
+export NEXTCLOUD_ENABLED=true
+export NEXTCLOUD_WEBHOOK_PORT=8080
+export NEXTCLOUD_WEBHOOK_HOST=0.0.0.0
+export NEXTCLOUD_WEBHOOK_PATH=/nextcloud/webhook
+export NEXTCLOUD_WEBHOOK_PUBLIC_URL=https://your-domain.com/nextcloud/webhook
+export NEXTCLOUD_ALLOWED_ROOMS=room1,room2
+```
+
 ## Related
 
 - [Connectors Guide](/guides/connectors) — General connector documentation

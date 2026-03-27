@@ -34,6 +34,19 @@ The Nextcloud Talk connector is an elizaOS plugin that bridges your agent to Nex
 }
 ```
 
+## Environment Variables
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `NEXTCLOUD_URL` | Nextcloud server URL | no |
+| `NEXTCLOUD_BOT_SECRET` | Bot secret for authentication | no |
+| `NEXTCLOUD_ENABLED` | Enable or disable the connector | no |
+| `NEXTCLOUD_WEBHOOK_PORT` | Webhook listener port | no |
+| `NEXTCLOUD_WEBHOOK_HOST` | Webhook listener host | no |
+| `NEXTCLOUD_WEBHOOK_PATH` | Custom webhook path | no |
+| `NEXTCLOUD_WEBHOOK_PUBLIC_URL` | Public URL for webhook callbacks | no |
+| `NEXTCLOUD_ALLOWED_ROOMS` | Comma-separated list of allowed room IDs | no |
+
 ## Features
 
 - Room-based messaging

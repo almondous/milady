@@ -50,8 +50,13 @@ export GITHUB_REPO=YOUR_GITHUB_REPO
 | Field | Required | Description |
 |-------|----------|-------------|
 | `apiToken` | Yes | GitHub personal access token |
-| `owner` | Yes | GitHub repository owner (user or organization) |
-| `repo` | Yes | GitHub repository name |
+| `owner` | No | GitHub repository owner (user or organization) |
+| `repo` | No | GitHub repository name |
+| `branch` | No | Default branch name (defaults to `main`) |
+| `webhookSecret` | No | Secret for validating webhook payloads |
+| `appId` | No | GitHub App ID for app-based authentication |
+| `appPrivateKey` | No | GitHub App private key |
+| `installationId` | No | GitHub App installation ID |
 | `enabled` | No | Set `false` to disable (default: `true`) |
 
 ## Environment Variables
@@ -60,6 +65,12 @@ export GITHUB_REPO=YOUR_GITHUB_REPO
 export GITHUB_API_TOKEN=YOUR_API_TOKEN
 export GITHUB_OWNER=YOUR_GITHUB_OWNER
 export GITHUB_REPO=YOUR_GITHUB_REPO
+export GITHUB_BRANCH=main
+export GITHUB_WEBHOOK_SECRET=YOUR_WEBHOOK_SECRET
+# For GitHub App authentication (alternative to personal access token):
+export GITHUB_APP_ID=YOUR_APP_ID
+export GITHUB_APP_PRIVATE_KEY=YOUR_PRIVATE_KEY
+export GITHUB_INSTALLATION_ID=YOUR_INSTALLATION_ID
 ```
 
 ## Related

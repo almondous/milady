@@ -36,11 +36,15 @@ The Tlon connector is an elizaOS plugin that bridges your agent to the Urbit net
 
 ## Environment Variables
 
-| Variable | Description |
-|----------|-------------|
-| `TLON_SHIP` | Urbit ship name |
-| `TLON_CODE` | Ship access code |
-| `TLON_URL` | Ship URL |
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `TLON_SHIP` | Urbit ship name | no |
+| `TLON_CODE` | Ship access code | no |
+| `TLON_URL` | Ship URL | no |
+| `TLON_ENABLED` | Enable or disable the connector | no |
+| `TLON_GROUP_CHANNELS` | Comma-separated list of group channels | no |
+| `TLON_DM_ALLOWLIST` | Comma-separated list of allowed DM users | no |
+| `TLON_AUTO_DISCOVER_CHANNELS` | Auto-discover available channels | no |
 
 ## Features
 

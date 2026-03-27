@@ -55,10 +55,30 @@ export TWILIO_PHONE_NUMBER=YOUR_PHONE_NUMBER
 
 ## Environment Variables
 
+### SMS
+
 ```bash
 export TWILIO_ACCOUNT_SID=YOUR_ACCOUNT_SID
 export TWILIO_AUTH_TOKEN=YOUR_AUTH_TOKEN
 export TWILIO_PHONE_NUMBER=YOUR_PHONE_NUMBER
+export TWILIO_WEBHOOK_URL=https://your-domain.com/twilio/webhook
+export TWILIO_WEBHOOK_PORT=8080
+```
+
+### Voice Calls
+
+```bash
+export VOICE_CALL_ENABLED=true
+export VOICE_CALL_PROVIDER=twilio
+export VOICE_CALL_FROM_NUMBER=+1234567890
+export VOICE_CALL_WEBHOOK_PORT=8081
+export VOICE_CALL_WEBHOOK_PATH=/voice/webhook
+export VOICE_CALL_PUBLIC_URL=https://your-domain.com
+export VOICE_CALL_MAX_DURATION_SECONDS=300
+export VOICE_CALL_MAX_CONCURRENT_CALLS=5
+export VOICE_CALL_INBOUND_POLICY=allow
+export VOICE_CALL_ALLOW_FROM=+1234567890,+0987654321
+export VOICE_CALL_INBOUND_GREETING="Hello, how can I help you?"
 ```
 
 ## Related

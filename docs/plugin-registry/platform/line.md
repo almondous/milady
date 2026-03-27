@@ -57,6 +57,11 @@ export LINE_CHANNEL_SECRET=YOUR_CHANNEL_SECRET
 ```bash
 export LINE_CHANNEL_ACCESS_TOKEN=YOUR_CHANNEL_ACCESS_TOKEN
 export LINE_CHANNEL_SECRET=YOUR_CHANNEL_SECRET
+export LINE_WEBHOOK_PATH=/line/webhook       # optional custom webhook path
+export LINE_DM_POLICY=allow                  # allow, deny, or allowlist
+export LINE_GROUP_POLICY=allow               # allow or deny
+export LINE_ALLOW_FROM=user1,user2           # comma-separated allowed user IDs
+export LINE_ENABLED=true
 ```
 
 ## Related
