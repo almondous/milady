@@ -82,8 +82,10 @@
               "apps/desktop",
               "apps/electrobun-darwin-macos-webgpu-version",
               "apps/desktop-local-development",
+              "apps/desktop-main-process-reset",
               "apps/desktop/native-modules",
               "apps/desktop/deep-linking",
+              "apps/chrome-extension",
               "apps/mobile",
               "apps/mobile/capacitor-plugins",
               "apps/mobile/build-guide"

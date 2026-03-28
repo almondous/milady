@@ -34,17 +34,13 @@ Welcome to Milady! This guide will help you set up your development environment 
 git clone https://github.com/milady-ai/milady.git
 cd milady
 
-# Match repository Node version
-nvm use || nvm install
-node -v  # expected: v22.22.0
-
-# Install dependencies
+# Install dependencies (runs postinstall hooks automatically)
 bun install
 
 # Build the project
 bun run build
 
-# Run in development mode
+# Run in development mode (API on :31337, UI on :2138)
 bun run dev
 ```
 
@@ -64,24 +60,21 @@ bun run dev
 
 | Tool | Purpose |
 |------|---------|
-| pnpm | Optional package manager for non-repo workflows |
-| Docker | Container testing |
 | VS Code | Recommended editor |
+| Xcode CLI tools (macOS) | Required for native deps (TensorFlow, canvas) |
+| `build-essential` (Linux) | Required for native deps |
 
 ### Editor Setup
 
 **VS Code Extensions:**
-- ESLint
-- Prettier
+- Biome (lint + format)
 - TypeScript
-- Biome (for formatting)
 
 **Settings (.vscode/settings.json):**
 ```json
 {
   "editor.formatOnSave": true,
-  "editor.defaultFormatter": "biomejs.biome",
-  "typescript.preferences.importModuleSpecifier": "relative"
+  "editor.defaultFormatter": "biomejs.biome"
 }
 ```
 
@@ -89,70 +82,48 @@ bun run dev
 
 ## Monorepo Structure
 
-Milady is a monorepo managed with Turborepo and Bun workspaces.
+Milady is a monorepo managed with Bun workspaces.
 
 ```
 milady/
-├── packages/                # Shared packages
-│   ├── typescript/          # @elizaos/core — Core TypeScript SDK
-│   ├── elizaos/             # CLI tool (milady command)
-│   ├── skills/              # Skills system and bundled skills
-│   ├── docs/                # Documentation site (Mintlify)
-│   ├── schemas/             # Protobuf schemas
-│   └── tui/                 # Terminal UI (disabled)
-├── plugins/                 # Official plugins (100+)
-│   ├── plugin-anthropic/    # Anthropic model provider
-│   ├── plugin-telegram/     # Telegram connector
-│   ├── plugin-discord/      # Discord connector
-│   └── ...
+├── packages/
+│   ├── agent/               # elizaOS agent — CLI, API server, runtime loader, plugin maps
+│   ├── app-core/            # Main application package — UI components, config, services
+│   ├── plugin-wechat/       # WeChat connector plugin (@miladyai/plugin-wechat)
+│   ├── ui/                  # Shared UI component library
+│   ├── shared/              # Shared utilities
+│   ├── types/               # TypeScript type definitions
+│   └── vrm-utils/           # VRM avatar utilities
 ├── apps/
-│   ├── app/                 # Desktop/mobile app (Capacitor + React)
-│   └── ...                  # No shipped chrome-extension app in this release checkout
-├── src/                     # Milady runtime
-│   ├── runtime/             # ElizaOS runtime bootstrap
-│   ├── plugins/             # Built-in Milady plugins
-│   ├── config/              # Configuration loading
-│   ├── services/            # Registry client, plugin manager
-│   └── api/                 # REST API server
+│   ├── app/                 # Main web + desktop UI (Vite + React)
+│   │   └── electrobun/      # Electrobun desktop shell
+│   └── homepage/            # Marketing site
+├── scripts/
+│   ├── dev-ui.mjs           # Dev orchestrator (API + Vite)
+│   ├── run-node.mjs         # CLI runner (spawns entry.js with NODE_PATH)
+│   ├── patch-deps.mjs       # Post-install patches for broken upstream exports
+│   └── setup-eliza-workspace.mjs  # Clone + link ../eliza packages
 ├── skills/                  # Workspace skills
-├── docs/                    # Documentation (this site)
-├── scripts/                 # Build and utility scripts
-├── test/                    # Test setup, helpers, e2e
+├── docs/                    # Documentation (Mintlify)
+├── test/                    # E2E and integration tests
+├── deploy/                  # Deployment configs (cloud-agent-template, cloudflare)
+├── packaging/               # Platform-specific packaging (Homebrew, MSIX, PyPI)
+├── patches/                 # Bun patch-package patches
+├── CLAUDE.md                # Agent conventions
 ├── AGENTS.md                # Repository guidelines
-├── plugins.json             # Plugin registry manifest
-└── tsdown.config.ts         # Build config
-```
-
-### Turbo Build System
-
-Turborepo orchestrates builds across all packages with dependency-aware caching:
-
-```bash
-# Build everything (with caching)
-turbo run build
-
-# Build a specific package
-turbo run build --filter=@elizaos/core
-
-# Build a package and all its dependencies
-turbo run build --filter=@elizaos/plugin-telegram...
-
-# Run tests across all packages
-turbo run test
-
-# Lint all packages
-turbo run lint
+└── CONTRIBUTING.md          # Contribution philosophy
 ```
 
 ### Key Entry Points
 
 | File | Purpose |
 |------|---------|
-| `src/entry.ts` | CLI entry point |
-| `src/index.ts` | Library exports |
-| `src/runtime/eliza.ts` | elizaOS runtime initialization |
-| `src/runtime/milady-plugin.ts` | Main Milady plugin |
-| `milady.mjs` | npm bin entry |
+| `packages/app-core/src/entry.ts` | CLI bootstrap (env, log level) |
+| `packages/agent/src/runtime/eliza.ts` | Agent loader — sets NODE_PATH, loads plugins dynamically |
+| `packages/agent/src/runtime/core-plugins.ts` | Core and optional plugin lists |
+| `packages/app-core/src/config/plugin-auto-enable.ts` | Milady-specific plugin auto-enable overrides |
+| `scripts/run-node.mjs` | CLI runner (spawns entry.js with NODE_PATH) |
+| `scripts/dev-ui.mjs` | Dev server orchestrator (API + Vite) |
 
 ---
 
@@ -161,68 +132,42 @@ turbo run lint
 ### Build Commands
 
 ```bash
-# Full build (TypeScript + UI)
+# Full build (tsdown + vite)
 bun run build
 
-# TypeScript only
-bun run build:node
+# Typecheck + lint
+bun run check
 
 # Desktop app (Electrobun)
-bun run build:desktop
-
-# Mobile (Android)
-bun run build:android
-
-# Mobile (iOS)
-bun run build:ios
+bun run dev:desktop
 ```
 
 ### Development Mode
 
 ```bash
-# Run with auto-reload on changes
+# API on :31337, UI on :2138 with hot reload
 bun run dev
-
-# Run CLI directly (via tsx)
-bun run milady start
-
-# UI development only
-bun run dev:ui
 
 # Desktop app development
 bun run dev:desktop
+
+# Desktop with Vite HMR
+bun run dev:desktop:watch
 ```
 
 ### Testing
 
-Coverage thresholds are enforced from `scripts/coverage-policy.mjs`: 25% lines/functions/statements, 15% branches. CI fails when coverage falls below these floors.
+Coverage thresholds: 25% lines, 15% branches. CI fails when coverage falls below these floors.
 
 ```bash
 # Run all tests (parallel)
 bun run test
 
-# Run with coverage (enforces thresholds)
-bun run test:coverage
-
-# Watch mode
-bun run test:watch
-
 # End-to-end tests
 bun run test:e2e
 
-# Live tests (requires API keys)
-MILADY_LIVE_TEST=1 bun run test:live
-
-# Docker-based tests
-bun run test:docker:all
-```
-
-### Runtime fallback for Bun crashes
-
-If Bun segfaults on your platform during long-running sessions, run Milady on Node runtime:
-
-```bash
-MILADY_RUNTIME=node bun run milady start
+# Database security + readonly tests
+bun run db:check
 ```
 
 ### Test File Conventions
@@ -412,15 +357,13 @@ Before submitting:
 
 ### Code Review
 
-PRs are reviewed by maintainers. Expect feedback on:
+Milady is an **agents-only codebase** — every PR is reviewed and merged by AI agents, not human maintainers. Humans contribute primarily as QA testers and bug reporters. Claude Code Review is enabled for automated feedback on:
 
 - **Correctness** — Does it work?
 - **Design** — Is the approach sound?
 - **Style** — Does it follow conventions?
 - **Tests** — Is it adequately tested?
 - **Docs** — Is it documented?
-
-Claude Code Review is enabled for automated initial feedback.
 
 ---
 
@@ -430,12 +373,7 @@ Claude Code Review is enabled for automated initial feedback.
 
 Join the community Discord for help, discussions, and announcements:
 
-**[discord.gg/ai16z](https://discord.gg/ai16z)**
-
-Channels:
-- `#milady` — Milady-specific discussion
-- `#dev` — Development help
-- `#showcase` — Share what you've built
+**[discord.gg/milady](https://discord.gg/milady)**
 
 ### GitHub
 
@@ -494,4 +432,4 @@ What should happen
 - [Plugin Development Guide](/plugins/development) — Build plugins
 - [Skills Documentation](/plugins/skills) — Create skills
 - [Local Plugin Development](/plugins/local-plugins) — Develop locally
-- Browse the codebase: start with `src/runtime/milady-plugin.ts`
+- Browse the codebase: start with `packages/agent/src/runtime/eliza.ts`
