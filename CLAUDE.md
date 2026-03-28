@@ -102,13 +102,13 @@ All `@elizaos/*` packages use the `alpha` dist-tag. When developing locally, `bu
 
 ## Ports
 
-| Service | Dev Port | Env Override |
-|---------|----------|--------------|
-| API + WebSocket | 31337 | `MILADY_API_PORT` |
-| Dashboard UI | 2138 | `MILADY_PORT` |
-| Gateway | 19001 | `MILADY_GATEWAY_PORT` |
-| Home Dashboard | 2142 | `MILADY_HOME_PORT` |
-| WeChat Webhook | 18790 | `MILADY_WECHAT_WEBHOOK_PORT` |
+| Service | Default Port | Env Override | Note |
+|---------|-------------|--------------|------|
+| API + WebSocket | 31337 | `MILADY_API_PORT` | Dev-only; production uses `MILADY_PORT` |
+| Dashboard UI | 2138 | `MILADY_PORT` | Both dev and production |
+| Gateway | 18789 | `MILADY_GATEWAY_PORT` | `--dev` / `--profile dev` sets to 19001 |
+| Home Dashboard | 2142 | `MILADY_HOME_PORT` | |
+| WeChat Webhook | 18790 | `MILADY_WECHAT_WEBHOOK_PORT` | |
 
 ## Git Workflow
 

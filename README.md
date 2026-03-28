@@ -303,9 +303,10 @@ milady --debug            # enable debug-level runtime logs
 
 ```bash
 milady setup              # first-time setup / refresh workspace after update
-milady configure          # interactive config wizard
+milady configure          # configuration guidance
 milady config get <key>   # read a config value
-milady config set <k> <v> # set a config value
+milady config show        # display all config values grouped by section
+milady config path        # print resolved config file path
 ```
 
 ### Dashboard & UI
@@ -319,8 +320,6 @@ milady dashboard --port 3000  # custom port
 
 ```bash
 milady models             # list configured model providers
-milady models add         # add a new provider
-milady models test        # test if your API keys work
 ```
 
 ### Plugins
@@ -418,6 +417,7 @@ Logs go to `stdout/stderr`. Daemonize with your favorite process manager.
 | Gateway (API + WebSocket) | `18789` | `MILADY_GATEWAY_PORT` |
 | Dashboard (Web UI) | `2138` | `MILADY_PORT` |
 | Home Dashboard | `2142` | `MILADY_HOME_PORT` |
+| WeChat Webhook | `18790` | `MILADY_WECHAT_WEBHOOK_PORT` |
 
 **If a default port is already in use:** `bun run dev` / `dev-server.ts` can bind to a different port and then **sync `MILADY_API_PORT` / `ELIZA_PORT`** to match. **`dev:desktop` / `dev:desktop:watch`** resolve **free** loopback ports **before** spawning Vite + API + Electrobun so proxy, `MILADY_RENDERER_URL`, and `MILADY_DESKTOP_API_BASE` stay aligned—**why:** Vite reads `vite.config.ts` once; guessing the API port only inside the API process would desync the UI proxy. The **packaged Electrobun** shell picks the next free port from `MILADY_PORT` for the embedded child instead of `lsof`+SIGKILL by default—**why:** two Milady installs (separate state dirs) should coexist. Opt-in old reclaim: **`MILADY_AGENT_RECLAIM_STALE_PORT=1`**. See [Desktop local development](docs/apps/desktop-local-development.md#when-default-ports-are-busy) and [Desktop — Port configuration](docs/apps/desktop.md#port-configuration).
 
@@ -456,6 +456,7 @@ Or use `~/.milady/.env` for secrets.
 | [OpenAI](https://openai.com) | `OPENAI_API_KEY` | gpt-4o, o1, the classics |
 | [OpenRouter](https://openrouter.ai) | `OPENROUTER_API_KEY` | 100+ models one API |
 | [Google Gemini](https://ai.google.dev) | `GOOGLE_API_KEY` | gemini pro, flash, ultra |
+| Google Antigravity | `GOOGLE_CLOUD_API_KEY` | specialized Google Cloud models |
 | [Ollama](https://ollama.ai) | — | local, free, no API key, full privacy |
 | [Groq](https://groq.com) | `GROQ_API_KEY` | fast af |
 | [xAI](https://x.ai) | `XAI_API_KEY` | grok, based |
@@ -465,6 +466,10 @@ Or use `~/.milady/.env` for secrets.
 | [Cohere](https://cohere.com) | `COHERE_API_KEY` | command R+ and embed |
 | [Perplexity](https://perplexity.ai) | `PERPLEXITY_API_KEY` | search-augmented gen |
 | [Vercel AI Gateway](https://sdk.vercel.ai) | `AI_GATEWAY_API_KEY` | unified gateway |
+| Qwen | config-only | Alibaba Cloud multilingual models |
+| MiniMax | config-only | Chinese + multilingual AI |
+| Pi AI | `ELIZA_USE_PI_AI=true` | conversational, friendly dialogue |
+| Zai | `ZAI_API_KEY` | Homunculus Labs models |
 
 See [Model Providers](/docs/model-providers.mdx) for provider details. The `milady models` command checks which providers are configured.
 

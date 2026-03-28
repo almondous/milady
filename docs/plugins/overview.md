@@ -96,16 +96,21 @@ milady plugins list
 
 ### Enable/Disable
 
-```bash
-milady plugins enable plugin-name
-milady plugins disable plugin-name
+Enable or disable a plugin via the `plugins.entries` section in `milady.json`:
+
+```json
+{
+  "plugins": {
+    "entries": {
+      "twitter": { "enabled": false }
+    }
+  }
+}
 ```
 
 ### Eject (Copy to Local)
 
-```bash
-milady plugins eject plugin-name
-```
+Ejecting clones a plugin's source locally for editing. Eject is available through agent chat (e.g., *"eject the telegram plugin"*) and the REST API (`GET /api/plugins/ejected`), not as a CLI subcommand.
 
 See [Plugin Eject](/plugins/plugin-eject) for details on customizing ejected plugins.
 

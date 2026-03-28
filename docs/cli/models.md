@@ -48,7 +48,9 @@ milady models
 
 Each line shows `configured` if the corresponding environment variable is set and non-empty, or `not set` if it is absent or empty.
 
-## Supported Providers
+## Providers Checked by This Command
+
+The `milady models` command checks these 8 providers:
 
 | Environment Variable | Provider | Notes |
 |---------------------|----------|-------|
@@ -60,6 +62,10 @@ Each line shows `configured` if the corresponding environment variable is set an
 | `XAI_API_KEY` | xAI (Grok) | Grok model family |
 | `OPENROUTER_API_KEY` | OpenRouter | Unified API for many providers |
 | `OLLAMA_BASE_URL` | Ollama (local) | Local models via Ollama (URL, not a key) |
+
+<Note>
+Additional providers (DeepSeek, Together, Mistral, Cohere, Perplexity, Zai, Google Antigravity, Pi AI, Qwen, MiniMax, Eliza Cloud) are auto-enabled through their API keys or config but are not displayed by this command. See [Model Selection](/runtime/models) for the complete provider mapping and [Environment Variables](/cli/environment) for all provider key references.
+</Note>
 
 ## Setting Provider Keys
 
