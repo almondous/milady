@@ -36,7 +36,7 @@ description: Milady 的插件系统提供模块化能力 — 模型提供者、�
 </Card>
 
 <Card title="平台连接器" icon="plug" href="/zh/plugin-registry/platform/discord">
-  通过自动启用桥接 18 个以上消息平台（Discord、Telegram、Twitter、Slack、WhatsApp、Signal、iMessage、BlueBubbles、Blooio、MS Teams、Google Chat、Mattermost、Farcaster、Twitch、WeChat、Feishu、Matrix、Nostr）。额外连接器（Bluesky、Instagram、Lens、LINE、Zalo、Twilio、GitHub、Gmail Watch、Nextcloud Talk、Tlon）可从 elizaOS 注册表获取。
+  通过自动启用桥接 19 个消息平台（Discord、Telegram、Twitter、Slack、WhatsApp、Signal、iMessage、BlueBubbles、Blooio、MS Teams、Google Chat、Mattermost、Farcaster、Twitch、WeChat、Feishu、Matrix、Nostr、Lens）。额外连接器（Bluesky、Instagram、LINE、Zalo、Twilio、GitHub、Gmail Watch、Nextcloud Talk、Tlon）可从 elizaOS 注册表获取。
 </Card>
 
 <Card title="DeFi 与区块链" icon="wallet" href="/zh/plugin-registry/defi/evm">
@@ -44,7 +44,11 @@ description: Milady 的插件系统提供模块化能力 — 模型提供者、�
 </Card>
 
 <Card title="功能插件" icon="wand-magic-sparkles" href="/zh/plugin-registry/browser">
-  扩展能力 — 浏览器控制、图像生成、文本转语音、语音转文本、计算机操控、定时调度、视觉、shell、webhooks、FAL 媒体生成、Suno 音乐、OpenTelemetry 诊断、x402 支付等。
+  扩展能力 — 浏览器控制、图像生成、文本转语音（TTS、Edge TTS、ElevenLabs）、语音转文本、计算机操控、定时调度、视觉、shell、webhooks、FAL 媒体生成、Suno 音乐、OpenTelemetry 诊断、x402 支付等。
+</Card>
+
+<Card title="流媒体插件" icon="video" href="/dashboard/stream">
+  直播推流到 Twitch、YouTube、自定义 RTMP、PumpFun 和 X。当在 `milady.json` 中配置 `streaming` 目标时自动启用。
 </Card>
 
 </CardGroup>

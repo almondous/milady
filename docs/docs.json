@@ -247,7 +247,7 @@
             "pages": [
               "plugin-registry/knowledge",
               "plugin-registry/sql",
-              "plugin-registry/secrets-manager"
+              "plugin-registry/cron"
             ]
           },
           {
@@ -319,12 +319,12 @@
               "plugin-registry/stt",
               "plugin-registry/vision",
               "plugin-registry/computeruse",
-              "plugin-registry/cron",
               "plugin-registry/obsidian",
               "plugin-registry/webhooks",
               "plugin-registry/fal",
               "plugin-registry/suno",
-              "plugin-registry/x402"
+              "plugin-registry/x402",
+              "plugin-registry/secrets-manager"
             ]
           }
         ]

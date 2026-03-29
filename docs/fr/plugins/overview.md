@@ -36,7 +36,7 @@ Un plugin est un module autonome qui enregistre un ou plusieurs des éléments s
 </Card>
 
 <Card title="Connecteurs de plateformes" icon="plug" href="/fr/plugin-registry/platform/discord">
-  Passerelles vers plus de 18 plateformes de messagerie via auto-activation (Discord, Telegram, Twitter, Slack, WhatsApp, Signal, iMessage, BlueBubbles, Blooio, MS Teams, Google Chat, Mattermost, Farcaster, Twitch, WeChat, Feishu, Matrix, Nostr). Des connecteurs supplémentaires (Bluesky, Instagram, Lens, LINE, Zalo, Twilio, GitHub, Gmail Watch, Nextcloud Talk, Tlon) sont disponibles dans le registre elizaOS.
+  Passerelles vers 19 plateformes de messagerie via auto-activation (Discord, Telegram, Twitter, Slack, WhatsApp, Signal, iMessage, BlueBubbles, Blooio, MS Teams, Google Chat, Mattermost, Farcaster, Twitch, WeChat, Feishu, Matrix, Nostr, Lens). Des connecteurs supplémentaires (Bluesky, Instagram, LINE, Zalo, Twilio, GitHub, Gmail Watch, Nextcloud Talk, Tlon) sont disponibles dans le registre elizaOS.
 </Card>
 
 <Card title="DeFi et Blockchain" icon="wallet" href="/fr/plugin-registry/defi/evm">
@@ -44,7 +44,11 @@ Un plugin est un module autonome qui enregistre un ou plusieurs des éléments s
 </Card>
 
 <Card title="Plugins de fonctionnalités" icon="wand-magic-sparkles" href="/fr/plugin-registry/browser">
-  Capacités étendues — contrôle du navigateur, génération d'images, synthèse vocale, reconnaissance vocale, utilisation d'ordinateur, planification cron, vision, shell, webhooks, génération de médias FAL, musique Suno, diagnostics OpenTelemetry, paiements x402 et plus encore.
+  Capacités étendues — contrôle du navigateur, génération d'images, synthèse vocale (TTS, Edge TTS, ElevenLabs), reconnaissance vocale, utilisation d'ordinateur, planification cron, vision, shell, webhooks, génération de médias FAL, musique Suno, diagnostics OpenTelemetry, paiements x402 et plus encore.
+</Card>
+
+<Card title="Plugins de streaming" icon="video" href="/dashboard/stream">
+  Streaming en direct vers Twitch, YouTube, RTMP personnalisé, PumpFun et X. Auto-activé lorsque des destinations `streaming` sont configurées dans `milady.json`.
 </Card>
 
 </CardGroup>
