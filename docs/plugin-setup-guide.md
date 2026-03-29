@@ -351,10 +351,9 @@ where to get the credentials, minimum required fields, and tips for optional fie
 
 ### WeChat
 **Get credentials:** From your WeChat proxy service provider
-**Minimum required:** `WECHAT_API_KEY` + proxy URL in config
-**Variables:**
-- `WECHAT_API_KEY` — Proxy service API key
-**Config-only fields** (set in `connectors.wechat`, not env vars):
+**Minimum required:** `apiKey` + `proxyUrl` in config
+**Config-only fields** (set in `connectors.wechat`, no env vars):
+- `apiKey` — **Required** — Proxy service API key
 - `proxyUrl` — **Required** — Your WeChat proxy service URL
 - `webhookPort` — Webhook listener port (default: 18790)
 - `deviceType` — Device emulation: `ipad` (default) or `mac`

@@ -62,11 +62,9 @@ The `plugin-auto-enable.ts` module checks `connectors.wechat` in your config. Th
 
 Setting `enabled: false` at the connector or account level disables auto-enable. No environment variable is required to trigger auto-enable — it is driven entirely by the connector config object.
 
-## Environment Variables
+## Configuration
 
-| Variable | Source | Description |
-|----------|--------|-------------|
-| `WECHAT_API_KEY` | `apiKey` | Proxy service API key |
+Unlike most connectors, the WeChat plugin reads credentials directly from the `connectors.wechat` config object — no environment variable is pushed into `process.env`. Set `apiKey` and `proxyUrl` in the config file.
 
 ## Full Configuration Reference
 
