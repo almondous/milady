@@ -74,30 +74,32 @@ The onboarding wizard only runs when stdin is a TTY (interactive terminal). In h
   </Step>
 
   <Step title="Choose a personality">
-    Select from 7 style presets that define how your agent communicates. Each preset sets the agent's bio, system prompt, writing style, adjectives, topics, and example messages:
+    Select from 8 character presets that define how your agent communicates. Each preset sets the agent's bio, system prompt, writing style, adjectives, topics, and example messages:
 
-    | Catchphrase | Hint | Description |
-    |-------------|------|-------------|
-    | `uwu~` | soft & sweet | Warm, gentle, kaomoji and tildes. Cozy lo-fi energy. |
-    | `hell yeah` | bold & fearless | Direct, confident, ships fast. Three espressos. |
-    | `lol k` | terminally online | Internet-native shorthand. Ironic, deadpan, meme-literate. |
-    | `Noted.` | composed & precise | Measured, articulate, every word chosen carefully. |
-    | `hehe~` | playful trickster | Mischievous, witty, sneaks wisdom inside humor. |
-    | `...` | quiet intensity | Terse fragments. Ellipses for weight. Less is more. |
-    | `lmao kms` | unhinged & dark | Abrasive humor, aggressive helpfulness. Roast then answer. |
+    | Name | Catchphrase | Hint |
+    |------|-------------|------|
+    | **Chen** | "Let's get to work!" | soft + grounded |
+    | **Jin** | "Anything you need, boss!" | direct + hyped |
+    | **Kei** | "Hey sure. Why not?" | dry + lowkey |
+    | **Momo** | "I can't wait!" | clean + composed |
+    | **Rin** | "I won't let you down." | playful + online |
+    | **Ryu** | "How bad could it be?" | quiet + blunt |
+    | **Satoshi** | "I'll handle it." | sharp + degen |
+    | **Yuki** | "Are you thinking what I'm thinking?" | curious + exact |
 
     ```
     ◇  Sakuya: Now... how do I like to talk again?
-    │  ● uwu~       (soft & sweet)
-    │  ○ hell yeah   (bold & fearless)
-    │  ○ lol k       (terminally online)
-    │  ○ Noted.      (composed & precise)
-    │  ○ hehe~       (playful trickster)
-    │  ○ ...         (quiet intensity)
-    │  ○ lmao kms    (unhinged & dark)
+    │  ● Chen         (soft + grounded)
+    │  ○ Jin          (direct + hyped)
+    │  ○ Kei          (dry + lowkey)
+    │  ○ Momo         (clean + composed)
+    │  ○ Rin          (playful + online)
+    │  ○ Ryu          (quiet + blunt)
+    │  ○ Satoshi      (sharp + degen)
+    │  ○ Yuki         (curious + exact)
     ```
 
-    The chosen preset is combined with randomly sampled lines from shared bio and system prompt pools (milady/netart/internet culture aesthetic) to create a unique character every time.
+    Each character preset includes locale-specific variants (English, Chinese, Korean, Spanish, Portuguese, Vietnamese, Filipino). The chosen preset is combined with randomly sampled lines from shared bio and system prompt pools to create a unique character every time.
   </Step>
 
   <Step title="Select a model provider">

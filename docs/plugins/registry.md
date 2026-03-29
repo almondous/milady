@@ -25,13 +25,13 @@ The registry has two layers:
 
 ### Bundled Registry (`plugins.json`)
 
-A local JSON file shipped with Milady containing metadata for ~97 plugins from the elizaOS ecosystem. Each entry includes the plugin's id, npm package name, category, environment variables, version, dependencies, and detailed parameter definitions. This file follows the `plugin-index-v1` schema.
+A local JSON file shipped with Milady containing metadata for 106 plugins from the elizaOS ecosystem. Each entry includes the plugin's id, npm package name, category, environment variables, version, dependencies, and detailed parameter definitions. This file follows the `plugin-index-v1` schema.
 
 ```json
 {
   "$schema": "plugin-index-v1",
   "generatedAt": "2026-02-09T20:23:38.561Z",
-  "count": 97,
+  "count": 106,
   "plugins": [
     {
       "id": "telegram",
@@ -79,10 +79,12 @@ The registry client (`src/services/registry-client.ts`) uses a 3-tier resolution
 
 ```
 Memory Cache  -->  File Cache  -->  Network Fetch
-  (in-process)     (~/.milady/     (GitHub raw)
+  (in-process)     (<state-dir>/   (GitHub raw)
                     cache/
                     registry.json)
 ```
+
+The file cache directory defaults to `~/.eliza/cache/registry.json` (since `ELIZA_STATE_DIR` defaults to `~/.eliza`). Override the location by setting `ELIZA_STATE_DIR` in your environment.
 
 ### Tier 1: Memory Cache
 
@@ -90,7 +92,7 @@ An in-process `Map<string, RegistryPluginInfo>` held in module-level state. Chec
 
 ### Tier 2: File Cache
 
-A JSON file at `~/.milady/cache/registry.json` containing the serialized plugin map and a `fetchedAt` timestamp. Checked when the memory cache is empty or expired. Written asynchronously after each successful network fetch.
+A JSON file at `<ELIZA_STATE_DIR>/cache/registry.json` (defaults to `~/.eliza/cache/registry.json`) containing the serialized plugin map and a `fetchedAt` timestamp. Checked when the memory cache is empty or expired. Written asynchronously after each successful network fetch.
 
 The file cache stores entries as `{ fetchedAt: number, plugins: Array<[string, RegistryPluginInfo]> }` and is invalidated when the TTL expires.
 
