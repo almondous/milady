@@ -110,14 +110,13 @@ This operation cannot be undone. There is no recovery mechanism for deleted data
 
   <Accordion title="Switching Characters or Personalities">
     When switching to a completely different character configuration, reset the database to prevent character data from interfering:
-    
+
     ```bash
-    milady character set new-character
     milady db reset --yes
     milady start
     ```
-    
-    This ensures the agent starts with a clean slate and proper initialization for the new character.
+
+    Edit your character in `milady.json` (or via the dashboard), then reset the database so the agent starts with a clean slate for the new personality.
   </Accordion>
 
   <Accordion title="Development and Testing">

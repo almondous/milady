@@ -23,15 +23,9 @@ Secrets stored through the Secrets Manager are:
 
 Navigate to **Agent → Settings → Secrets** and add key-value pairs.
 
-### Via the CLI
-
-```bash
-milady config set secrets.OPENAI_API_KEY sk-...
-```
-
 ### Via Configuration File
 
-Secrets can be included in `milady.json` (not recommended for production — use environment variables instead):
+Edit `~/.milady/milady.json` directly (the `config` CLI is read-only). Not recommended for production — use environment variables instead:
 
 ```json
 {
