@@ -271,17 +271,13 @@ export OLLAMA_BASE_URL="http://localhost:11434"
 
 | Service | Default Port | Environment Variable |
 |---------|-------------|---------------------|
-| Dashboard + API | `2138` | `MILADY_PORT` |
+| API + WebSocket | `31337` | `MILADY_API_PORT` |
+| Dashboard UI | `2138` | `MILADY_PORT` |
 | Gateway (WebSocket) | `18789` | `MILADY_GATEWAY_PORT` |
 | WeChat Webhook | `18790` | `MILADY_WECHAT_WEBHOOK_PORT` |
 | Home Dashboard | `2142` | `MILADY_HOME_PORT` |
 
-In development mode (`bun run dev`), the API runs on a separate port:
-
-| Service | Default Port | Environment Variable |
-|---------|-------------|---------------------|
-| API + WebSocket (dev) | `31337` | `MILADY_API_PORT` |
-| Dashboard UI (dev) | `2138` | `MILADY_PORT` |
+In development mode (`bun run dev`), the API and Dashboard run on separate ports by default. In production, the API port is `31337` unless overridden via `MILADY_API_PORT`.
 
 ```bash
 # Example: custom ports
