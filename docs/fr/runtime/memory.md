@@ -202,7 +202,7 @@ Le backend Quantum Memory Daemon prend en charge l'indexation de chemins de fich
         "sources": ["memory"],
         "provider": "local",
         "store": {
-          "driver": "sqlite",
+          "driver": "pglite",
           "path": "~/.milady/memory-search.db",
           "vector": {
             "enabled": true,

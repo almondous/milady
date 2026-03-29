@@ -143,7 +143,7 @@ Milady incluye un sistema configurable de búsqueda de memoria vectorial. La con
         "sources": ["memory"],
         "provider": "local",
         "store": {
-          "driver": "sqlite",
+          "driver": "pglite",
           "vector": { "enabled": true }
         },
         "query": {

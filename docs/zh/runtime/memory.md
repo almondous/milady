@@ -202,7 +202,7 @@ Quantum Memory Daemon 后端支持索引外部文件路径：
         "sources": ["memory"],
         "provider": "local",
         "store": {
-          "driver": "sqlite",
+          "driver": "pglite",
           "path": "~/.milady/memory-search.db",
           "vector": {
             "enabled": true,

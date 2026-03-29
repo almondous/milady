@@ -202,7 +202,7 @@ El backend Quantum Memory Daemon soporta la indexación de rutas de archivos ext
         "sources": ["memory"],
         "provider": "local",
         "store": {
-          "driver": "sqlite",
+          "driver": "pglite",
           "path": "~/.milady/memory-search.db",
           "vector": {
             "enabled": true,

@@ -143,7 +143,7 @@ Milady 包含一个可配置的向量内存搜索系统。配置位于 `agents.d
         "sources": ["memory"],
         "provider": "local",
         "store": {
-          "driver": "sqlite",
+          "driver": "pglite",
           "vector": { "enabled": true }
         },
         "query": {

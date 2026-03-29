@@ -154,8 +154,7 @@ The `MemorySearchConfig` controls vector similarity search. Set globally at `age
         "sources": ["memory"],
         "provider": "local",
         "store": {
-          "driver": "sqlite",
-          "path": "~/.milady/memory-search.db",
+          "driver": "pglite",
           "vector": {
             "enabled": true,
             "extensionPath": null

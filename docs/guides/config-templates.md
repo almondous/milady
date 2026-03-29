@@ -92,8 +92,7 @@ A fully-featured personal assistant with memory, system instructions, and struct
 
   memory: {
     enabled: true,
-    type: "sqlite",
-    path: "./data/assistant_memory.db",
+    type: "pglite",
     maxConversations: 100,
     retentionDays: 90,
     embeddings: {
@@ -186,8 +185,7 @@ Complete Discord bot configuration with event handling, commands, and permission
 
   memory: {
     enabled: true,
-    type: "sqlite",
-    path: "./data/discord_memory.db",
+    type: "pglite",
     perGuild: true,
     maxMemoryPerGuild: 10000
   },
@@ -268,8 +266,7 @@ Telegram bot configuration with inline keyboards, message handling, and user man
 
   memory: {
     enabled: true,
-    type: "sqlite",
-    path: "./data/telegram_memory.db",
+    type: "pglite",
     perUser: true,
     maxMemoryPerUser: 5000
   },
@@ -585,8 +582,7 @@ Complete privacy configuration using Ollama for local LLM inference with no exte
 
   memory: {
     enabled: true,
-    type: "sqlite",
-    path: "./data/local_memory.db",
+    type: "pglite",
     encrypted: true,
     encryptionKey: process.env.ENCRYPTION_KEY,
     maxSize: "1gb",
@@ -873,7 +869,7 @@ system: {
 Add or remove connectors (discord, telegram, http, etc.) in the `connectors` array.
 
 **Memory**
-Switch between `sqlite` (local), `postgresql` (persistent), or `none` (stateless).
+Switch between `pglite` (local embedded PostgreSQL), `postgres` (standalone PostgreSQL), or leave at default for local operation.
 
 **Plugins**
 Add functionality with plugins like web-browser, document-analyzer, market-data, etc.

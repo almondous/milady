@@ -1,7 +1,7 @@
 ---
 title: "SQL Plugin"
 sidebarTitle: "SQL"
-description: "Database layer — SQLite adapter, schema, migrations, query interface, and memory persistence."
+description: "Database layer — PGLite (embedded PostgreSQL) adapter, schema, migrations, query interface, and memory persistence."
 ---
 
 The SQL plugin is the database layer for Milady agents. It provides persistent storage for conversation memory, entity data, knowledge embeddings, and agent state.
@@ -10,17 +10,17 @@ The SQL plugin is the database layer for Milady agents. It provides persistent s
 
 ## Overview
 
-The SQL plugin implements the `IDatabaseAdapter` interface from elizaOS core, backed by SQLite via Drizzle ORM. It is the first core plugin loaded because all other plugins depend on persistent storage.
+The SQL plugin implements the `IDatabaseAdapter` interface from elizaOS core, backed by PGLite (an embedded PostgreSQL engine that runs in-process). It is the first core plugin loaded because all other plugins depend on persistent storage.
 
 ## Database Location
 
-The SQLite database file is stored at:
+The PGLite database is stored at:
 
 ```
-~/.milady/agents/{agentId}/agent.db
+~/.milady/workspace/.eliza/.elizadb
 ```
 
-For multi-agent setups, each agent has its own isolated database.
+Override the location with the `PGLITE_DATA_DIR` environment variable.
 
 ## Schema
 
@@ -43,7 +43,7 @@ The SQL plugin manages the following tables:
 Memories are stored with:
 
 - `content` — The memory text and metadata
-- `embedding` — Vector embedding (384 dimensions by default — Milady caps `EMBEDDING_DIMENSION` to 384)
+- `embedding` — Vector embedding (768 dimensions by default, matching the Nomic Embed Text v1.5 model)
 - `type` — `message`, `knowledge`, `reflection`, `fact`, etc.
 - `roomId` — The room this memory belongs to
 - `entityId` — The entity (user/agent) associated with the memory
@@ -63,22 +63,22 @@ const results = await runtime.searchMemories({
 });
 ```
 
-SQLite does not have a native vector extension, so similarity search is performed in-process using JavaScript. For large knowledge bases (>100k documents), consider a PostgreSQL backend.
+PGLite runs an embedded PostgreSQL engine in-process. For large knowledge bases (>100k documents), consider a standalone PostgreSQL backend with `pgvector` for more efficient similarity search.
 
 ## PostgreSQL Support
 
-For production deployments, the SQL plugin supports PostgreSQL via the `pg` driver:
+For production deployments, the SQL plugin supports a standalone PostgreSQL server via the `pg` driver:
 
 ```json
 {
   "database": {
-    "type": "postgres",
+    "provider": "postgres",
     "url": "postgresql://user:password@host:5432/milady"
   }
 }
 ```
 
-PostgreSQL deployments use `pgvector` for efficient similarity search.
+Or set `POSTGRES_URL` in your environment. PostgreSQL deployments can use `pgvector` for efficient similarity search.
 
 ## Migrations
 
@@ -138,9 +138,8 @@ await runtime.setComponent(userId, "userPreferences", {
 
 | Setting | Description | Default |
 |---------|-------------|---------|
-| `database.type` | `sqlite` or `postgres` | `sqlite` |
-| `database.url` | PostgreSQL connection URL | — |
-| `database.path` | Custom SQLite file path | Auto-resolved |
+| `database.provider` | `pglite` or `postgres` | `pglite` |
+| `database.url` | PostgreSQL connection URL (or set `POSTGRES_URL` env var) | — |
 | `database.vectorDimensions` | Embedding vector size | `768` |
 
 ## Related
