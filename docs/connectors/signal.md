@@ -81,6 +81,19 @@ The `plugin-auto-enable.ts` module checks `connectors.signal` in your config. Th
 
 No environment variable is required to trigger auto-enable — it is driven entirely by the connector config object.
 
+## Environment Variables
+
+The runtime injects the following environment variables from your connector config so the Signal plugin can read them:
+
+| Variable | Source | Description |
+|----------|--------|-------------|
+| `SIGNAL_AUTH_DIR` | `authDir` | Signal auth state directory |
+| `SIGNAL_ACCOUNT_NUMBER` | `account` | Signal phone number |
+| `SIGNAL_HTTP_URL` | `httpUrl` | HTTP URL for signal-cli daemon |
+| `SIGNAL_CLI_PATH` | `cliPath` | Path to signal-cli binary |
+
+You do not need to set these manually — they are derived from the `connectors.signal` config block.
+
 ## Full Configuration Reference
 
 All fields are defined under `connectors.signal` in `milady.json`.

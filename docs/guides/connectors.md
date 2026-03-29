@@ -88,7 +88,7 @@ Connectors are configured in the `connectors` section of `milady.json`. Common f
 | Field | Type | Description |
 |-------|------|-------------|
 | `enabled` | boolean | Enable or disable the connector |
-| `dmPolicy` | string | DM acceptance: `"pairing"` (default), `"open"`, or `"closed"` |
+| `dmPolicy` | string | DM acceptance: `"pairing"` (default), `"allowlist"`, `"open"`, or `"disabled"` |
 | `allowFrom` | string[] | Allowlist of user IDs (required when `dmPolicy: "open"`) |
 | `groupPolicy` | string | Group message policy: `"allowlist"` (default) or `"open"` |
 | `groupAllowFrom` | string[] | Allowlist of group IDs |

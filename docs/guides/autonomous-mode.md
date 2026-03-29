@@ -63,7 +63,7 @@ Response:
 When `enabled` is `true`, the service calls `enableAutonomy()` on the Autonomy Service. When `false`, it calls `disableAutonomy()`.
 
 <Info>
-The autonomy routes are implemented in `src/api/autonomy-routes.ts`. The `getAutonomyState()` helper determines the canonical enabled/thinking state by checking the service status first, then falling back to runtime flags.
+The autonomy routes are implemented inline in the API server (`packages/app-core/src/api/server.ts`). The `getAutonomyState()` helper determines the canonical enabled/thinking state by checking the service status first, then falling back to runtime flags.
 </Info>
 
 ### Dashboard Toggle
@@ -85,7 +85,7 @@ The `miladyAutonomousState` provider bridges context between autonomous loop ite
 | **Name** | `miladyAutonomousState` |
 | **Type** | Dynamic provider |
 | **Position** | 10 |
-| **Source** | `src/providers/autonomous-state.ts` |
+| **Source** | `packages/app-core/src/autonomy/index.ts` |
 
 ### How It Works
 

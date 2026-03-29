@@ -18,7 +18,7 @@ Providers marked **bundled** ship with every Milady install. Others are installe
 
 | Provider | Plugin Package | Env Variable(s) | Bundled | Notes |
 |----------|----------------|------------------|---------|-------|
-| [Anthropic](https://anthropic.com) | `@elizaos/plugin-anthropic` | `ANTHROPIC_API_KEY` or `CLAUDE_API_KEY` | No | **Recommended.** Claude models (Opus, Sonnet, Haiku). |
+| [Anthropic](https://anthropic.com) | `@elizaos/plugin-anthropic` | `ANTHROPIC_API_KEY` or `CLAUDE_API_KEY` | Yes | **Recommended.** Claude models (Opus, Sonnet, Haiku). |
 | [OpenAI](https://openai.com) | `@elizaos/plugin-openai` | `OPENAI_API_KEY` | Yes | GPT-4o, o1, o3, GPT-4.1. |
 | [Google Gemini](https://ai.google.dev) | `@elizaos/plugin-google-genai` | `GOOGLE_API_KEY` or `GOOGLE_GENERATIVE_AI_API_KEY` | No | Gemini Pro, Flash, Ultra. |
 | [Google Antigravity](https://cloud.google.com/vertex-ai) | `@elizaos/plugin-google-antigravity` | `GOOGLE_CLOUD_API_KEY` | No | Google Cloud / Vertex AI models. |
@@ -125,13 +125,13 @@ Add keys directly in `~/.milady/milady.json`:
 }
 ```
 
-### Option 3: Interactive setup
+### Option 3: Configuration reference
 
 ```bash
 milady configure
 ```
 
-This walks you through setting common environment variables including your preferred model provider.
+This displays guidance on common environment variables for configuring model providers and other settings.
 
 <Warning>
 When using the config file approach, your API keys are stored in plaintext in `milady.json`. The `.env` file approach keeps secrets separate from configuration and is easier to exclude from version control.
@@ -143,9 +143,7 @@ When using the config file approach, your API keys are stored in plaintext in `m
 
 ```bash
 milady models             # list configured model providers and their status
-milady models add         # add a new provider interactively
-milady models test        # test if your API keys are valid
-milady configure          # interactive config wizard (includes provider setup)
+milady configure          # display configuration guidance for providers and settings
 ```
 
 ### Setting the default model

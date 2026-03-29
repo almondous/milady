@@ -89,69 +89,51 @@ bun run dev
 
 ## Monorepo Structure
 
-Milady is a monorepo managed with Turborepo and Bun workspaces.
+Milady is a monorepo managed with Bun workspaces.
 
 ```
 milady/
-├── packages/                # Shared packages
-│   ├── typescript/          # @elizaos/core — Core TypeScript SDK
-│   ├── elizaos/             # CLI tool (milady command)
-│   ├── skills/              # Skills system and bundled skills
-│   ├── docs/                # Documentation site (Mintlify)
-│   ├── schemas/             # Protobuf schemas
-│   └── tui/                 # Terminal UI (disabled)
-├── plugins/                 # Official plugins (100+)
-│   ├── plugin-anthropic/    # Anthropic model provider
-│   ├── plugin-telegram/     # Telegram connector
-│   ├── plugin-discord/      # Discord connector
-│   └── ...
+├── packages/
+│   ├── app-core/            # Main application package (CLI, runtime, API, config)
+│   │   └── src/
+│   │       ├── entry.ts     # CLI bootstrap (env, log level)
+│   │       ├── cli/         # Commander CLI (milady command)
+│   │       ├── runtime/     # Agent loader, plugin auto-enable
+│   │       ├── api/         # Dashboard API server
+│   │       ├── config/      # Plugin auto-enable, config schemas
+│   │       ├── connectors/  # Connector integration code
+│   │       └── services/    # Business logic
+│   ├── agent/               # Upstream elizaOS agent (core plugins, auto-enable maps)
+│   ├── plugin-wechat/       # WeChat connector plugin (@miladyai/plugin-wechat)
+│   ├── ui/                  # Shared UI component library
+│   ├── shared/              # Shared utilities
+│   └── vrm-utils/           # VRM avatar utilities
 ├── apps/
-│   ├── app/                 # Desktop/mobile app (Capacitor + React)
-│   └── ...                  # No shipped chrome-extension app in this release checkout
-├── src/                     # Milady runtime
-│   ├── runtime/             # ElizaOS runtime bootstrap
-│   ├── plugins/             # Built-in Milady plugins
-│   ├── config/              # Configuration loading
-│   ├── services/            # Registry client, plugin manager
-│   └── api/                 # REST API server
+│   ├── app/                 # Main web + desktop UI (Vite + React)
+│   │   └── electrobun/      # Electrobun desktop shell
+│   └── homepage/            # Marketing site
 ├── skills/                  # Workspace skills
 ├── docs/                    # Documentation (this site)
 ├── scripts/                 # Build and utility scripts
+│   ├── dev-ui.mjs           # Dev orchestrator (API + Vite)
+│   ├── run-node.mjs         # CLI runner (spawns entry.js with NODE_PATH)
+│   ├── run-repo-setup.mjs   # Postinstall sequencer
+│   ├── setup-eliza-workspace.mjs  # Clone + link ../eliza packages
+│   └── patch-deps.mjs       # Post-install patches for broken upstream exports
 ├── test/                    # Test setup, helpers, e2e
 ├── AGENTS.md                # Repository guidelines
 ├── plugins.json             # Plugin registry manifest
 └── tsdown.config.ts         # Build config
 ```
 
-### Turbo Build System
-
-Turborepo orchestrates builds across all packages with dependency-aware caching:
-
-```bash
-# Build everything (with caching)
-turbo run build
-
-# Build a specific package
-turbo run build --filter=@elizaos/core
-
-# Build a package and all its dependencies
-turbo run build --filter=@elizaos/plugin-telegram...
-
-# Run tests across all packages
-turbo run test
-
-# Lint all packages
-turbo run lint
-```
-
 ### Key Entry Points
 
 | File | Purpose |
 |------|---------|
-| `src/entry.ts` | CLI entry point |
-| `src/index.ts` | Library exports |
-| `src/runtime/eliza.ts` | elizaOS runtime initialization |
-| `src/runtime/milady-plugin.ts` | Main Milady plugin |
+| `packages/app-core/src/entry.ts` | CLI entry point |
+| `packages/app-core/src/index.ts` | Library exports |
+| `packages/app-core/src/runtime/eliza.ts` | elizaOS runtime initialization |
+| `packages/app-core/src/runtime/eliza-plugin.ts` | Main Milady plugin |
 | `milady.mjs` | npm bin entry |
 
 ---
@@ -430,7 +412,7 @@ Claude Code Review is enabled for automated initial feedback.
 
 Join the community Discord for help, discussions, and announcements:
 
-**[discord.gg/ai16z](https://discord.gg/ai16z)**
+**[discord.gg/milady](https://discord.gg/milady)**
 
 Channels:
 - `#milady` — Milady-specific discussion
@@ -494,4 +476,4 @@ What should happen
 - [Plugin Development Guide](/plugins/development) — Build plugins
 - [Skills Documentation](/plugins/skills) — Create skills
 - [Local Plugin Development](/plugins/local-plugins) — Develop locally
-- Browse the codebase: start with `src/runtime/milady-plugin.ts`
+- Browse the codebase: start with `packages/app-core/src/runtime/eliza-plugin.ts`

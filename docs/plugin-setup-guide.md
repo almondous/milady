@@ -86,7 +86,7 @@ where to get the credentials, minimum required fields, and tips for optional fie
 ### Ollama (Local Models)
 **Get credentials:** No API key needed — install Ollama locally
 **Setup:** https://ollama.ai — run `ollama pull llama3.2` to download a model
-**Minimum required:** `OLLAMA_BASE_URL` = `http://localhost:11434` (auto-enable trigger) or `OLLAMA_API_ENDPOINT` = `http://localhost:11434/api`
+**Minimum required:** `OLLAMA_BASE_URL` = `http://localhost:11434` (auto-enable trigger)
 **Variables:**
 - `OLLAMA_BASE_URL` — Auto-enable trigger. Default: `http://localhost:11434`
 - `OLLAMA_API_ENDPOINT` — Plugin endpoint. Default: `http://localhost:11434/api`
@@ -95,16 +95,6 @@ where to get the credentials, minimum required fields, and tips for optional fie
 - `OLLAMA_LARGE_MODEL` — e.g. `llama3.3:70b`
 - `OLLAMA_EMBEDDING_MODEL` — e.g. `nomic-embed-text`
 **Tips:** Completely free and private. Requires Ollama running on your machine or a server. Pull models with `ollama pull <model>`. For embeddings use `nomic-embed-text`.
-
-### Local AI
-**Get credentials:** No API key — uses local model files
-**Variables:**
-- `MODELS_DIR` — Path to your local model files (e.g. `/Users/you/models`)
-- `CACHE_DIR` — Path for caching (e.g. `/tmp/ai-cache`)
-- `LOCAL_SMALL_MODEL` / `LOCAL_LARGE_MODEL` — Model filenames in MODELS_DIR
-- `LOCAL_EMBEDDING_MODEL` / `LOCAL_EMBEDDING_DIMENSIONS` — Embedding model and its dimension count
-- `CUDA_VISIBLE_DEVICES` — GPU selection, e.g. `0` for first GPU
-**Tips:** Use when you have .gguf or similar model files and want full offline operation.
 
 ### Vercel AI Gateway
 **Get credentials:** https://vercel.com/docs/ai/ai-gateway

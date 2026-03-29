@@ -497,21 +497,21 @@ Path supports tilde expansion (`~/`) and both relative and absolute paths. This 
 4. **Use the REST API** for programmatic testing:
 
 ```bash
-# List loaded plugins
-curl http://localhost:18789/api/plugins
+# List loaded plugins (port 2138 in production, 31337 in dev)
+curl http://localhost:2138/api/plugins
 
 # Search the registry
-curl http://localhost:18789/api/registry/search?q=my-plugin
+curl http://localhost:2138/api/registry/search?q=my-plugin
 ```
 
-5. **Run multiple instances** with different configs using `ELIZAOS_CONFIG_DIR`:
+5. **Run multiple instances** with different configs using `MILADY_STATE_DIR`:
 
 ```bash
 # Instance with your dev plugin
-ELIZAOS_CONFIG_DIR=./config-dev milady start
+MILADY_STATE_DIR=./state-dev milady start
 
 # Instance with production plugins
-ELIZAOS_CONFIG_DIR=./config-prod milady start
+MILADY_STATE_DIR=./state-prod milady start
 ```
 
 ---

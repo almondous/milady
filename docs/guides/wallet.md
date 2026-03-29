@@ -429,9 +429,9 @@ All signing events are recorded to a `SandboxAuditLog` (if configured). Event ty
 
 ## Smart Contract Interactions
 
-Milady defines several smart contract interaction interfaces in `src/contracts/`:
+Milady defines several smart contract interaction interfaces. The types are spread across `packages/app-core/src/api/client.ts` and `packages/app-core/src/state/types.ts`:
 
-### Apps Registry (`src/contracts/apps.ts`)
+### Apps Registry
 
 Manages installable apps with viewer configurations:
 
@@ -439,14 +439,14 @@ Manages installable apps with viewer configurations:
 - `InstalledAppInfo` — installed app metadata (name, plugin, version, install time)
 - `AppStopResult` — app shutdown with plugin uninstall scope
 
-### Drops and Airdrops (`src/contracts/drop.ts`)
+### Drops and Airdrops
 
 Supports NFT minting with drop mechanics:
 
 - `DropStatus` — drop state (dropEnabled, publicMintOpen, whitelistMintOpen, mintedOut, currentSupply, maxSupply, shinyPrice, userHasMinted)
 - `MintResult` — agentId (number), mintNumber, txHash, isShiny
 
-### Verification (`src/contracts/verification.ts`)
+### Verification
 
 Identity verification:
 

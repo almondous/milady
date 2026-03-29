@@ -28,7 +28,6 @@ bunx miladyai
 | `--dev` | Shorthand for `--profile dev` (also sets the gateway port to `19001`) |
 | `--verbose` | Enable informational runtime logs |
 | `--debug` | Enable debug-level runtime logs |
-| `--connection-key [key]` | Set or auto-generate a connection key for remote access |
 | `--no-color` | Disable ANSI colors |
 
 ## Commands
@@ -86,9 +85,6 @@ bunx miladyai
 ## Quick Reference
 
 ```bash
-# Start the agent
-milady
-
 # Start agent in headless server mode (alias: milady run)
 milady start
 

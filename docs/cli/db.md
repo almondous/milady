@@ -39,12 +39,11 @@ Deletes your local database completely. The database will be automatically recre
     ```
     
     The command will display the database path and ask for confirmation before deletion:
-    
+
     ```
-    🗄️  Database location: ~/.milady/workspace/.eliza/.elizadb
-    ⚠️  This will permanently delete all local data.
-    
-    Continue? (y/N)
+    ⚠  This will delete ~/.milady/workspace/.eliza/.elizadb.
+       All agent memory and conversation history will be lost.
+       Continue? (y/N)
     ```
     
     Type `y` and press Enter to confirm, or press Enter without input to cancel.
@@ -77,8 +76,8 @@ When you run `milady db reset`:
 Example output:
 
 ```
-✓ Database reset complete
-  New database will be created on next milady start
+✓ Database deleted: ~/.milady/workspace/.eliza/.elizadb
+→ Run milady start to initialize a fresh database.
 ```
 
 ### Deleted Data
@@ -110,13 +109,12 @@ This operation cannot be undone. There is no recovery mechanism for deleted data
 
   <Accordion title="Switching Characters or Personalities">
     When switching to a completely different character configuration, reset the database to prevent character data from interfering:
-    
+
     ```bash
-    milady character set new-character
     milady db reset --yes
     milady start
     ```
-    
+
     This ensures the agent starts with a clean slate and proper initialization for the new character.
   </Accordion>
 

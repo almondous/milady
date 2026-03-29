@@ -62,12 +62,6 @@ The `plugin-auto-enable.ts` module checks `connectors.wechat` in your config. Th
 
 Setting `enabled: false` at the connector or account level disables auto-enable. No environment variable is required to trigger auto-enable — it is driven entirely by the connector config object.
 
-## Environment Variables
-
-| Variable | Source | Description |
-|----------|--------|-------------|
-| `WECHAT_API_KEY` | `apiKey` | Proxy service API key |
-
 ## Full Configuration Reference
 
 All fields are defined under `connectors.wechat` in `milady.json`.
@@ -86,8 +80,8 @@ All fields are defined under `connectors.wechat` in `milady.json`.
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
-| `features.images` | boolean | `false` | Enable image send/receive |
-| `features.groups` | boolean | `false` | Enable group chat support |
+| `features.images` | boolean | `true` | Enable image send/receive |
+| `features.groups` | boolean | `true` | Enable group chat support |
 
 ```json
 {
@@ -146,8 +140,8 @@ Each account has its own API key, proxy URL, and session. Per-account fields ove
 ## Features
 
 - **Text messaging** — DM conversations enabled by default
-- **Group chats** — Participate in group conversations (enable with `features.groups: true`)
-- **Image support** — Send and receive images (enable with `features.images: true`)
+- **Group chats** — Participate in group conversations (enabled by default; disable with `features.groups: false`)
+- **Image support** — Send and receive images (enabled by default; disable with `features.images: false`)
 - **QR code login** — Authenticate by scanning a QR code, with automatic session persistence
 - **Multi-account** — Run multiple WeChat accounts from a single agent via the `accounts` map
 - **Device emulation** — Choose between iPad or Mac client emulation

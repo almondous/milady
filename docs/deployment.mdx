@@ -31,13 +31,35 @@ The setup script requires Docker and Docker Compose to be installed. It will exi
 
 ### Base Dockerfile
 
-The primary Dockerfile (`deploy/Dockerfile`) builds a production image from source:
+The primary Dockerfile (`deploy/Dockerfile`) uses a **multi-stage build** for smaller, more secure production images:
 
 ```dockerfile
-FROM node:22-bookworm
+# Stage 1: Builder — install all deps and build
+FROM node:22-bookworm AS builder
 
-# Install Bun (primary package manager and build tool)
-RUN curl -fsSL https://bun.sh/install | bash
+RUN curl -fsSL https://bun.sh/install | bash -s "bun-v1.3.9"
+ENV PATH="/root/.bun/bin:${PATH}"
+
+WORKDIR /app
+
+# Copy dependency manifests + workspace package.json files for resolution
+COPY package.json bun.lock* ./
+COPY apps/app/package.json ./apps/app/package.json
+# ... all workspace package.json files ...
+COPY patches ./patches
+COPY scripts ./scripts
+
+RUN bun install --frozen-lockfile
+COPY . .
+RUN bun run build
+
+# Re-install with production-only dependencies
+RUN rm -rf node_modules && bun install --frozen-lockfile --production
+
+# Stage 2: Runtime — lean production image without dev deps or source
+FROM node:22-bookworm AS runtime
+
+RUN curl -fsSL https://bun.sh/install | bash -s "bun-v1.3.9"
 ENV PATH="/root/.bun/bin:${PATH}"
 
 WORKDIR /app
@@ -50,39 +72,32 @@ RUN if [ -n "$MILADY_DOCKER_APT_PACKAGES" ]; then \
       rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*; \
     fi
 
-# Copy dependency manifests first for better layer caching
-COPY package.json bun.lock* .npmrc ./
-COPY apps/app/package.json ./apps/app/package.json
-COPY scripts ./scripts
-
-# Install dependencies using the committed lockfile only.
-RUN bun install --frozen-lockfile
-
-# Copy source and build (includes apps/app/dist UI bundle)
-COPY . .
-RUN bun run build
+# Copy only production artifacts from builder
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/apps/app/dist ./apps/app/dist
+COPY --from=builder /app/milady.mjs ./milady.mjs
+COPY --from=builder /app/package.json ./package.json
+COPY --from=builder /app/scripts ./scripts
+COPY --from=builder /app/apps/app/public ./apps/app/public
 
 ENV NODE_ENV=production
-
-# Allow non-root user to write temp files during runtime.
 RUN chown -R node:node /app
-
-# Security hardening: Run as non-root user
 USER node
-
-# Default: bind to 0.0.0.0 in containers so the service is reachable.
-# Set MILADY_API_TOKEN in production to require auth.
 ENV MILADY_API_BIND="0.0.0.0"
+ENV MILADY_PORT=2138
+EXPOSE 2138
 
-# Start the API server + dashboard UI on port 2138.
 CMD ["node", "milady.mjs", "start"]
 ```
 
 Key characteristics:
 
+- **Multi-stage build**: Builder stage compiles everything; runtime stage copies only production artifacts
 - **Base**: Node.js 22 on Debian Bookworm
-- **Build tool**: Bun (installed at build time)
-- **Layer caching**: Dependency manifests copied before source for efficient rebuilds
+- **Build tool**: Bun (installed at build time, pinned version)
+- **Layer caching**: Dependency manifests and workspace `package.json` files copied before source for efficient rebuilds
+- **Production deps only**: Dev dependencies are pruned in the builder stage before copying to runtime
 - **Security**: Runs as the non-root `node` user
 - **Network**: Binds to `0.0.0.0` by default (required for container networking)
 - **Custom packages**: Supports `MILADY_DOCKER_APT_PACKAGES` build arg for additional system packages
