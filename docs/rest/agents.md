@@ -134,7 +134,6 @@ Enable or disable autonomous operation.
 
 ```json
 {
-  "ok": true,
   "enabled": true
 }
 ```

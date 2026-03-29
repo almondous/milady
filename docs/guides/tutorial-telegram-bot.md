@@ -111,19 +111,22 @@ Click **Advanced** to expand additional settings:
 
 ## Configuration via milady.json
 
-You can also configure the Telegram connector directly in `~/.milady/milady.json`:
+You can also configure the Telegram connector directly in `~/.milady/milady.json` using the `connectors` section (recommended):
 
 ```json
 {
-  "env": {
-    "TELEGRAM_BOT_TOKEN": "123456789:ABCdefGHIjklmNOpqrsTUVwxyzABC-defGHI"
+  "connectors": {
+    "telegram": {
+      "botToken": "123456789:ABCdefGHIjklmNOpqrsTUVwxyzABC-defGHI"
+    }
   }
 }
 ```
 
-Or use a `.env` file in your project root:
+The connector auto-enables when `botToken` is present. You can also use environment variables as an alternative:
 
 ```bash
+# In ~/.milady/.env or project .env
 TELEGRAM_BOT_TOKEN=123456789:ABCdefGHIjklmNOpqrsTUVwxyzABC-defGHI
 ```
 

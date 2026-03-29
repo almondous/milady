@@ -70,7 +70,7 @@ bunx miladyai
 </Card>
 
 <Card title="update" icon="arrow-up" href="/cli/update">
-  Check for and install updates with release channel support (stable, beta, nightly).
+  Check for and install updates with release channel support (stable, beta, nightly). Subcommands: `status`, `channel`.
 </Card>
 
 <Card title="db" icon="database" href="/cli/db">
@@ -106,6 +106,12 @@ milady plugins search twitter
 
 # Check for updates
 milady update
+
+# Show version status across all channels
+milady update status
+
+# View or change release channel
+milady update channel
 
 # Show model provider status
 milady models
