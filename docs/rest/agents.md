@@ -226,6 +226,8 @@ Raw binary body — not JSON. The first 4 bytes encode the password length as a 
 }
 ```
 
+---
+
 ### GET /api/agent/self-status
 
 Get a structured summary of the agent's current state, capabilities, wallet status, active plugins, and an optional awareness registry snapshot. Designed for programmatic consumers and the agent's own self-awareness system.
